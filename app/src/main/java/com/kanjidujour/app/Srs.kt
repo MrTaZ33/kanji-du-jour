@@ -182,8 +182,6 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun best(ctx: Context) = max(prefs(ctx).getInt("best", 0), streak(ctx))
     fun studiedToday(ctx: Context) = today() in studyDays(ctx)
 
-    /** The last 7 days, oldest first: whether a session was finished that day. */
-    fun week(ctx: Context): List<Boolean> = studyDays(ctx).let { d -> (6 downTo 0).map { today() - it in d } }
 
     /** 0 = never seen, 1 = learning, 2 = known (interval ≥ 7 d), 3 = mastered (≥ 21 d). */
     fun level(ctx: Context, id: String): Int {

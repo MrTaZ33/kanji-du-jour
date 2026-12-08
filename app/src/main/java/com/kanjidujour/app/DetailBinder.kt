@@ -1,14 +1,13 @@
 package com.kanjidujour.app
 
-import android.graphics.Color
+import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
-import android.text.TextPaint
-import android.text.method.LinkMovementMethod
-import android.text.style.ClickableSpan
 import android.text.style.ForegroundColorSpan
-import android.text.style.UnderlineSpan
+import android.text.style.StyleSpan
 import android.view.View
+import android.view.ViewGroup
+import android.widget.PopupWindow
 import android.widget.TextView
 import com.google.android.material.color.MaterialColors
 
@@ -43,53 +42,57 @@ object DetailBinder {
             if (k.kun.isNotEmpty()) add("訓 kun : " + k.kun.joinToString("、") { it.replace(".", "-") })
         }
         t(R.id.d_readings).text = readings.joinToString("\n")
-        val ex = t(R.id.d_example)
         val words = (listOf(listOf(k.exWord, k.exKana, k.exRomaji, k.exTr)) + k.more).filter { it[0].isNotEmpty() }
-        ex.visibility = if (words.isEmpty()) View.GONE else View.VISIBLE
-        bindWords(ex, words)
+        root.findViewById<View>(R.id.d_example_row).visibility = if (words.isEmpty()) View.GONE else View.VISIBLE
+        bindWords(root, words)
     }
 
-    /**
-     * One line per word: word, kana, romaji. Tapping an underlined word shows its
-     * translation in place of the romaji; tapping again brings the romaji back.
-     */
-    private fun bindWords(tv: TextView, words: List<List<String>>) {
-        tv.setTag(R.id.d_example, words)
-        val shown = mutableSetOf<Int>()
-        val accent = MaterialColors.getColor(tv, androidx.appcompat.R.attr.colorPrimary)
-        fun render() {
-            val sb = SpannableStringBuilder()
-            words.forEachIndexed { i, w ->
-                if (i > 0) sb.append("\n")
-                val start = sb.length
-                val tr = w.getOrElse(3) { "" }
-                sb.append(w[0])
-                if (tr.isNotEmpty()) sb.setSpan(UnderlineSpan(), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                sb.append("   ").append(w[1]).append("   ")
-                if (i in shown) {
-                    val from = sb.length
-                    sb.append(if (tr.startsWith("en:")) tv.context.getString(R.string.word_en, tr.removePrefix("en:")) else tr)
-                    sb.setSpan(ForegroundColorSpan(accent), from, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                } else sb.append(w[2])
-                if (tr.isNotEmpty()) sb.setSpan(object : ClickableSpan() {
-                    override fun onClick(widget: View) {
-                        if (!shown.remove(i)) shown += i
-                        render()
-                    }
-                    override fun updateDrawState(ds: TextPaint) {}  // keep the text color, the word is underlined
-                }, start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-            }
-            tv.text = sb
+    /** One line per word (word, kana, romaji); the info button opens their translations. */
+    private fun bindWords(root: View, words: List<List<String>>) {
+        val ex = root.findViewById<TextView>(R.id.d_example)
+        ex.setTag(R.id.d_example, words)
+        ex.text = words.joinToString("\n") { "${it[0]}   ${it[1]}   ${it[2]}" }
+        root.findViewById<View>(R.id.d_words_info).apply {
+            visibility = if (words.any { it.getOrElse(3) { "" }.isNotEmpty() }) View.VISIBLE else View.GONE
+            setOnClickListener { showTranslations(it, words) }
         }
-        tv.movementMethod = LinkMovementMethod.getInstance()
-        tv.highlightColor = Color.TRANSPARENT
-        render()
+    }
+
+    /** Small popup sized to its content, below the button (above when there is no room). */
+    private fun showTranslations(anchor: View, words: List<List<String>>) {
+        val ctx = anchor.context
+        val dp = ctx.resources.displayMetrics.density
+        val muted = MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurfaceVariant)
+        val sb = SpannableStringBuilder()
+        words.forEachIndexed { i, w ->
+            val tr = w.getOrElse(3) { "" }.ifEmpty { return@forEachIndexed }
+            if (sb.isNotEmpty()) sb.append("\n\n")
+            val start = sb.length
+            sb.append(w[0])
+            sb.setSpan(StyleSpan(Typeface.BOLD), start, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            val kana = sb.length
+            sb.append("  ").append(w[1])
+            sb.setSpan(ForegroundColorSpan(muted), kana, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+            sb.append("\n").append(if (tr.startsWith("en:")) ctx.getString(R.string.word_en, tr.removePrefix("en:")) else tr)
+        }
+        val content = TextView(ctx).apply {
+            text = sb
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
+            setTextColor(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurface))
+            setBackgroundResource(R.drawable.bg_popup)
+            setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), (12 * dp).toInt())
+            maxWidth = ctx.resources.displayMetrics.widthPixels - (48 * dp).toInt()
+        }
+        PopupWindow(content, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true).apply {
+            elevation = 8 * dp
+            showAsDropDown(anchor)
+        }
     }
 
     /** Keeps only the first [n] words (short screens). */
-    fun limitWords(tv: TextView, n: Int) {
+    fun limitWords(root: View, n: Int) {
         @Suppress("UNCHECKED_CAST")
-        val words = tv.getTag(R.id.d_example) as? List<List<String>> ?: return
-        bindWords(tv, words.take(n))
+        val words = root.findViewById<TextView>(R.id.d_example).getTag(R.id.d_example) as? List<List<String>> ?: return
+        bindWords(root, words.take(n))
     }
 }

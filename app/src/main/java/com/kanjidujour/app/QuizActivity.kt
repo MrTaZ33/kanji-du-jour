@@ -7,7 +7,9 @@ import android.speech.tts.TextToSpeech
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.View
+import android.content.res.ColorStateList
 import android.widget.Button
+import android.widget.ImageView
 import android.widget.GridLayout
 import android.widget.LinearLayout
 import android.widget.TextView
@@ -25,8 +27,6 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
-import java.time.LocalDate
-import java.time.format.TextStyle
 import java.util.Locale
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
@@ -203,40 +203,25 @@ class QuizActivity : AppCompatActivity() {
         buildGrids()
     }
 
-    /** Streak, record, a dot per day of the last week (green when a session was finished). */
+    /** Flame with the streak inside: vermillion once a session is finished today, grey until then. */
     private fun showStreak() {
         val streak = deck.streak(this)
         val best = deck.best(this)
-        findViewById<TextView>(R.id.q_streak).text = when {
-            streak == 0 -> getString(R.string.quiz_streak_none)
-            best > streak -> getString(R.string.quiz_streak_best, streak, best)
-            else -> getString(R.string.quiz_streak, streak)
-        }
+        val done = deck.studiedToday(this)
+        findViewById<TextView>(R.id.q_streak_count).text = streak.toString()
+        findViewById<ImageView>(R.id.q_flame_icon).imageTintList = ColorStateList.valueOf(
+            MaterialColors.getColor(this, if (done) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorOutline, 0)
+        )
+        val label = if (best > streak) getString(R.string.quiz_streak_best, streak, best) else getString(R.string.quiz_streak, streak)
+        findViewById<TextView>(R.id.q_streak).text = label
+        findViewById<View>(R.id.q_flame).contentDescription = label
         findViewById<TextView>(R.id.q_streak_hint).text = getString(
             when {
-                deck.studiedToday(this) -> R.string.quiz_streak_done
+                done -> R.string.quiz_streak_done
                 streak > 0 -> R.string.quiz_streak_keep
                 else -> R.string.quiz_streak_start
             }
         )
-        val week = findViewById<LinearLayout>(R.id.q_week)
-        week.removeAllViews()
-        val today = LocalDate.now()
-        deck.week(this).forEachIndexed { i, done ->
-            val day = today.minusDays(6L - i).dayOfWeek
-            week.addView(TextView(this).apply {
-                text = day.getDisplayName(TextStyle.NARROW, Locale.FRANCE)
-                gravity = Gravity.CENTER
-                setBackgroundResource(if (done) R.drawable.bg_day_done else R.drawable.bg_day_empty)
-                setTextColor(if (done) 0xFFFFFFFF.toInt() else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                if (i == 6) setTypeface(typeface, android.graphics.Typeface.BOLD)
-                contentDescription = getString(
-                    if (done) R.string.quiz_day_done else R.string.quiz_day_missed,
-                    day.getDisplayName(TextStyle.FULL, Locale.FRANCE),
-                )
-                layoutParams = LinearLayout.LayoutParams(dp(32), dp(32)).apply { setMargins(dp(3), 0, dp(3), 0) }
-            })
-        }
     }
 
     private fun buildGrids() {

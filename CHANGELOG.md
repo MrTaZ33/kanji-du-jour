@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.11.1
+- Série du quiz : une flamme avec le nombre de jours d'affilée, rouge une fois le quiz du jour fait, grise avant. Les pastilles des jours disparaissent.
+- Mots d'exemple : un bouton information ouvre une petite fenêtre avec leurs traductions, à la place du toucher sur chaque mot.
+
 ## 2.11.0
 - Quiz : réglage du nombre de sessions par jour au maximum (1, 2, 3 ou 5). Chaque session apporte ses nouvelles cartes.
 - Quiz : série de jours d'affilée avec une session finie, record, pastilles des 7 derniers jours, rappel de la série dans la notification et en fin de session.

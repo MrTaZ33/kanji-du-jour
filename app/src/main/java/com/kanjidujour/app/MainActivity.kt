@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
         val kanji = findViewById<TextView>(R.id.d_kanji)
         val minHeight = 72 * resources.displayMetrics.density
         val steps = listOf<() -> Unit>(
-            { DetailBinder.limitWords(findViewById(R.id.d_example), 1) },
+            { DetailBinder.limitWords(findViewById(R.id.detail), 1) },
             { findViewById<View>(R.id.d_extra).visibility = View.GONE },
         )
         fun step(i: Int) {
