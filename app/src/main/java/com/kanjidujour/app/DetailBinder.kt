@@ -26,7 +26,7 @@ object DetailBinder {
             if (k.freq < 9999) add(ctx.getString(R.string.freq_fmt, ordinal(k.freq, false)))
         }
         t(R.id.d_extra).apply {
-            text = extra.joinToString("\n")
+            text = extra.joinToString(" · ")
             visibility = if (extra.isEmpty()) View.GONE else View.VISIBLE
         }
         val readings = buildList {

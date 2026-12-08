@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.7.1
+- Correction : le grand kanji de l'accueil était coupé depuis l'ajout des nouvelles infos. La carte est plus compacte, et sur un petit écran les lignes secondaires se masquent pour laisser la place au kanji.
+
 ## 2.7.0
 - Réglages : curseur d'opacité du fond des widgets, de 0 à 100 %.
 

@@ -4,12 +4,15 @@ import android.content.Intent
 import android.os.Bundle
 import android.util.TypedValue
 import android.view.Gravity
+import android.view.View
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
+import androidx.core.view.doOnLayout
+import androidx.core.view.doOnNextLayout
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import kotlin.concurrent.thread
@@ -24,10 +27,27 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.d_kanji).apply {
             layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
             gravity = Gravity.CENTER
-            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 48, 160, 2, TypedValue.COMPLEX_UNIT_SP)
+            includeFontPadding = true  // keeps the whole glyph inside the view at any size
+            TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, 160, 2, TypedValue.COMPLEX_UNIT_SP)
         }
+        val pad = (16 * resources.displayMetrics.density).toInt()
+        findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
         findViewById<Button>(R.id.btn_quiz).setOnClickListener { startActivity(Intent(this, QuizActivity::class.java)) }
         findViewById<Button>(R.id.btn_history).setOnClickListener { startActivity(Intent(this, HistoryActivity::class.java)) }
+    }
+
+    /** On a short screen or a large font, drop the least useful lines until the kanji gets 72 dp. */
+    private fun fitCard() {
+        val kanji = findViewById<TextView>(R.id.d_kanji)
+        val minHeight = 72 * resources.displayMetrics.density
+        val steps = listOf<() -> Unit>(
+            { findViewById<TextView>(R.id.d_example).run { text = text.lineSequence().first() } },
+            { findViewById<View>(R.id.d_extra).visibility = View.GONE },
+        )
+        fun step(i: Int) {
+            if (i < steps.size && kanji.height < minHeight) { steps[i](); kanji.doOnNextLayout { step(i + 1) } }
+        }
+        kanji.doOnLayout { step(0) }
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -51,6 +71,7 @@ class MainActivity : AppCompatActivity() {
             val todo = Srs.dueCards(this).size + Srs.newCards(this).size
             runOnUiThread {
                 DetailBinder.bind(findViewById(R.id.detail), k)
+                fitCard()
                 findViewById<TextView>(R.id.progress).text = getString(R.string.progress_fmt, lvl, pos, total)
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
                 findViewById<Button>(R.id.btn_quiz).text =

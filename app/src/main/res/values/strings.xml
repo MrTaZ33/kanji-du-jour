@@ -10,10 +10,10 @@
     <string name="history">Historique</string>
     <string name="info_fmt">JLPT N%1$d · %2$d traits</string>
     <string name="radical_fmt">clé %1$s %2$s</string>
-    <string name="grade_primary">Appris en %1$s année d\'école primaire au Japon</string>
+    <string name="grade_primary">Appris en %1$s année au Japon</string>
     <string name="grade_secondary">Appris au collège au Japon</string>
-    <string name="grade_names">Kanji réservé aux noms propres (jinmeiyō)</string>
-    <string name="freq_fmt">%1$s kanji le plus fréquent dans la presse japonaise</string>
+    <string name="grade_names">Kanji de noms propres</string>
+    <string name="freq_fmt">%1$s plus fréquent</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
     <string name="level">Niveaux JLPT</string>
     <string name="level_help">Choisis un ou plusieurs niveaux. Chaque jour, l\'appli passe au niveau suivant de ta sélection et montre son prochain kanji, du plus courant au plus rare. Après le dernier kanji d\'un niveau, ce niveau recommence au premier. Ta progression dans chaque niveau est conservée.</string>
