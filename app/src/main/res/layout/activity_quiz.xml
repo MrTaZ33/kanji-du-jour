@@ -118,6 +118,26 @@
                 <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/q_reminder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="@string/quiz_reminder" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="0dp"
+                android:text="@string/quiz_reminder_help" />
+
+            <Button
+                android:id="@+id/q_reminder_time"
+                style="@style/Widget.Material3.Button.TonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:minHeight="48dp" />
+
             <TextView
                 style="@style/Help"
                 android:text="@string/quiz_how" />

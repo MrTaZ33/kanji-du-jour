@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.4.0
+- Quiz kana : rappel quotidien par notification, à l'heure de ton choix. Il ne s'affiche pas si les cartes du jour sont déjà faites.
+
 ## 2.3.0
 - L'appli s'appelle maintenant Mainichi (毎日, « tous les jours »). Elle se met à jour par-dessus l'ancienne.
 - Kanji du jour : tu peux choisir plusieurs niveaux JLPT. Chaque jour, l'appli passe au niveau suivant de ta sélection. La progression de chaque niveau est conservée.

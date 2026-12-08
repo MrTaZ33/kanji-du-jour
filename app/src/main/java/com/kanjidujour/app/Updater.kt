@@ -6,6 +6,7 @@ import android.content.Context
 import android.content.Intent
 import java.time.LocalDate
 import java.time.ZoneId
+import java.time.ZonedDateTime
 import kotlin.concurrent.thread
 
 /** Refreshes every place where the kanji of the day is shown. */
@@ -20,6 +21,7 @@ object Updater {
                 if (Settings.notificationEnabled(app)) Notifier.show(app, k) else Notifier.cancel(app)
                 if (Settings.wallpaperEnabled(app)) LockWallpaper.applyIfNeeded(app, k)
                 scheduleNextDay(app)
+                scheduleQuizReminder(app)
             } finally {
                 done?.invoke()
             }
@@ -37,5 +39,20 @@ object Updater {
             PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
         )
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
+    }
+
+    /** Next quiz reminder at the chosen time, or none if the reminder is off. */
+    fun scheduleQuizReminder(ctx: Context) {
+        val am = ctx.getSystemService(AlarmManager::class.java)
+        val pi = PendingIntent.getBroadcast(
+            ctx, 1,
+            Intent(ctx, DailyReceiver::class.java).setAction(DailyReceiver.ACTION_QUIZ_REMINDER),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        if (!Srs.reminderOn(ctx)) { am.cancel(pi); return }
+        val m = Srs.reminderMinutes(ctx)
+        var at = LocalDate.now().atTime(m / 60, m % 60).atZone(ZoneId.systemDefault())
+        if (!at.isAfter(ZonedDateTime.now())) at = at.plusDays(1)
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), pi)
     }
 }

@@ -50,6 +50,12 @@
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
     <string name="quiz_groups">Catégories à réviser. Les catégories désactivées ne sortent pas dans le quiz.</string>
+    <string name="quiz_reminder">Rappel quotidien</string>
+    <string name="quiz_reminder_help">Une notification te rappelle de faire ton quiz. Elle n\'apparaît pas si tu as déjà fini les cartes du jour.</string>
+    <string name="quiz_reminder_time">Heure du rappel : %1$s</string>
+    <string name="quiz_reminder_pick">Heure du rappel</string>
+    <string name="quiz_reminder_text">%1$d carte(s) à réviser aujourd\'hui.</string>
+    <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>
     <string name="quiz_new_per_day">Nouvelles cartes par jour</string>

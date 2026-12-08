@@ -59,4 +59,34 @@ object Notifier {
     }
 
     fun cancel(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(ID)
+
+    private const val QUIZ_CHANNEL = "quiz_reminder"
+    private const val QUIZ_ID = 2
+
+    /** Daily quiz reminder, posted only when cards are left for today. */
+    fun remindQuiz(ctx: Context) {
+        val count = Srs.dueCards(ctx).size + Srs.newCards(ctx).size
+        if (count == 0 || !canPost(ctx)) return
+        ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(QUIZ_CHANNEL, ctx.getString(R.string.quiz_channel), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        val open = PendingIntent.getActivity(
+            ctx, 1, Intent(ctx, QuizActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val n = NotificationCompat.Builder(ctx, QUIZ_CHANNEL)
+            .setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(ctx.getString(R.string.quiz_title))
+            .setContentText(ctx.getString(R.string.quiz_reminder_text, count))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+            .build()
+        try {
+            NotificationManagerCompat.from(ctx).notify(QUIZ_ID, n)
+        } catch (_: SecurityException) {
+        }
+    }
+
+    fun cancelQuizReminder(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(QUIZ_ID)
 }

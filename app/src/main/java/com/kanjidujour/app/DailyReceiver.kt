@@ -9,13 +9,21 @@ class DailyReceiver : BroadcastReceiver() {
     override fun onReceive(context: Context, intent: Intent) {
         if (intent.action !in ACTIONS) return
         val pending = goAsync()
-        Updater.refreshAll(context) { pending.finish() }
+        Updater.refreshAll(context) {
+            try {
+                if (intent.action == ACTION_QUIZ_REMINDER) Notifier.remindQuiz(context)
+            } finally {
+                pending.finish()
+            }
+        }
     }
 
     companion object {
         const val ACTION_NEW_DAY = "com.kanjidujour.app.NEW_DAY"
+        const val ACTION_QUIZ_REMINDER = "com.kanjidujour.app.QUIZ_REMINDER"
         private val ACTIONS = setOf(
             ACTION_NEW_DAY,
+            ACTION_QUIZ_REMINDER,
             Intent.ACTION_BOOT_COMPLETED,
             Intent.ACTION_MY_PACKAGE_REPLACED,
             Intent.ACTION_TIME_CHANGED,

@@ -1,5 +1,7 @@
 package com.kanjidujour.app
 
+import android.Manifest
+import android.os.Build
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.util.TypedValue
@@ -11,6 +13,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
@@ -20,6 +23,8 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import com.google.android.material.timepicker.MaterialTimePicker
+import com.google.android.material.timepicker.TimeFormat
 import java.util.Locale
 
 /** Daily hiragana / katakana flashcards with spaced repetition. */
@@ -39,6 +44,17 @@ class QuizActivity : AppCompatActivity() {
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
     private var ignoreEvents = false
     private val groupSwitches = mutableListOf<MaterialSwitch>()
+
+    private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        if (!granted) Toast.makeText(this, R.string.notif_denied, Toast.LENGTH_LONG).show()
+        setReminder(granted)
+    }
+
+    private fun setReminder(on: Boolean) {
+        Srs.setReminderOn(this, on)
+        Updater.scheduleQuizReminder(this)
+        showHome()
+    }
 
     private val backToHome = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = showHome()
@@ -87,6 +103,24 @@ class QuizActivity : AppCompatActivity() {
             Srs.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
             showHome()
         }
+        Notifier.cancelQuizReminder(this)
+        findViewById<MaterialSwitch>(R.id.q_reminder).setOnCheckedChangeListener { _, on ->
+            if (ignoreEvents) return@setOnCheckedChangeListener
+            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+            else setReminder(on)
+        }
+        findViewById<Button>(R.id.q_reminder_time).setOnClickListener {
+            val m = Srs.reminderMinutes(this)
+            val picker = MaterialTimePicker.Builder()
+                .setTimeFormat(TimeFormat.CLOCK_24H).setHour(m / 60).setMinute(m % 60)
+                .setTitleText(R.string.quiz_reminder_pick).build()
+            picker.addOnPositiveButtonClickListener {
+                Srs.setReminderMinutes(this, picker.hour * 60 + picker.minute)
+                Updater.scheduleQuizReminder(this)
+                showHome()
+            }
+            picker.show(supportFragmentManager, "reminder_time")
+        }
         findViewById<Button>(R.id.q_reset).setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.quiz_reset)
@@ -134,6 +168,13 @@ class QuizActivity : AppCompatActivity() {
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(this)
         groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(this, g) }
+        val reminderOn = Srs.reminderOn(this) && Notifier.canPost(this)
+        findViewById<MaterialSwitch>(R.id.q_reminder).isChecked = reminderOn
+        findViewById<Button>(R.id.q_reminder_time).apply {
+            isEnabled = reminderOn
+            val m = Srs.reminderMinutes(this@QuizActivity)
+            text = getString(R.string.quiz_reminder_time, String.format(Locale.FRANCE, "%02d:%02d", m / 60, m % 60))
+        }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[Srs.newPerDay(this)] ?: R.id.q_new10)
         ignoreEvents = false
         buildGrids()

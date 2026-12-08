@@ -41,6 +41,11 @@ object Srs {
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
     fun groupOn(ctx: Context, g: Int) = prefs(ctx).getBoolean("group_$g", true)
     fun setGroupOn(ctx: Context, g: Int, v: Boolean) = prefs(ctx).edit().putBoolean("group_$g", v).apply()
+    fun reminderOn(ctx: Context) = prefs(ctx).getBoolean("reminder", false)
+    fun setReminderOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reminder", v).apply()
+    /** Reminder time, in minutes after midnight. */
+    fun reminderMinutes(ctx: Context) = prefs(ctx).getInt("reminder_min", 19 * 60)
+    fun setReminderMinutes(ctx: Context, v: Int) = prefs(ctx).edit().putInt("reminder_min", v).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
