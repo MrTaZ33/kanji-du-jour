@@ -51,6 +51,9 @@ class KanjiWidget : AppWidgetProvider() {
             manager.updateAppWidget(ids, views)
         }
 
+        /** Plain (non size-mapped) lock screen views, for Samsung FaceWidget. */
+        fun lockViews(ctx: Context, k: Kanji): RemoteViews = build(ctx, k, R.layout.widget_lock)
+
         private fun build(ctx: Context, k: Kanji, layout: Int): RemoteViews {
             val v = RemoteViews(ctx.packageName, layout)
             v.setTextViewText(R.id.w_kanji, k.k)

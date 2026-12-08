@@ -17,6 +17,7 @@ object Updater {
             try {
                 val k = DailyKanji.today(app)
                 KanjiWidget.updateAll(app, k)
+                FaceWidget.send(app, k)
                 if (Settings.notificationEnabled(app)) Notifier.show(app, k) else Notifier.cancel(app)
                 if (Settings.wallpaperEnabled(app)) LockWallpaper.applyIfNeeded(app, k)
                 scheduleNextDay(app)

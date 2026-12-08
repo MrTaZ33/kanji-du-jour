@@ -4,6 +4,8 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
+    <!-- Samsung lock screen FaceWidget -->
+    <uses-permission android:name="com.samsung.systemui.permission.FACE_WIDGET" />
 
     <application
         android:allowBackup="true"
@@ -15,6 +17,19 @@
         <meta-data
             android:name="SamsungBasicInteraction"
             android:value="SEP10" />
+
+        <meta-data
+            android:name="com.samsung.systemui.facewidget.executable"
+            android:resource="@raw/facewidget" />
+
+        <receiver
+            android:name=".FaceWidgetReceiver"
+            android:exported="true"
+            android:permission="com.samsung.systemui.permission.FACE_WIDGET">
+            <intent-filter>
+                <action android:name="com.samsung.android.intent.action.REQUEST_SERVICEBOX_REMOTEVIEWS" />
+            </intent-filter>
+        </receiver>
 
         <activity
             android:name=".MainActivity"
