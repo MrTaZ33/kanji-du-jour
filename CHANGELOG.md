@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.1.0
+- La carte de l'accueil ne défile plus. Le kanji s'adapte à l'écran pour que toutes les infos tiennent.
+- Textes de l'appli relus avec le skill unslop : phrases plus courtes, sans flèches ni points d'exclamation.
+
 ## 2.0.0 (ancien 2.0)
 - Refonte complète de l'interface (papier / encre, Material 3, edge-to-edge).
 - Nouvelle navigation : réglages et historique sur des écrans dédiés.

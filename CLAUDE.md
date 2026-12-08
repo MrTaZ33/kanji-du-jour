@@ -9,6 +9,7 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 - `ui-ux-pro-max` (nextlevelbuilder, MIT) : à utiliser pour tout travail d'interface. Design retenu : style « papier / encre » (E-Ink), un seul accent vermillon, vert réservé à la progression, Noto Serif JP pour le japonais, cibles tactiles ≥ 48 dp, pas d'emoji comme icône.
 - `edge-to-edge`, `android-intent-security`, `android-permissions-security` (Google `android/skills`, Apache 2.0) : bonnes pratiques Android. Chaque écran passe par `setScreen()` (`Screen.kt`) pour gérer les barres système.
+- `unslop` (cursor/plugins, pstack, MIT) : à appliquer à tout texte visible (textes de l'appli, README, CHANGELOG). Exception : on garde les guillemets français « ».
 
 ## Livraison de l'APK
 

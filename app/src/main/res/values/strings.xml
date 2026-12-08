@@ -7,7 +7,7 @@
     <string name="info_fmt">JLPT N%1$d · %2$d traits</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
     <string name="level">Niveau JLPT</string>
-    <string name="level_help">Les kanji du niveau choisi défilent du plus courant au plus rare, un par jour. Arrivé au bout, on recommence le même niveau. C\'est toi qui décides quand passer au niveau suivant.</string>
+    <string name="level_help">Les kanji du niveau choisi défilent du plus courant au plus rare, un par jour. Après le dernier, le niveau recommence au premier. Tu choisis quand passer au niveau suivant.</string>
     <string name="change_level_title">Passer au niveau N%1$d ?</string>
     <string name="change_level_msg">Le kanji du jour sera remplacé tout de suite par un kanji de ce niveau. Ta progression dans chaque niveau est conservée.</string>
     <string name="lockscreen">Écran verrouillé</string>
@@ -19,7 +19,7 @@
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Ton ancien fond se remet dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Widget d\'écran d\'accueil</string>
-    <string name="widget_help">Appui long sur l\'écran d\'accueil → Widgets → Kanji du jour. Samsung ne permet pas les widgets d\'applis externes sur l\'écran verrouillé : utilise le fond d\'écran ou la notification ci-dessus.</string>
+    <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Kanji du jour. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
     <string name="channel_name">Kanji du jour</string>
@@ -30,7 +30,7 @@
     <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
     <string name="wp_pick">Choisir mon image</string>
     <string name="wp_remove">Fond uni</string>
-    <string name="wp_position">Position du kanji (« Bas » recouvre le capteur d\'empreinte)</string>
+    <string name="wp_position">Position du kanji. « Bas » recouvre le capteur d\'empreinte.</string>
     <string name="wp_top">Près de l\'horloge</string>
     <string name="wp_center">Centre</string>
     <string name="wp_bottom">Bas</string>
@@ -45,14 +45,14 @@
     <string name="quiz_open">Hiragana quiz</string>
     <string name="quiz_open_due">Hiragana quiz · %1$d carte(s) aujourd\'hui</string>
     <string name="quiz_today">%1$d à revoir · %2$d nouveau(x)</string>
-    <string name="quiz_nothing">Rien à revoir aujourd\'hui.\nReviens demain !</string>
+    <string name="quiz_nothing">Rien à revoir aujourd\'hui.\nLes prochaines cartes arrivent demain.</string>
     <string name="quiz_streak">Série : %1$d jour(s) d\'affilée</string>
     <string name="quiz_start">Commencer</string>
     <string name="quiz_settings">Réglages</string>
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
     <string name="quiz_new_per_day">Nouvelles cartes par jour</string>
-    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté : il revient tout de suite puis demain. Hésité : il revient un peu plus tard. Bon : il revient de moins en moins souvent.\nLes nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
+    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nLes nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>
     <string name="quiz_reset">Remettre à zéro la progression</string>
@@ -70,11 +70,11 @@
     <string name="quiz_kind_new">· NOUVEAU</string>
     <string name="quiz_other_hira">en hiragana : %1$s</string>
     <string name="quiz_other_kata">en katakana : %1$s</string>
-    <string name="quiz_done">Session terminée !\n%1$d réponse(s) · %2$d bonne(s) du premier coup</string>
+    <string name="quiz_done">Session terminée.\n%1$d réponse(s) · %2$d bonne(s) du premier coup</string>
     <string name="quiz_back">Retour</string>
     <string name="quiz_none_enabled">Active au moins hiragana ou katakana.</string>
     <string name="wallpaper_title">Remplacer le fond d\'écran verrouillé ?</string>
-    <string name="wallpaper_msg">Ton fond d\'écran verrouillé sera remplacé chaque jour par ton image avec le kanji du jour par-dessus. Choisis d\'abord ton image (la même que ton fond actuel) avec « Choisir mon image ». L\'écran d\'accueil ne change pas.</string>
+    <string name="wallpaper_msg">Chaque jour, l\'appli remplace ton fond d\'écran verrouillé par ton image avec le kanji du jour dessus. Choisis d\'abord cette image avec « Choisir mon image ». Prends la même que ton fond actuel. L\'écran d\'accueil ne change pas.</string>
     <string name="settings">Réglages</string>
     <string-array name="kana_levels">
         <item>pas encore vu</item>
