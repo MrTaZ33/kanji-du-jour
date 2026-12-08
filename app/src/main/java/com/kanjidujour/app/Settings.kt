@@ -16,9 +16,9 @@ object Settings {
     fun wallpaperKanji(ctx: Context) = prefs(ctx).getString("wallpaper_k", null)
     fun setWallpaperKanji(ctx: Context, v: String?) = prefs(ctx).edit().putString("wallpaper_k", v).apply()
 
-    /** Vertical anchor of the text block: 0 = top, 1 = center, 2 = bottom. */
-    fun wallpaperPosition(ctx: Context) = prefs(ctx).getInt("wp_pos", 2)
-    fun setWallpaperPosition(ctx: Context, v: Int) = prefs(ctx).edit().putInt("wp_pos", v).apply()
+    /** Text block placement: 0 = next to the clock (top right), 1 = center, 2 = bottom. */
+    fun wallpaperPosition(ctx: Context) = prefs(ctx).getInt("wp_pos2", 0)
+    fun setWallpaperPosition(ctx: Context, v: Int) = prefs(ctx).edit().putInt("wp_pos2", v).apply()
 
     /** Text size: 0 = small, 1 = medium, 2 = large. */
     fun wallpaperSize(ctx: Context) = prefs(ctx).getInt("wp_size", 1)

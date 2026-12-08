@@ -10,6 +10,7 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Matrix
 import android.graphics.Paint
+import android.graphics.RadialGradient
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.Shader
@@ -131,8 +132,11 @@ object LockWallpaper {
 
         val u = w / 1080f
         val sizeScale = when (Settings.wallpaperSize(ctx)) { 0 -> 0.82f; 2 -> 1.18f; else -> 1f }
-        val s = u * sizeScale
-        val cy = h * when (Settings.wallpaperPosition(ctx)) { 0 -> 0.33f; 1 -> 0.52f; else -> 0.80f }
+        // Next to the clock: compact block, right-aligned, away from the
+        // fingerprint sensor at the bottom of the screen.
+        val nearClock = Settings.wallpaperPosition(ctx) == 0
+        val s = u * sizeScale * (if (nearClock) 0.68f else 1f)
+        val cy = h * when (Settings.wallpaperPosition(ctx)) { 0 -> 0.135f; 1 -> 0.52f; else -> 0.80f }
 
         // Light or dark text depending on what is under the block.
         val lum = regionLuminance(out, (cy - 140 * s).roundToInt(), (cy + 140 * s).roundToInt())
@@ -143,15 +147,17 @@ object LockWallpaper {
         val muted = if (lightBg) Color.rgb(80, 72, 66) else Color.rgb(205, 196, 180)
         val scrimColor = if (lightBg) Color.rgb(250, 247, 240) else Color.rgb(8, 6, 5)
 
-        // Soft scrim band behind the text so it stays readable.
-        val band = 0.17f * h * sizeScale
-        val scrim = Paint()
         val scrimAlpha = if (lightBg) 150 else 165
-        for (y in max(0, (cy - band).toInt()) until min(h, (cy + band).toInt())) {
-            val t = Math.abs(y - cy) / band
-            val a = (scrimAlpha * Math.pow((1 - t).toDouble(), 1.6)).toInt()
-            scrim.color = ColorUtils.setAlphaComponent(scrimColor, a)
-            c.drawRect(0f, y.toFloat(), w.toFloat(), y + 1f, scrim)
+        if (!nearClock) {
+            // Soft full-width band behind the text so it stays readable.
+            val band = 0.17f * h * sizeScale
+            val scrim = Paint()
+            for (y in max(0, (cy - band).toInt()) until min(h, (cy + band).toInt())) {
+                val t = Math.abs(y - cy) / band
+                val a = (scrimAlpha * Math.pow((1 - t).toDouble(), 1.6)).toInt()
+                scrim.color = ColorUtils.setAlphaComponent(scrimColor, a)
+                c.drawRect(0f, y.toFloat(), w.toFloat(), y + 1f, scrim)
+            }
         }
 
         val (bold, regular) = fonts(ctx)
@@ -164,14 +170,15 @@ object LockWallpaper {
         val kw = kb.width().toFloat()
         val kh = kb.height().toFloat()
         val sep = 46f * s
-        val maxCol = w * 0.92f - kw - sep - 0f
+        val maxCol = if (nearClock) w * 0.50f - kw - sep else w * 0.92f - kw - sep
+        val meaning = if (nearClock) k.meanings.take(2).joinToString(", ") else k.meaningText
 
         val reading = if (k.mainWord != k.k) "${k.mainWord}  ${k.mainKana}" else k.mainKana
         data class Line(val text: String, val paint: TextPaint, val gapAfter: Float)
         val lines = buildList {
             add(Line(reading, tp(bold, 66f, ivory), 18f * s))
             add(Line(k.mainRomaji, tp(regular, 44f, accent), 26f * s))
-            add(Line(k.meaningText, tp(regular, 34f, muted), 16f * s))
+            add(Line(meaning, tp(regular, 34f, muted), 16f * s))
             if (k.exWord.isNotEmpty()) {
                 add(Line("${k.exWord}  ${k.exKana}", tp(regular, 34f, ivory), 8f * s))
                 add(Line(k.exRomaji, tp(regular, 30f, muted), 0f))
@@ -183,7 +190,25 @@ object LockWallpaper {
         val colW = lines.indices.maxOf { lines[it].paint.measureText(lines[it].text) }
         val colH = bounds.sumOf { it.height() } + lines.sumOf { it.gapAfter.toDouble() }.toFloat()
 
-        val x0 = (w - (kw + sep + colW)) / 2f
+        val blockW = kw + sep + colW
+        val x0 = if (nearClock) w * 0.93f - blockW else (w - blockW) / 2f
+
+        if (nearClock) {
+            // Soft elliptical scrim around the block only (keeps the clock area untouched).
+            val cx = x0 + blockW / 2f
+            val rx = blockW * 0.78f
+            val ry = kh * 1.35f
+            c.save()
+            c.scale(1f, ry / rx, cx, cy)
+            c.drawCircle(cx, cy, rx, Paint(Paint.ANTI_ALIAS_FLAG).apply {
+                shader = RadialGradient(cx, cy, rx,
+                    intArrayOf(ColorUtils.setAlphaComponent(scrimColor, scrimAlpha - 20),
+                        ColorUtils.setAlphaComponent(scrimColor, (scrimAlpha - 20) / 2),
+                        ColorUtils.setAlphaComponent(scrimColor, 0)),
+                    floatArrayOf(0f, 0.6f, 1f), Shader.TileMode.CLAMP)
+            })
+            c.restore()
+        }
         val kx = x0 - kb.left
         val ky = cy - kh / 2f - kb.top
 

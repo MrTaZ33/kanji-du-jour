@@ -35,8 +35,8 @@
     <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
     <string name="wp_pick">Choisir mon image</string>
     <string name="wp_remove">Fond uni</string>
-    <string name="wp_position">Position du kanji</string>
-    <string name="wp_top">Haut</string>
+    <string name="wp_position">Position du kanji (« Bas » recouvre le capteur d\'empreinte)</string>
+    <string name="wp_top">Près de l\'horloge</string>
     <string name="wp_center">Centre</string>
     <string name="wp_bottom">Bas</string>
     <string name="wp_size">Taille</string>
