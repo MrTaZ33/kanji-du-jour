@@ -2,12 +2,12 @@ package com.kanjidujour.app
 
 /** One flashcard: a hiragana or katakana character (or combination). */
 data class KanaCard(
-    val id: String,          // "h:あ" or "k:ア"
-    val char: String,
+    override val id: String,          // "h:あ" or "k:ア"
+    override val char: String,
     val romaji: String,
     val katakana: Boolean,
     val group: Int,          // index in Kana.GROUP_NAMES
-) {
+) : Card {
     /** The same sound in the other script (あ <-> ア). */
     val counterpart: String get() = if (katakana) Kana.toHiragana(char) else Kana.toKatakana(char)
 }

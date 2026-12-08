@@ -63,12 +63,12 @@
             app:icon="@drawable/ic_school" />
 
         <Button
-            android:id="@+id/btn_history"
+            android:id="@+id/btn_kanji_quiz"
             style="@style/Widget.Material3.Button.TonalButton"
             android:layout_width="match_parent"
             android:layout_height="56dp"
             android:layout_marginTop="8dp"
-            android:text="@string/history"
-            app:icon="@drawable/ic_history" />
+            android:text="@string/kanji_quiz_open"
+            app:icon="@drawable/ic_school" />
     </LinearLayout>
 </LinearLayout>

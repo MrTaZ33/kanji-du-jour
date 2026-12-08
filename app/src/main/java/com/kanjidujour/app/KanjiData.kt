@@ -21,7 +21,9 @@ data class Kanji(
     val radicalFr: String,
     val grade: Int,                // 1-6 primary school, 8 secondary, 9-10 names; 0 unknown
     val freq: Int,                 // rank in newspapers, 9999 when unknown
-) {
+) : Card {
+    override val id: String get() = "j:$k"
+    override val char: String get() = k
     val meaningText: String get() = meanings.joinToString(", ")
 }
 

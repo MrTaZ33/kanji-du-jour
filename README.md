@@ -9,6 +9,7 @@ Application Android qui affiche un kanji par jour : sa lecture principale en hir
 - Fond d'écran verrouillé : chaque jour, le kanji est dessiné sur ton image. En option.
 - Niveaux JLPT N5 à N1, un ou plusieurs à la fois. Chaque jour, l'appli passe au niveau suivant de ta sélection. Un niveau recommence au premier kanji après le dernier.
 - Quiz kana : flashcards hiragana et katakana avec répétition espacée. Tu choisis les catégories : monographes, diacritiques, digrammes et digrammes diacritiques.
+- Kanji quiz : flashcards avec répétition espacée sur les kanji déjà vus en kanji du jour.
 - Historique des kanji déjà vus, avec le détail de chacun.
 
 ## Compiler

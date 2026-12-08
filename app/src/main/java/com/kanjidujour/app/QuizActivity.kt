@@ -27,10 +27,17 @@ import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
 import java.util.Locale
 
-/** Daily hiragana / katakana flashcards with spaced repetition. */
+/** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
 class QuizActivity : AppCompatActivity() {
 
-    private var session = mutableListOf<KanaCard>()
+    companion object {
+        const val EXTRA_KANJI = "kanji"
+    }
+
+    private val kanjiMode by lazy { intent.getBooleanExtra(EXTRA_KANJI, false) }
+    private val deck: Deck<out Card> get() = if (kanjiMode) KanjiSrs else Srs
+
+    private var session = mutableListOf<Card>()
     private var total = 0
     private var answered = 0
     private var firstTryGood = 0
@@ -63,6 +70,11 @@ class QuizActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setScreen(R.layout.activity_quiz)
+        if (kanjiMode) {
+            title = getString(R.string.kanji_quiz_title)
+            listOf(R.id.q_kana_settings, R.id.q_kana_settings2).forEach { findViewById<View>(it).visibility = View.GONE }
+            findViewById<View>(R.id.q_kanji_how).visibility = View.VISIBLE
+        }
         onBackPressedDispatcher.addCallback(this, backToHome)
 
         tts = TextToSpeech(this) { status ->
@@ -100,7 +112,7 @@ class QuizActivity : AppCompatActivity() {
         }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).addOnButtonCheckedListener { _, id, checked ->
             if (ignoreEvents || !checked) return@addOnButtonCheckedListener
-            Srs.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
+            deck.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
             showHome()
         }
         Notifier.cancelQuizReminder(this)
@@ -125,7 +137,7 @@ class QuizActivity : AppCompatActivity() {
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.quiz_reset)
                 .setMessage(R.string.quiz_reset_confirm)
-                .setPositiveButton(R.string.ok) { _, _ -> Srs.reset(this); showHome() }
+                .setPositiveButton(R.string.ok) { _, _ -> deck.reset(this); showHome() }
                 .setNegativeButton(R.string.cancel, null)
                 .show()
         }
@@ -152,13 +164,16 @@ class QuizActivity : AppCompatActivity() {
 
     private fun showHome() {
         show(R.id.q_home)
-        val due = Srs.dueCards(this).size
-        val new = Srs.newCards(this).size
+        val due = deck.dueCards(this).size
+        val new = deck.newCards(this).size
         val start = findViewById<Button>(R.id.q_start)
-        findViewById<TextView>(R.id.q_today).text =
-            if (due + new == 0) getString(R.string.quiz_nothing) else getString(R.string.quiz_today, due, new)
+        findViewById<TextView>(R.id.q_today).text = when {
+            due + new > 0 -> getString(R.string.quiz_today, due, new)
+            kanjiMode && deck.enabledCards(this).isEmpty() -> getString(R.string.kanji_quiz_empty)
+            else -> getString(R.string.quiz_nothing)
+        }
         start.isEnabled = due + new > 0
-        val streak = Srs.streak(this)
+        val streak = deck.streak(this)
         findViewById<TextView>(R.id.q_streak).apply {
             visibility = if (streak > 0) View.VISIBLE else View.GONE
             text = getString(R.string.quiz_streak, streak)
@@ -175,7 +190,7 @@ class QuizActivity : AppCompatActivity() {
             val m = Srs.reminderMinutes(this@QuizActivity)
             text = getString(R.string.quiz_reminder_time, String.format(Locale.FRANCE, "%02d:%02d", m / 60, m % 60))
         }
-        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[Srs.newPerDay(this)] ?: R.id.q_new10)
+        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[deck.newPerDay(this)] ?: R.id.q_new10)
         ignoreEvents = false
         buildGrids()
     }
@@ -183,9 +198,10 @@ class QuizActivity : AppCompatActivity() {
     private fun buildGrids() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
-        val cell = dp(40)
-        val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
-            .map { ContextCompat.getColor(this, it) }
+        if (kanjiMode) {
+            addGrid(container, KanjiSrs.enabledCards(this)) { "${it.k}, ${it.mainKana}" }
+            return
+        }
         for (kata in listOf(false, true)) {
             if (kata && !Srs.katakanaOn(this) || !kata && !Srs.hiraganaOn(this)) continue
             container.addView(TextView(this).apply {
@@ -194,31 +210,39 @@ class QuizActivity : AppCompatActivity() {
                 setPadding(0, dp(14), 0, dp(6))
             })
             Kana.all.filter { it.katakana == kata }.groupBy { it.group }.forEach { (group, cards) ->
-            if (!Srs.groupOn(this, group)) return@forEach
-            container.addView(TextView(this).apply {
-                text = Kana.GROUP_NAMES[group]
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
-                setPadding(0, dp(8), 0, dp(2))
-            })
-            val grid = GridLayout(this).apply { columnCount = 8 }
-            cards.forEach { card ->
-                val lvl = Srs.level(this, card.id)
-                grid.addView(TextView(this).apply {
-                    text = card.char
-                    typeface = serif
-                    gravity = Gravity.CENTER
-                    setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
-                    setBackgroundColor(colors[lvl])
-                    setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
-                    contentDescription = "${card.char}, ${card.romaji}, ${levelNames[lvl]}"
-                    layoutParams = GridLayout.LayoutParams().apply {
-                        width = cell; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2))
-                    }
+                if (!Srs.groupOn(this, group)) return@forEach
+                container.addView(TextView(this).apply {
+                    text = Kana.GROUP_NAMES[group]
+                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
+                    setPadding(0, dp(8), 0, dp(2))
                 })
-            }
-            container.addView(grid)
+                addGrid(container, cards) { "${it.char}, ${it.romaji}" }
             }
         }
+    }
+
+    /** One colored cell per card, by learning level. */
+    private fun <C : Card> addGrid(container: LinearLayout, cards: List<C>, describe: (C) -> String) {
+        val cell = dp(40)
+        val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
+            .map { ContextCompat.getColor(this, it) }
+        val grid = GridLayout(this).apply { columnCount = 8 }
+        cards.forEach { card ->
+            val lvl = deck.level(this, card.id)
+            grid.addView(TextView(this).apply {
+                text = card.char
+                typeface = serif
+                gravity = Gravity.CENTER
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
+                setBackgroundColor(colors[lvl])
+                setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
+                contentDescription = "${describe(card)}, ${levelNames[lvl]}"
+                layoutParams = GridLayout.LayoutParams().apply {
+                    width = cell; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2))
+                }
+            })
+        }
+        container.addView(grid)
     }
 
     private val levelNames by lazy { resources.getStringArray(R.array.kana_levels) }
@@ -231,10 +255,11 @@ class QuizActivity : AppCompatActivity() {
 
     // ------------------------------------------------------------------ session
     private fun startSession() {
-        if (Srs.enabledCards(this).isEmpty()) {
-            Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show(); return
+        if (deck.enabledCards(this).isEmpty()) {
+            if (!kanjiMode) Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show()
+            return
         }
-        session = Srs.buildSession(this)
+        session = deck.buildSession(this).toMutableList()
         if (session.isEmpty()) { showHome(); return }
         total = session.size
         answered = 0
@@ -247,17 +272,31 @@ class QuizActivity : AppCompatActivity() {
     private fun showCard() {
         val card = session.first()
         revealed = false
-        val isNew = Srs.states(this)[card.id]?.seen != true
-        findViewById<TextView>(R.id.q_kind).text =
-            getString(if (card.katakana) R.string.quiz_kind_kata else R.string.quiz_kind_hira) +
-                " · " + Kana.GROUP_NAMES[card.group].uppercase() +
-                if (isNew) " " + getString(R.string.quiz_kind_new) else ""
-        findViewById<TextView>(R.id.q_char).text = card.char
-        findViewById<TextView>(R.id.q_romaji).apply { text = card.romaji; visibility = View.INVISIBLE }
-        findViewById<TextView>(R.id.q_other).apply {
-            text = getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
-            visibility = View.INVISIBLE
+        val isNew = deck.states(this)[card.id]?.seen != true
+        val kind: String
+        val answer: String
+        val detail: String
+        when (card) {
+            is KanaCard -> {
+                kind = getString(if (card.katakana) R.string.quiz_kind_kata else R.string.quiz_kind_hira) +
+                    " · " + Kana.GROUP_NAMES[card.group].uppercase()
+                answer = card.romaji
+                detail = getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
+            }
+            is Kanji -> {
+                kind = getString(R.string.quiz_kind_kanji, card.level)
+                answer = if (card.mainWord != card.k) "${card.mainWord} ${card.mainKana}" else card.mainKana
+                detail = listOfNotNull(
+                    card.mainRomaji, card.meaningText,
+                    card.exWord.takeIf { it.isNotEmpty() }?.let { "$it  ${card.exKana}  ${card.exRomaji}" },
+                ).joinToString("\n")
+            }
+            else -> error("unknown card ${card.id}")
         }
+        findViewById<TextView>(R.id.q_kind).text = kind + if (isNew) " " + getString(R.string.quiz_kind_new) else ""
+        findViewById<TextView>(R.id.q_char).text = card.char
+        findViewById<TextView>(R.id.q_romaji).apply { text = answer; visibility = View.INVISIBLE }
+        findViewById<TextView>(R.id.q_other).apply { text = detail; visibility = View.INVISIBLE }
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
         findViewById<View>(R.id.q_show).visibility = View.VISIBLE
         findViewById<View>(R.id.q_grades).visibility = View.GONE
@@ -280,8 +319,8 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
         findViewById<View>(R.id.q_show).visibility = View.GONE
         findViewById<View>(R.id.q_grades).visibility = View.VISIBLE
-        val s = Srs.state(this, card.id)
-        fun label(g: Grade) = Srs.preview(s, g).let { if (it == 0) getString(R.string.quiz_now) else getString(R.string.quiz_days, it) }
+        val s = deck.state(this, card.id)
+        fun label(g: Grade) = deck.preview(s, g).let { if (it == 0) getString(R.string.quiz_now) else getString(R.string.quiz_days, it) }
         findViewById<Button>(R.id.q_again).text = getString(R.string.quiz_again, label(Grade.AGAIN))
         findViewById<Button>(R.id.q_hard).text = getString(R.string.quiz_hard, label(Grade.HARD))
         findViewById<Button>(R.id.q_good).text = getString(R.string.quiz_good, label(Grade.GOOD))
@@ -290,13 +329,14 @@ class QuizActivity : AppCompatActivity() {
 
     private fun speak() {
         if (!ttsReady) return
-        val text = session.firstOrNull()?.char ?: return
+        val card = session.firstOrNull() ?: return
+        val text = if (card is Kanji) card.mainKana else card.char
         tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kana")
     }
 
     private fun grade(g: Grade) {
         val card = session.removeAt(0)
-        Srs.answer(this, card, g)
+        deck.answer(this, card.id, g)
         answered++
         if (g == Grade.AGAIN) {
             failedThisSession += card.id

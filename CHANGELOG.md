@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.8.0
+- Kanji quiz : flashcards avec répétition espacée sur les kanji déjà vus en kanji du jour. La progression est séparée de celle du quiz kana.
+- Accueil : bouton Kanji quiz. L'historique passe dans la barre du haut, à côté des réglages.
+
 ## 2.7.2
 - Ajustement de la carte du kanji : le kanji en grand à gauche, la lecture, le romaji et le sens à droite, les autres infos en dessous.
 

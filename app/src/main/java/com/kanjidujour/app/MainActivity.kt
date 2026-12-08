@@ -33,7 +33,9 @@ class MainActivity : AppCompatActivity() {
         val pad = (16 * resources.displayMetrics.density).toInt()
         findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
         findViewById<Button>(R.id.btn_quiz).setOnClickListener { startActivity(Intent(this, QuizActivity::class.java)) }
-        findViewById<Button>(R.id.btn_history).setOnClickListener { startActivity(Intent(this, HistoryActivity::class.java)) }
+        findViewById<Button>(R.id.btn_kanji_quiz).setOnClickListener {
+            startActivity(Intent(this, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))
+        }
     }
 
     /** On a short screen or a large font, drop the least useful lines until the kanji gets 72 dp. */
@@ -56,8 +58,12 @@ class MainActivity : AppCompatActivity() {
     }
 
     override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId != R.id.action_settings) return super.onOptionsItemSelected(item)
-        startActivity(Intent(this, SettingsActivity::class.java))
+        val target = when (item.itemId) {
+            R.id.action_settings -> SettingsActivity::class.java
+            R.id.action_history -> HistoryActivity::class.java
+            else -> return super.onOptionsItemSelected(item)
+        }
+        startActivity(Intent(this, target))
         return true
     }
 
@@ -69,6 +75,7 @@ class MainActivity : AppCompatActivity() {
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
             val todo = Srs.dueCards(this).size + Srs.newCards(this).size
+            val kanjiTodo = KanjiSrs.dueCards(this).size + KanjiSrs.newCards(this).size
             runOnUiThread {
                 DetailBinder.bind(findViewById(R.id.detail), k)
                 fitCard()
@@ -76,6 +83,8 @@ class MainActivity : AppCompatActivity() {
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
                 findViewById<Button>(R.id.btn_quiz).text =
                     if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open)
+                findViewById<Button>(R.id.btn_kanji_quiz).text =
+                    if (kanjiTodo > 0) getString(R.string.kanji_quiz_open_due, kanjiTodo) else getString(R.string.kanji_quiz_open)
             }
         }
         Updater.refreshAll(this)
