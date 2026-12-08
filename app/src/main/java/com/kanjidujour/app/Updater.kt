@@ -1,0 +1,41 @@
+package com.kanjidujour.app
+
+import android.app.AlarmManager
+import android.app.PendingIntent
+import android.content.Context
+import android.content.Intent
+import java.time.LocalDate
+import java.time.ZoneId
+import kotlin.concurrent.thread
+
+/** Refreshes every place where the kanji of the day is shown. */
+object Updater {
+
+    fun refreshAll(ctx: Context, done: (() -> Unit)? = null) {
+        val app = ctx.applicationContext
+        thread(name = "kanji-refresh") {
+            try {
+                val k = DailyKanji.today(app)
+                KanjiWidget.updateAll(app, k)
+                if (Settings.notificationEnabled(app)) Notifier.show(app, k) else Notifier.cancel(app)
+                if (Settings.wallpaperEnabled(app)) LockWallpaper.applyIfNeeded(app, k)
+                scheduleNextDay(app)
+            } finally {
+                done?.invoke()
+            }
+        }
+    }
+
+    /** Wakes the app just after midnight to switch to the next kanji. */
+    fun scheduleNextDay(ctx: Context) {
+        val am = ctx.getSystemService(AlarmManager::class.java)
+        val next = LocalDate.now().plusDays(1).atStartOfDay(ZoneId.systemDefault())
+            .toInstant().toEpochMilli() + 5_000
+        val pi = PendingIntent.getBroadcast(
+            ctx, 0,
+            Intent(ctx, DailyReceiver::class.java).setAction(DailyReceiver.ACTION_NEW_DAY),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
+    }
+}
