@@ -17,9 +17,9 @@
     <string name="notif_switch_sub">Affiche le kanji dans les notifications de l\'écran verrouillé</string>
     <string name="notif_denied">Autorise les notifications pour Kanji du jour dans les paramètres Android.</string>
     <string name="wallpaper_switch">Fond d\'écran verrouillé</string>
-    <string name="wallpaper_switch_sub">Génère chaque jour une image du kanji comme fond d\'écran verrouillé</string>
+    <string name="wallpaper_switch_sub">Chaque jour à minuit, le kanji est dessiné par-dessus ton image et mis en fond d\'écran verrouillé.</string>
     <string name="wallpaper_title">Remplacer le fond d\'écran verrouillé ?</string>
-    <string name="wallpaper_msg">Ton fond d\'écran verrouillé actuel sera remplacé chaque jour par une image du kanji (couleurs selon le thème clair ou sombre). L\'écran d\'accueil ne change pas.</string>
+    <string name="wallpaper_msg">Ton fond d\'écran verrouillé sera remplacé chaque jour par ton image avec le kanji du jour par-dessus. Pense à choisir ton image (la même que ton fond actuel) avec « Choisir mon image ». L\'écran d\'accueil ne change pas.</string>
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Tu peux remettre ton ancien fond dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Ajouter le widget</string>
@@ -32,4 +32,18 @@
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
     <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia).</string>
+    <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
+    <string name="wp_pick">Choisir mon image</string>
+    <string name="wp_remove">Fond uni</string>
+    <string name="wp_position">Position du kanji</string>
+    <string name="wp_top">Haut</string>
+    <string name="wp_center">Centre</string>
+    <string name="wp_bottom">Bas</string>
+    <string name="wp_size">Taille</string>
+    <string name="wp_small">Petit</string>
+    <string name="wp_medium">Moyen</string>
+    <string name="wp_large">Grand</string>
+    <string name="wp_apply">Appliquer maintenant</string>
+    <string name="wp_import_failed">Impossible de lire cette image.</string>
+    <string name="wp_failed">Impossible de changer le fond d\'écran.</string>
 </resources>

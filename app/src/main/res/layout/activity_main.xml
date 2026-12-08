@@ -78,6 +78,79 @@
             android:layout_marginTop="0dp"
             android:text="@string/wallpaper_switch_sub" />
 
+        <ImageView
+            android:id="@+id/wp_preview"
+            android:layout_width="wrap_content"
+            android:layout_height="360dp"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="12dp"
+            android:adjustViewBounds="true"
+            android:contentDescription="@string/wp_preview"
+            android:scaleType="fitCenter" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_pick"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="8dp"
+                android:layout_weight="1"
+                android:text="@string/wp_pick" />
+
+            <Button
+                android:id="@+id/btn_remove"
+                style="?attr/materialButtonOutlinedStyle"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/wp_remove" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/wp_position" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/pos_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <Button android:id="@+id/pos_top" style="@style/LevelButton" android:text="@string/wp_top" />
+            <Button android:id="@+id/pos_center" style="@style/LevelButton" android:text="@string/wp_center" />
+            <Button android:id="@+id/pos_bottom" style="@style/LevelButton" android:text="@string/wp_bottom" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <TextView
+            style="@style/Help"
+            android:text="@string/wp_size" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/size_group"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <Button android:id="@+id/size_s" style="@style/LevelButton" android:text="@string/wp_small" />
+            <Button android:id="@+id/size_m" style="@style/LevelButton" android:text="@string/wp_medium" />
+            <Button android:id="@+id/size_l" style="@style/LevelButton" android:text="@string/wp_large" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <Button
+            android:id="@+id/btn_apply"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/wp_apply" />
+
         <TextView
             style="@style/Section"
             android:text="@string/widget_help_title" />

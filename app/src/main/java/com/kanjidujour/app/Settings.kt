@@ -1,6 +1,7 @@
 package com.kanjidujour.app
 
 import android.content.Context
+import java.io.File
 
 object Settings {
     private fun prefs(ctx: Context) = ctx.getSharedPreferences("settings", Context.MODE_PRIVATE)
@@ -11,7 +12,25 @@ object Settings {
     fun wallpaperEnabled(ctx: Context) = prefs(ctx).getBoolean("wallpaper", false)
     fun setWallpaperEnabled(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("wallpaper", v).apply()
 
-    /** Last kanji drawn as lock screen wallpaper, to avoid re-setting it needlessly. */
+    /** Signature of the last wallpaper applied, to avoid re-setting it needlessly. */
     fun wallpaperKanji(ctx: Context) = prefs(ctx).getString("wallpaper_k", null)
     fun setWallpaperKanji(ctx: Context, v: String?) = prefs(ctx).edit().putString("wallpaper_k", v).apply()
+
+    /** Vertical anchor of the text block: 0 = top, 1 = center, 2 = bottom. */
+    fun wallpaperPosition(ctx: Context) = prefs(ctx).getInt("wp_pos", 2)
+    fun setWallpaperPosition(ctx: Context, v: Int) = prefs(ctx).edit().putInt("wp_pos", v).apply()
+
+    /** Text size: 0 = small, 1 = medium, 2 = large. */
+    fun wallpaperSize(ctx: Context) = prefs(ctx).getInt("wp_size", 1)
+    fun setWallpaperSize(ctx: Context, v: Int) = prefs(ctx).edit().putInt("wp_size", v).apply()
+
+    /** The user's own image, used as background under the kanji. */
+    fun baseImage(ctx: Context) = File(ctx.filesDir, "lock_base.jpg")
+
+    /** Changes whenever something that affects the rendered wallpaper changes. */
+    fun wallpaperSignature(ctx: Context, k: Kanji, dark: Boolean): String {
+        val base = baseImage(ctx)
+        return listOf(k.k, dark, wallpaperPosition(ctx), wallpaperSize(ctx),
+            if (base.exists()) base.lastModified() else 0).joinToString("|")
+    }
 }

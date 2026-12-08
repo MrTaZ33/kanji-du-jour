@@ -6,6 +6,8 @@ import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
 import android.widget.Button
+import android.widget.ImageView
+import androidx.activity.result.PickVisualMediaRequest
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
@@ -22,6 +24,22 @@ class MainActivity : AppCompatActivity() {
     private lateinit var notifSwitch: MaterialSwitch
     private lateinit var wallSwitch: MaterialSwitch
     private var ignoreEvents = false
+
+    private lateinit var posGroup: MaterialButtonToggleGroup
+    private lateinit var sizeGroup: MaterialButtonToggleGroup
+    private val posButtons = mapOf(0 to R.id.pos_top, 1 to R.id.pos_center, 2 to R.id.pos_bottom)
+    private val sizeButtons = mapOf(0 to R.id.size_s, 1 to R.id.size_m, 2 to R.id.size_l)
+
+    private val pickImage = registerForActivityResult(ActivityResultContracts.PickVisualMedia()) { uri ->
+        if (uri == null) return@registerForActivityResult
+        thread {
+            val ok = LockWallpaper.importBase(this, uri)
+            runOnUiThread {
+                if (!ok) Toast.makeText(this, R.string.wp_import_failed, Toast.LENGTH_LONG).show()
+                wallpaperChanged()
+            }
+        }
+    }
 
     private val levelButtons = mapOf(5 to R.id.btn_n5, 4 to R.id.btn_n4, 3 to R.id.btn_n3, 2 to R.id.btn_n2, 1 to R.id.btn_n1)
 
@@ -89,6 +107,34 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        posGroup = findViewById(R.id.pos_group)
+        sizeGroup = findViewById(R.id.size_group)
+        posGroup.addOnButtonCheckedListener { _, id, checked ->
+            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
+            Settings.setWallpaperPosition(this, posButtons.entries.first { it.value == id }.key)
+            wallpaperChanged()
+        }
+        sizeGroup.addOnButtonCheckedListener { _, id, checked ->
+            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
+            Settings.setWallpaperSize(this, sizeButtons.entries.first { it.value == id }.key)
+            wallpaperChanged()
+        }
+        findViewById<Button>(R.id.btn_pick).setOnClickListener {
+            pickImage.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
+        }
+        findViewById<Button>(R.id.btn_remove).setOnClickListener {
+            LockWallpaper.removeBase(this)
+            wallpaperChanged()
+        }
+        findViewById<Button>(R.id.btn_apply).setOnClickListener {
+            thread {
+                val ok = LockWallpaper.applyIfNeeded(this, DailyKanji.today(this), force = true)
+                runOnUiThread {
+                    Toast.makeText(this, if (ok) R.string.wallpaper_done else R.string.wp_failed, Toast.LENGTH_SHORT).show()
+                }
+            }
+        }
+
         findViewById<Button>(R.id.btn_history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -119,8 +165,27 @@ class MainActivity : AppCompatActivity() {
                 levelGroup.check(levelButtons.getValue(lvl))
                 notifSwitch.isChecked = Settings.notificationEnabled(this) && Notifier.canPost(this)
                 wallSwitch.isChecked = Settings.wallpaperEnabled(this)
+                posGroup.check(posButtons.getValue(Settings.wallpaperPosition(this)))
+                sizeGroup.check(sizeButtons.getValue(Settings.wallpaperSize(this)))
                 ignoreEvents = false
             }
+        }
+        updatePreview()
+    }
+
+    /** A wallpaper setting changed: refresh the preview, and the wallpaper itself if enabled. */
+    private fun wallpaperChanged() {
+        updatePreview()
+        if (Settings.wallpaperEnabled(this)) Updater.refreshAll(this)
+    }
+
+    private fun updatePreview() {
+        thread {
+            val k = DailyKanji.today(this)
+            val (w, h) = LockWallpaper.screenSize(this)
+            val scale = 720f / h
+            val bmp = LockWallpaper.render(this, k, (w * scale).toInt(), (h * scale).toInt())
+            runOnUiThread { findViewById<ImageView>(R.id.wp_preview).setImageBitmap(bmp) }
         }
     }
 }
