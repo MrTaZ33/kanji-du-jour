@@ -16,7 +16,8 @@ data class Kanji(
     val exWord: String,
     val exKana: String,
     val exRomaji: String,
-    val more: List<List<String>>,  // other common words: [word, kana, romaji]
+    val exTr: String,              // translation of exWord, "en:" prefix when only English exists
+    val more: List<List<String>>,  // other common words: [word, kana, romaji, translation]
     val radical: String,
     val radicalFr: String,
     val grade: Int,                // 1-6 primary school, 8 secondary, 9-10 names; 0 unknown
@@ -58,6 +59,7 @@ object KanjiData {
                 exWord = o.getString("exWord"),
                 exKana = o.getString("exKana"),
                 exRomaji = o.getString("exRomaji"),
+                exTr = o.optString("exTr"),
                 more = o.optJSONArray("more")?.let { a -> List(a.length()) { a.getJSONArray(it).strings() } }.orEmpty(),
                 radical = o.optString("rad"),
                 radicalFr = o.optString("radFr"),

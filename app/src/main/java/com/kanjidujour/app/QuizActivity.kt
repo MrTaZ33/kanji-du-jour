@@ -25,6 +25,8 @@ import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import com.google.android.material.timepicker.MaterialTimePicker
 import com.google.android.material.timepicker.TimeFormat
+import java.time.LocalDate
+import java.time.format.TextStyle
 import java.util.Locale
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
@@ -49,6 +51,7 @@ class QuizActivity : AppCompatActivity() {
     private val serif by lazy { ResourcesCompat.getFont(this, R.font.serif_jp_semibold) }
 
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
+    private val sessionButtons = mapOf(1 to R.id.q_s1, 2 to R.id.q_s2, 3 to R.id.q_s3, 5 to R.id.q_s5)
     private var ignoreEvents = false
     private val groupSwitches = mutableListOf<MaterialSwitch>()
 
@@ -133,6 +136,11 @@ class QuizActivity : AppCompatActivity() {
             }
             picker.show(supportFragmentManager, "reminder_time")
         }
+        findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).addOnButtonCheckedListener { _, id, checked ->
+            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
+            deck.setMaxSessions(this, sessionButtons.entries.first { it.value == id }.key)
+            showHome()
+        }
         findViewById<Button>(R.id.q_reset).setOnClickListener {
             MaterialAlertDialogBuilder(this)
                 .setTitle(R.string.quiz_reset)
@@ -167,18 +175,16 @@ class QuizActivity : AppCompatActivity() {
         val due = deck.dueCards(this).size
         val new = deck.newCards(this).size
         val start = findViewById<Button>(R.id.q_start)
+        val sessionsLeft = deck.sessionsLeft(this)
         findViewById<TextView>(R.id.q_today).text = when {
+            sessionsLeft == 0 -> getString(R.string.quiz_sessions_done, deck.maxSessions(this))
             due + new > 0 -> getString(R.string.quiz_today, due, new)
             kanjiMode && !KanjiSrs.unlocked(this) ->
                 getString(R.string.kanji_quiz_locked, KanjiSrs.unlockAt(this), KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
         }
-        start.isEnabled = due + new > 0
-        val streak = deck.streak(this)
-        findViewById<TextView>(R.id.q_streak).apply {
-            visibility = if (streak > 0) View.VISIBLE else View.GONE
-            text = getString(R.string.quiz_streak, streak)
-        }
+        start.isEnabled = sessionsLeft > 0 && due + new > 0
+        showStreak()
         ignoreEvents = true
         findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(this)
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
@@ -192,8 +198,45 @@ class QuizActivity : AppCompatActivity() {
             text = getString(R.string.quiz_reminder_time, String.format(Locale.FRANCE, "%02d:%02d", m / 60, m % 60))
         }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[deck.newPerDay(this)] ?: R.id.q_new10)
+        findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).check(sessionButtons[deck.maxSessions(this)] ?: R.id.q_s1)
         ignoreEvents = false
         buildGrids()
+    }
+
+    /** Streak, record, a dot per day of the last week (green when a session was finished). */
+    private fun showStreak() {
+        val streak = deck.streak(this)
+        val best = deck.best(this)
+        findViewById<TextView>(R.id.q_streak).text = when {
+            streak == 0 -> getString(R.string.quiz_streak_none)
+            best > streak -> getString(R.string.quiz_streak_best, streak, best)
+            else -> getString(R.string.quiz_streak, streak)
+        }
+        findViewById<TextView>(R.id.q_streak_hint).text = getString(
+            when {
+                deck.studiedToday(this) -> R.string.quiz_streak_done
+                streak > 0 -> R.string.quiz_streak_keep
+                else -> R.string.quiz_streak_start
+            }
+        )
+        val week = findViewById<LinearLayout>(R.id.q_week)
+        week.removeAllViews()
+        val today = LocalDate.now()
+        deck.week(this).forEachIndexed { i, done ->
+            val day = today.minusDays(6L - i).dayOfWeek
+            week.addView(TextView(this).apply {
+                text = day.getDisplayName(TextStyle.NARROW, Locale.FRANCE)
+                gravity = Gravity.CENTER
+                setBackgroundResource(if (done) R.drawable.bg_day_done else R.drawable.bg_day_empty)
+                setTextColor(if (done) 0xFFFFFFFF.toInt() else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+                if (i == 6) setTypeface(typeface, android.graphics.Typeface.BOLD)
+                contentDescription = getString(
+                    if (done) R.string.quiz_day_done else R.string.quiz_day_missed,
+                    day.getDisplayName(TextStyle.FULL, Locale.FRANCE),
+                )
+                layoutParams = LinearLayout.LayoutParams(dp(32), dp(32)).apply { setMargins(dp(3), 0, dp(3), 0) }
+            })
+        }
     }
 
     private fun buildGrids() {
@@ -290,6 +333,7 @@ class QuizActivity : AppCompatActivity() {
                 detail = listOfNotNull(
                     card.mainRomaji, card.meaningText,
                     card.exWord.takeIf { it.isNotEmpty() }?.let { "$it  ${card.exKana}  ${card.exRomaji}" },
+                    card.exTr.takeIf { it.isNotEmpty() && !it.startsWith("en:") },
                 ).joinToString("\n")
             }
             else -> error("unknown card ${card.id}")
@@ -348,7 +392,13 @@ class QuizActivity : AppCompatActivity() {
         }
         if (session.isEmpty()) {
             show(R.id.q_done)
-            findViewById<TextView>(R.id.q_done_text).text = getString(R.string.quiz_done, total, firstTryGood)
+            deck.finishSession(this)
+            val streak = deck.streak(this)
+            findViewById<TextView>(R.id.q_done_text).text = listOfNotNull(
+                getString(R.string.quiz_done, total, firstTryGood),
+                getString(R.string.quiz_streak, streak),
+                getString(R.string.quiz_new_record).takeIf { streak > 1 && streak >= deck.best(this) },
+            ).joinToString("\n\n")
         } else showCard()
     }
 

@@ -65,8 +65,9 @@ object Notifier {
 
     /** Daily quiz reminder, posted only when cards are left for today. */
     fun remindQuiz(ctx: Context) {
-        val count = Srs.dueCards(ctx).size + Srs.newCards(ctx).size
-        if (count == 0 || !canPost(ctx)) return
+        val count = Srs.todayCount(ctx)
+        if (count == 0 || Srs.studiedToday(ctx) || !canPost(ctx)) return
+        val streak = Srs.streak(ctx)
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(QUIZ_CHANNEL, ctx.getString(R.string.quiz_channel), NotificationManager.IMPORTANCE_DEFAULT)
         )
@@ -77,7 +78,10 @@ object Notifier {
         val n = NotificationCompat.Builder(ctx, QUIZ_CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
             .setContentTitle(ctx.getString(R.string.quiz_title))
-            .setContentText(ctx.getString(R.string.quiz_reminder_text, count))
+            .setContentText(
+                if (streak > 0) ctx.getString(R.string.quiz_reminder_streak, count, streak)
+                else ctx.getString(R.string.quiz_reminder_text, count)
+            )
             .setCategory(NotificationCompat.CATEGORY_REMINDER)
             .setAutoCancel(true)
             .setContentIntent(open)

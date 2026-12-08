@@ -47,13 +47,31 @@
                         android:gravity="center"
                         android:textAppearance="?attr/textAppearanceHeadlineSmall" />
 
+                    <!-- Streak: days in a row, the last 7 days, record -->
                     <TextView
                         android:id="@+id/q_streak"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="6dp"
-                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:layout_marginTop="16dp"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceTitleMedium"
                         android:textColor="?attr/colorPrimary" />
+
+                    <LinearLayout
+                        android:id="@+id/q_week"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:orientation="horizontal" />
+
+                    <TextView
+                        android:id="@+id/q_streak_hint"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="?attr/colorOnSurfaceVariant" />
 
                     <Button
                         android:id="@+id/q_start"
@@ -123,6 +141,23 @@
                 <Button android:id="@+id/q_new5" style="@style/LevelButton" android:text="5" />
                 <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
                 <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/quiz_max_sessions" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/q_sessions_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button android:id="@+id/q_s1" style="@style/LevelButton" android:text="1" />
+                <Button android:id="@+id/q_s2" style="@style/LevelButton" android:text="2" />
+                <Button android:id="@+id/q_s3" style="@style/LevelButton" android:text="3" />
+                <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
             </com.google.android.material.button.MaterialButtonToggleGroup>
 
             <LinearLayout

@@ -66,7 +66,7 @@ class MainActivity : AppCompatActivity() {
         val kanji = findViewById<TextView>(R.id.d_kanji)
         val minHeight = 72 * resources.displayMetrics.density
         val steps = listOf<() -> Unit>(
-            { findViewById<TextView>(R.id.d_example).run { text = text.lineSequence().first() } },
+            { DetailBinder.limitWords(findViewById(R.id.d_example), 1) },
             { findViewById<View>(R.id.d_extra).visibility = View.GONE },
         )
         fun step(i: Int) {
@@ -119,8 +119,8 @@ class MainActivity : AppCompatActivity() {
             val lvl = k.level
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
-            val todo = Srs.dueCards(this).size + Srs.newCards(this).size
-            val kanjiTodo = KanjiSrs.dueCards(this).size + KanjiSrs.newCards(this).size
+            val todo = Srs.todayCount(this)
+            val kanjiTodo = KanjiSrs.todayCount(this)
             val strokes = Strokes.load(this, k.k)
             val kanjiSeen = KanjiSrs.seenCount(this)
             val kanjiUnlockAt = KanjiSrs.unlockAt(this)

@@ -56,6 +56,16 @@
     <string name="quiz_today">%1$d à revoir · %2$d nouveau(x)</string>
     <string name="quiz_nothing">Rien à revoir aujourd\'hui.\nLes prochaines cartes arrivent demain.</string>
     <string name="quiz_streak">Série : %1$d jour(s) d\'affilée</string>
+    <string name="quiz_streak_best">Série : %1$d jour(s) d\'affilée · record %2$d</string>
+    <string name="quiz_streak_none">Pas de série en cours</string>
+    <string name="quiz_streak_keep">Finis une session aujourd\'hui pour garder ta série.</string>
+    <string name="quiz_streak_start">Finis une session aujourd\'hui pour lancer une série.</string>
+    <string name="quiz_streak_done">Quiz du jour fait. Ta série continue demain.</string>
+    <string name="quiz_new_record">Nouveau record.</string>
+    <string name="quiz_day_done">%1$s : session finie</string>
+    <string name="quiz_day_missed">%1$s : pas de session</string>
+    <string name="quiz_reminder_streak">%1$d carte(s) à réviser aujourd\'hui. Finis une session pour garder ta série de %2$d jour(s).</string>
+    <string name="word_en">%1$s (en anglais)</string>
     <string name="quiz_start">Commencer</string>
     <string name="quiz_settings">Réglages</string>
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
@@ -69,7 +79,9 @@
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>
-    <string name="quiz_new_per_day">Nouvelles cartes par jour</string>
+    <string name="quiz_new_per_day">Nouvelles cartes par session</string>
+    <string name="quiz_max_sessions">Sessions par jour au maximum</string>
+    <string name="quiz_sessions_done">Tu as fini tes %1$d session(s) du jour.\nReviens demain.</string>
     <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nSans le hasard, les nouvelles cartes des catégories actives arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>

@@ -24,6 +24,6 @@ Pour signer la version release, il faut `keystore.properties` et `kanjidujour.jk
 
 ## Données
 
-- KANJIDIC2 et JMdict © EDRDG, licence CC BY-SA 4.0. Ils fournissent les sens en français, les lectures et les mots courants.
+- KANJIDIC2 et JMdict © EDRDG, licence CC BY-SA 4.0. Ils fournissent les sens en français, les lectures, les mots courants et leurs traductions.
 - Niveaux JLPT : https://github.com/davidluzgouveia/kanji-data
 - Ordre des traits : KanjiVG © Ulrich Apel, licence CC BY-SA 3.0, https://kanjivg.tagaini.net

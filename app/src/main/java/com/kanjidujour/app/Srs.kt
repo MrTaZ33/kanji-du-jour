@@ -41,6 +41,8 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     // ---------------------------------------------------------------- settings
     fun newPerDay(ctx: Context) = prefs(ctx).getInt("new_per_day", 10)
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
+    fun maxSessions(ctx: Context) = prefs(ctx).getInt("max_sessions", 1)
+    fun setMaxSessions(ctx: Context, v: Int) = prefs(ctx).edit().putInt("max_sessions", v).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
@@ -94,8 +96,21 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         return enabledCards(ctx).filter { states(ctx)[it.id]?.let { s -> s.seen && s.due <= t } == true }
     }
 
+    /** Sessions finished today. */
+    fun sessionsToday(ctx: Context): Int {
+        val p = prefs(ctx)
+        return if (p.getLong("session_day", -1) == today()) p.getInt("session_count", 0) else 0
+    }
+
+    fun sessionsLeft(ctx: Context) = max(0, maxSessions(ctx) - sessionsToday(ctx))
+
+    /** Cards the next session would hold; 0 once today's sessions are used up. */
+    fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0) 0 else dueCards(ctx).size + newCards(ctx).size
+
+    /** Each session may add [newPerDay] new cards, up to [maxSessions] sessions a day. */
     fun newCards(ctx: Context): List<C> {
-        val left = max(0, newPerDay(ctx) - newToday(ctx))
+        val allowed = newPerDay(ctx) * minOf(sessionsToday(ctx) + 1, maxSessions(ctx))
+        val left = max(0, allowed - newToday(ctx))
         val unseen = enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }
         return (if (randomOn(ctx)) unseen.shuffled() else unseen).take(left)
     }
@@ -133,24 +148,42 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
             }
         }
         save(ctx)
-        markStudied(ctx)
     }
 
     // ---------------------------------------------------------------- streak
-    private fun markStudied(ctx: Context) {
+    /** Days (epoch days) with a finished session, the last 60 at most. */
+    private fun studyDays(ctx: Context): Set<Long> {
         val p = prefs(ctx)
+        p.getStringSet("days", null)?.let { set -> return set.map { it.toLong() }.toSet() }
+        // before 2.11.0 only the streak length and its last day were stored
         val last = p.getLong("streak_day", -10)
-        val t = today()
-        if (last == t) return
-        val streak = if (last == t - 1) p.getInt("streak", 0) + 1 else 1
-        p.edit().putLong("streak_day", t).putInt("streak", streak).apply()
+        return (0 until p.getInt("streak", 0)).map { last - it }.toSet()
     }
 
-    fun streak(ctx: Context): Int {
+    /** Call when a session ends: counts it and marks today as studied. */
+    fun finishSession(ctx: Context) {
+        val t = today()
+        val days = (studyDays(ctx) + t).filter { it > t - 60 }.map { it.toString() }.toSet()
         val p = prefs(ctx)
-        val last = p.getLong("streak_day", -10)
-        return if (last >= today() - 1) p.getInt("streak", 0) else 0
+        p.edit().putStringSet("days", days)
+            .putLong("session_day", t).putInt("session_count", sessionsToday(ctx) + 1).apply()
+        p.edit().putInt("best", best(ctx)).apply()
     }
+
+    /** Days in a row with a finished session, ending today or yesterday. */
+    fun streak(ctx: Context): Int {
+        val days = studyDays(ctx)
+        var day = if (today() in days) today() else today() - 1
+        var n = 0
+        while (day in days) { n++; day-- }
+        return n
+    }
+
+    fun best(ctx: Context) = max(prefs(ctx).getInt("best", 0), streak(ctx))
+    fun studiedToday(ctx: Context) = today() in studyDays(ctx)
+
+    /** The last 7 days, oldest first: whether a session was finished that day. */
+    fun week(ctx: Context): List<Boolean> = studyDays(ctx).let { d -> (6 downTo 0).map { today() - it in d } }
 
     /** 0 = never seen, 1 = learning, 2 = known (interval ≥ 7 d), 3 = mastered (≥ 21 d). */
     fun level(ctx: Context, id: String): Int {
@@ -166,7 +199,8 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun reset(ctx: Context) {
         synchronized(this) { cache = mutableMapOf() }
         File(ctx.filesDir, file).delete()
-        prefs(ctx).edit().remove("new_day").remove("new_count").remove("streak").remove("streak_day").apply()
+        prefs(ctx).edit().remove("new_day").remove("new_count").remove("streak").remove("streak_day")
+            .remove("days").remove("best").remove("session_day").remove("session_count").apply()
     }
 }
 

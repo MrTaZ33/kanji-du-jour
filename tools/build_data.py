@@ -1,15 +1,18 @@
-"""Generate app/src/main/assets/kanji.json from kanji-data (JLPT levels)
-and jamdict (KANJIDIC2 French meanings + JMdict words).
+"""Generate app/src/main/assets/kanji.json from kanji-data (JLPT levels),
+jamdict (KANJIDIC2 French meanings + JMdict words) and the multilingual
+JMdict.gz from EDRDG (French translations of the example words).
 
-Usage: python3 -I build_data.py <kanji.json> <jamdict.db> <output.json>
+Usage: python3 -I build_data.py <kanji.json> <jamdict.db> <JMdict.gz> <output.json>
 """
+import gzip
 import json
 import re
 import sqlite3
 import sys
 import unicodedata
+import xml.etree.ElementTree as ET
 
-KANJI_JSON, DB, OUT = sys.argv[1:4]
+KANJI_JSON, DB, JMDICT, OUT = sys.argv[1:5]
 
 # ---------------------------------------------------------------- romaji
 DIGRAPHS = {
@@ -91,6 +94,45 @@ for kid, seq, text in kanji_rows:
     words.append((text, kana_by_seq[seq][0], sc))
 words.sort(key=lambda w: (w[2], len(w[0])))
 print(len(words), "common words", file=sys.stderr)
+
+print("Loading JMdict translations…", file=sys.stderr)
+XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
+gloss = {}  # (word, kana) -> (lang, first sense glosses), French preferred
+for _, el in ET.iterparse(gzip.open(JMDICT), events=("end",)):
+    if el.tag != "entry":
+        continue
+    by_lang = {}
+    for sense in el.iter("sense"):
+        for lang in ("fre", "eng"):
+            g = [x.text for x in sense.iter("gloss") if x.get(XML_LANG, "eng") == lang and x.text]
+            if g and lang not in by_lang:
+                by_lang[lang] = g
+    best = ("fr", by_lang["fre"]) if "fre" in by_lang else ("en", by_lang["eng"]) if "eng" in by_lang else None
+    if best:
+        rebs = [r.text for r in el.iter("reb")]
+        for k in [k.text for k in el.iter("keb")] or rebs:
+            for r in rebs:
+                if (k, r) not in gloss or gloss[(k, r)][0] == "en":
+                    gloss[(k, r)] = best
+    el.clear()
+
+
+def translation(word, kana):
+    """Short translation: up to two glosses of the first sense, "en:" prefixed when only English exists."""
+    g = gloss.get((word, kana))
+    if not g:
+        return ""
+    lang, items = g
+    text = ", ".join(items[:2])
+    return text if lang == "fr" else "en:" + text
+
+
+assert translation("毎日", "まいにち") == "chaque jour, tous les jours"
+
+
+def has_fr(w):
+    return gloss.get((w[0], w[1]), ("",))[0] == "fr"
+
 
 KANJI_RE = re.compile(r"[一-鿿々]")
 
@@ -182,9 +224,11 @@ for lit, v in src.items():
     # kanji the learner already knows (same or easier level) when possible.
     cands = sorted((w for w in words if lit in w[0] and w[0] != main[0] and 2 <= len(w[0]) <= 4),
                    key=lambda w: (w[2], abs(len(w[0]) - 2)))
-    ex = next((w for w in cands if known(w[0], lvl)), None) or (cands[0] if cands else None)
-    rest = [w for w in cands if w != ex]
-    more = ([w for w in rest if known(w[0], lvl)] + [w for w in rest if not known(w[0], lvl)])[:2]
+    # prefer, in order: known kanji with a French translation, known kanji, French translation
+    ranked = sorted(cands, key=lambda w: (not known(w[0], lvl), not has_fr(w)))
+    ranked = sorted(ranked[:6], key=lambda w: (not (known(w[0], lvl) and has_fr(w)), not known(w[0], lvl)))
+    ex = ranked[0] if ranked else None
+    more = [w for w in ranked if w != ex][:2]
     rad, rad_fr = radical(lit)
 
     fr = fr_meanings(lit)
@@ -205,7 +249,8 @@ for lit, v in src.items():
         "exWord": ex[0] if ex else "",
         "exKana": ex[1] if ex else "",
         "exRomaji": romaji(ex[1]) if ex else "",
-        "more": [[w[0], w[1], romaji(w[1])] for w in more],
+        "exTr": translation(ex[0], ex[1]) if ex else "",
+        "more": [[w[0], w[1], romaji(w[1]), translation(w[0], w[1])] for w in more],
         "rad": rad,
         "radFr": rad_fr,
         "grade": v.get("grade") or 0,
