@@ -29,6 +29,13 @@
             android:gravity="center"
             android:textAppearance="?attr/textAppearanceLabelLarge" />
 
+        <Button
+            android:id="@+id/btn_quiz"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="12dp"
+            android:text="@string/quiz_open" />
+
         <TextView
             style="@style/Section"
             android:text="@string/level" />

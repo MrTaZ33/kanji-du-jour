@@ -1,0 +1,253 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Home: today's counts, settings, progress grid -->
+    <ScrollView
+        android:id="@+id/q_home"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="16dp">
+
+            <com.google.android.material.card.MaterialCardView
+                style="?attr/materialCardViewFilledStyle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_horizontal"
+                    android:orientation="vertical"
+                    android:padding="20dp">
+
+                    <TextView
+                        android:id="@+id/q_today"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+
+                    <TextView
+                        android:id="@+id/q_streak"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="6dp"
+                        android:textAppearance="?attr/textAppearanceBodyMedium"
+                        android:textColor="@color/accent" />
+
+                    <Button
+                        android:id="@+id/q_start"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="16dp"
+                        android:text="@string/quiz_start" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/quiz_settings" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/q_hira"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_hiragana" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/q_kata"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_katakana" />
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/quiz_new_per_day" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/q_new_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button android:id="@+id/q_new5" style="@style/LevelButton" android:text="5" />
+                <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
+                <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/quiz_how" />
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/quiz_progress" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="0dp"
+                android:text="@string/quiz_legend" />
+
+            <LinearLayout
+                android:id="@+id/q_grids"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/q_reset"
+                style="?attr/borderlessButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                android:text="@string/quiz_reset" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Flashcard -->
+    <LinearLayout
+        android:id="@+id/q_card"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:padding="20dp"
+        android:visibility="gone">
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/q_progress"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/q_remaining"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?android:attr/textColorSecondary" />
+
+        <LinearLayout
+            android:id="@+id/q_tap"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/q_kind"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textAppearance="?attr/textAppearanceLabelLarge"
+                android:textColor="?android:attr/textColorSecondary" />
+
+            <TextView
+                android:id="@+id/q_char"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textSize="150sp" />
+
+            <TextView
+                android:id="@+id/q_romaji"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:textColor="@color/accent"
+                android:textSize="44sp"
+                android:textStyle="bold"
+                android:visibility="invisible" />
+
+            <TextView
+                android:id="@+id/q_other"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                android:textColor="?android:attr/textColorSecondary"
+                android:visibility="invisible" />
+
+            <Button
+                android:id="@+id/q_speak"
+                style="?attr/materialIconButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:text="@string/quiz_listen"
+                android:visibility="invisible" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/q_show"
+            android:layout_width="match_parent"
+            android:layout_height="64dp"
+            android:text="@string/quiz_show" />
+
+        <LinearLayout
+            android:id="@+id/q_grades"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/q_again"
+                style="@style/GradeButton"
+                android:layout_marginEnd="6dp"
+                app:backgroundTint="@color/grade_again" />
+
+            <Button
+                android:id="@+id/q_hard"
+                style="@style/GradeButton"
+                android:layout_marginEnd="6dp"
+                app:backgroundTint="@color/grade_hard" />
+
+            <Button
+                android:id="@+id/q_good"
+                style="@style/GradeButton"
+                app:backgroundTint="@color/grade_good" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- Done -->
+    <LinearLayout
+        android:id="@+id/q_done"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="32dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="終"
+            android:textColor="@color/accent"
+            android:textSize="96sp" />
+
+        <TextView
+            android:id="@+id/q_done_text"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:gravity="center"
+            android:textAppearance="?attr/textAppearanceTitleMedium" />
+
+        <Button
+            android:id="@+id/q_back"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp"
+            android:text="@string/quiz_back" />
+    </LinearLayout>
+</FrameLayout>

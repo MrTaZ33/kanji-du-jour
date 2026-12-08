@@ -135,6 +135,10 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        findViewById<Button>(R.id.btn_quiz).setOnClickListener {
+            startActivity(Intent(this, QuizActivity::class.java))
+        }
+
         findViewById<Button>(R.id.btn_history).setOnClickListener {
             startActivity(Intent(this, HistoryActivity::class.java))
         }
@@ -158,11 +162,14 @@ class MainActivity : AppCompatActivity() {
             val lvl = DailyKanji.level(this)
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
+            val todo = Srs.dueCards(this).size + Srs.newCards(this).size
+            val quizLabel = if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open)
             runOnUiThread {
                 ignoreEvents = true
                 DetailBinder.bind(findViewById(R.id.detail), k)
                 findViewById<TextView>(R.id.progress).text = getString(R.string.progress_fmt, lvl, pos, total)
                 levelGroup.check(levelButtons.getValue(lvl))
+                findViewById<Button>(R.id.btn_quiz).text = quizLabel
                 notifSwitch.isChecked = Settings.notificationEnabled(this) && Notifier.canPost(this)
                 wallSwitch.isChecked = Settings.wallpaperEnabled(this)
                 posGroup.check(posButtons.getValue(Settings.wallpaperPosition(this)))

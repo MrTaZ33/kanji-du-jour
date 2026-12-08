@@ -1,0 +1,247 @@
+package com.kanjidujour.app
+
+import android.graphics.Typeface
+import android.os.Bundle
+import android.speech.tts.TextToSpeech
+import android.util.TypedValue
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.GridLayout
+import android.widget.LinearLayout
+import android.widget.TextView
+import android.widget.Toast
+import androidx.activity.OnBackPressedCallback
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButtonToggleGroup
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.progressindicator.LinearProgressIndicator
+import java.util.Locale
+
+/** Daily hiragana / katakana flashcards with spaced repetition. */
+class QuizActivity : AppCompatActivity() {
+
+    private var session = mutableListOf<KanaCard>()
+    private var total = 0
+    private var answered = 0
+    private var firstTryGood = 0
+    private val failedThisSession = mutableSetOf<String>()
+    private var revealed = false
+
+    private var tts: TextToSpeech? = null
+    private var ttsReady = false
+    private val serif by lazy { Typeface.createFromAsset(assets, "fonts/serif_jp_semibold.otf") }
+
+    private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
+    private var ignoreEvents = false
+
+    private val backToHome = object : OnBackPressedCallback(false) {
+        override fun handleOnBackPressed() = showHome()
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setContentView(R.layout.activity_quiz)
+        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        onBackPressedDispatcher.addCallback(this, backToHome)
+
+        tts = TextToSpeech(this) { status ->
+            if (status == TextToSpeech.SUCCESS) {
+                val r = tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED
+                ttsReady = r >= TextToSpeech.LANG_AVAILABLE
+            }
+        }
+
+        findViewById<TextView>(R.id.q_char).typeface = serif
+        findViewById<Button>(R.id.q_start).setOnClickListener { startSession() }
+        findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
+        findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
+        findViewById<Button>(R.id.q_show).setOnClickListener { reveal() }
+        findViewById<Button>(R.id.q_speak).setOnClickListener { speak() }
+        findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
+        findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
+        findViewById<Button>(R.id.q_good).setOnClickListener { grade(Grade.GOOD) }
+
+        findViewById<MaterialSwitch>(R.id.q_hira).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) { Srs.setHiraganaOn(this, on); showHome() }
+        }
+        findViewById<MaterialSwitch>(R.id.q_kata).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) { Srs.setKatakanaOn(this, on); showHome() }
+        }
+        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).addOnButtonCheckedListener { _, id, checked ->
+            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
+            Srs.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
+            showHome()
+        }
+        findViewById<Button>(R.id.q_reset).setOnClickListener {
+            MaterialAlertDialogBuilder(this)
+                .setTitle(R.string.quiz_reset)
+                .setMessage(R.string.quiz_reset_confirm)
+                .setPositiveButton(R.string.ok) { _, _ -> Srs.reset(this); showHome() }
+                .setNegativeButton(R.string.cancel, null)
+                .show()
+        }
+        showHome()
+    }
+
+    override fun onDestroy() {
+        tts?.shutdown()
+        super.onDestroy()
+    }
+
+    override fun onSupportNavigateUp(): Boolean {
+        if (backToHome.isEnabled) showHome() else finish()
+        return true
+    }
+
+    // ------------------------------------------------------------------ home
+    private fun show(id: Int) {
+        listOf(R.id.q_home, R.id.q_card, R.id.q_done).forEach {
+            findViewById<View>(it).visibility = if (it == id) View.VISIBLE else View.GONE
+        }
+        backToHome.isEnabled = id != R.id.q_home
+    }
+
+    private fun showHome() {
+        show(R.id.q_home)
+        val due = Srs.dueCards(this).size
+        val new = Srs.newCards(this).size
+        val start = findViewById<Button>(R.id.q_start)
+        findViewById<TextView>(R.id.q_today).text =
+            if (due + new == 0) getString(R.string.quiz_nothing) else getString(R.string.quiz_today, due, new)
+        start.isEnabled = due + new > 0
+        val streak = Srs.streak(this)
+        findViewById<TextView>(R.id.q_streak).apply {
+            visibility = if (streak > 0) View.VISIBLE else View.GONE
+            text = getString(R.string.quiz_streak, streak)
+        }
+        ignoreEvents = true
+        findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(this)
+        findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
+        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[Srs.newPerDay(this)] ?: R.id.q_new10)
+        ignoreEvents = false
+        buildGrids()
+    }
+
+    private fun buildGrids() {
+        val container = findViewById<LinearLayout>(R.id.q_grids)
+        container.removeAllViews()
+        val cell = dp(40)
+        val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
+            .map { ContextCompat.getColor(this, it) }
+        for (kata in listOf(false, true)) {
+            if (kata && !Srs.katakanaOn(this) || !kata && !Srs.hiraganaOn(this)) continue
+            container.addView(TextView(this).apply {
+                text = getString(if (kata) R.string.quiz_kind_kata else R.string.quiz_kind_hira)
+                setTextAppearanceCompat(this)
+                setPadding(0, dp(14), 0, dp(6))
+            })
+            val grid = GridLayout(this).apply { columnCount = 8 }
+            Kana.all.filter { it.katakana == kata }.forEach { card ->
+                val lvl = Srs.level(this, card.id)
+                grid.addView(TextView(this).apply {
+                    text = card.char
+                    typeface = serif
+                    gravity = Gravity.CENTER
+                    setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
+                    setBackgroundColor(colors[lvl])
+                    if (lvl >= 2) setTextColor(0xFFFFFFFF.toInt())
+                    layoutParams = GridLayout.LayoutParams().apply {
+                        width = cell; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2))
+                    }
+                })
+            }
+            container.addView(grid)
+        }
+    }
+
+    private fun setTextAppearanceCompat(tv: TextView) {
+        tv.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+        tv.setTextColor(ContextCompat.getColor(this, R.color.accent))
+    }
+
+    // ------------------------------------------------------------------ session
+    private fun startSession() {
+        if (Srs.enabledCards(this).isEmpty()) {
+            Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show(); return
+        }
+        session = Srs.buildSession(this)
+        if (session.isEmpty()) { showHome(); return }
+        total = session.size
+        answered = 0
+        firstTryGood = 0
+        failedThisSession.clear()
+        show(R.id.q_card)
+        showCard()
+    }
+
+    private fun showCard() {
+        val card = session.first()
+        revealed = false
+        val isNew = Srs.states(this)[card.id]?.seen != true
+        findViewById<TextView>(R.id.q_kind).text =
+            getString(if (card.katakana) R.string.quiz_kind_kata else R.string.quiz_kind_hira) +
+                if (isNew) " " + getString(R.string.quiz_kind_new) else ""
+        findViewById<TextView>(R.id.q_char).text = card.char
+        findViewById<TextView>(R.id.q_romaji).apply { text = card.romaji; visibility = View.INVISIBLE }
+        findViewById<TextView>(R.id.q_other).apply {
+            text = getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
+            visibility = View.INVISIBLE
+        }
+        findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
+        findViewById<View>(R.id.q_show).visibility = View.VISIBLE
+        findViewById<View>(R.id.q_grades).visibility = View.GONE
+        findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
+        findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
+            max = total
+            setProgressCompat(total - distinctLeft(), true)
+        }
+    }
+
+    /** Cards not yet cleared (a failed card counts once even if queued again). */
+    private fun distinctLeft() = session.map { it.id }.distinct().size
+
+    private fun reveal() {
+        if (revealed) return
+        revealed = true
+        val card = session.first()
+        findViewById<View>(R.id.q_romaji).visibility = View.VISIBLE
+        findViewById<View>(R.id.q_other).visibility = View.VISIBLE
+        findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
+        findViewById<View>(R.id.q_show).visibility = View.GONE
+        findViewById<View>(R.id.q_grades).visibility = View.VISIBLE
+        val s = Srs.state(this, card.id)
+        fun label(g: Grade) = Srs.preview(s, g).let { if (it == 0) getString(R.string.quiz_now) else getString(R.string.quiz_days, it) }
+        findViewById<Button>(R.id.q_again).text = getString(R.string.quiz_again, label(Grade.AGAIN))
+        findViewById<Button>(R.id.q_hard).text = getString(R.string.quiz_hard, label(Grade.HARD))
+        findViewById<Button>(R.id.q_good).text = getString(R.string.quiz_good, label(Grade.GOOD))
+        speak()
+    }
+
+    private fun speak() {
+        if (!ttsReady) return
+        val text = session.firstOrNull()?.char ?: return
+        tts?.speak(text, TextToSpeech.QUEUE_FLUSH, null, "kana")
+    }
+
+    private fun grade(g: Grade) {
+        val card = session.removeAt(0)
+        Srs.answer(this, card, g)
+        answered++
+        if (g == Grade.AGAIN) {
+            failedThisSession += card.id
+            // Comes back a few cards later in this same session.
+            session.add(minOf(3, session.size), card)
+        } else if (card.id !in failedThisSession) {
+            if (g == Grade.GOOD) firstTryGood++
+        }
+        if (session.isEmpty()) {
+            show(R.id.q_done)
+            findViewById<TextView>(R.id.q_done_text).text = getString(R.string.quiz_done, total, firstTryGood)
+        } else showCard()
+    }
+
+    private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()
+}

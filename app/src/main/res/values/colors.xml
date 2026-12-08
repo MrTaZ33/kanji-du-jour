@@ -6,4 +6,11 @@
     <color name="widget_sub">#6B6B73</color>
     <color name="widget_accent">#C41E3A</color>
     <color name="ic_bg">#C41E3A</color>
+    <color name="grade_again">#C0392B</color>
+    <color name="grade_hard">#C98A1B</color>
+    <color name="grade_good">#2E8B57</color>
+    <color name="kana_new">#33888888</color>
+    <color name="kana_learning">#E0A63A</color>
+    <color name="kana_known">#7DBB8A</color>
+    <color name="kana_mastered">#2E8B57</color>
 </resources>
