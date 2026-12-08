@@ -25,5 +25,6 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 - App Android « Mainichi », ex « Kanji du jour ». L'identifiant `com.kanjidujour.app` et le keystore ne changent pas, sinon les mises à jour ne s'installent plus par-dessus.
 - Kotlin, vues classiques et Material 3, minSdk 26, targetSdk 35.
-- Données kanji : `app/src/main/assets/kanji.json`, générées par `tools/build_data.py`.
+- Données kanji : `app/src/main/assets/kanji.json`, générées par `tools/build_data.py`. Ordre des traits : `app/src/main/assets/strokes.tsv`, généré par `tools/build_strokes.py` depuis KanjiVG.
 - L'utilisateur parle français : réponses et textes de l'app en français.
+- Ne pas expliquer les numéros de version dans les réponses : l'utilisateur connaît les règles.

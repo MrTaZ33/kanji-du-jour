@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.10.0
+- Carte du kanji : bouton pinceau en haut à gauche. Il ouvre une animation qui dessine le kanji trait par trait, avec le numéro de chaque trait. Données KanjiVG.
+
 ## 2.9.1
 - Bouton haut-parleur plus grand, posé en haut à droite de la carte par-dessus le contenu, sans décaler les autres éléments.
 

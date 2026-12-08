@@ -35,7 +35,7 @@
     <string name="channel_desc">Affiche le kanji du jour sur l\'écran verrouillé</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
-    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia).</string>
+    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia), ordre des traits : KanjiVG (Ulrich Apel, licence CC BY-SA 3.0).</string>
     <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
     <string name="wp_pick">Choisir mon image</string>
     <string name="wp_remove">Fond uni</string>
@@ -91,6 +91,9 @@
     <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s) aujourd\'hui</string>
     <string name="kanji_quiz_locked">Le Kanji quiz s\'ouvre quand tu as vu %1$d kanji, autant que tout le niveau N5.\nTu en as vu %2$d.</string>
     <string name="kanji_quiz_open_locked">Kanji quiz · %1$d / %2$d kanji vus</string>
+    <string name="strokes_open">Ordre des traits</string>
+    <string name="strokes_title">%1$s · %2$d traits</string>
+    <string name="strokes_replay">Rejouer</string>
     <string name="kanji_listen">Écouter la prononciation</string>
     <string name="kanji_quiz_how">Les cartes sont les kanji déjà vus en kanji du jour, du plus ancien au plus récent. Le quiz s\'ouvre une fois vus autant de kanji que tout le niveau N5. Regarde le kanji, dis sa lecture et son sens, puis touche « Voir la réponse ». Raté, Hésité et Bon marchent comme pour le quiz kana.</string>
     <string name="quiz_kind_new">· NOUVEAU</string>
