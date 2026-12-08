@@ -45,7 +45,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         thread {
             val k = DailyKanji.today(this)
-            val lvl = DailyKanji.level(this)
+            val lvl = k.level
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
             val todo = Srs.dueCards(this).size + Srs.newCards(this).size

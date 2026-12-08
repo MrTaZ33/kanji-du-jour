@@ -39,10 +39,14 @@ object Srs {
     fun setKatakanaOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("kata", v).apply()
     fun newPerDay(ctx: Context) = prefs(ctx).getInt("new_per_day", 10)
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
+    fun groupOn(ctx: Context, g: Int) = prefs(ctx).getBoolean("group_$g", true)
+    fun setGroupOn(ctx: Context, g: Int, v: Boolean) = prefs(ctx).edit().putBoolean("group_$g", v).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
-    fun enabledCards(ctx: Context) = Kana.all.filter { if (it.katakana) katakanaOn(ctx) else hiraganaOn(ctx) }
+    fun enabledCards(ctx: Context) = Kana.all.filter {
+        (if (it.katakana) katakanaOn(ctx) else hiraganaOn(ctx)) && groupOn(ctx, it.group)
+    }
 
     // ---------------------------------------------------------------- storage
     @Volatile private var cache: MutableMap<String, CardState>? = null

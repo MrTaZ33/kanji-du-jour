@@ -1,4 +1,4 @@
-# Kanji du jour — consignes pour Claude
+# Mainichi : consignes pour Claude
 
 ## Toujours actif : skill ponytail
 
@@ -13,7 +13,7 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 ## Livraison de l'APK
 
-- Nom du fichier livré : `KanjiDuJour-v<versionName>.apk` (ex. `KanjiDuJour-v2.0.0.apk`), à la racine du dépôt (supprimer l'ancien).
+- Nom du fichier livré : `Mainichi-v<versionName>.apk` (ex. `Mainichi-v2.3.0.apk`), à la racine du dépôt (supprimer l'ancien).
 - Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` : modifier seulement `major` / `minor` / `patch` dans `app/build.gradle.kts` (`versionCode` en découle).
   - **MAJEUR** : rupture pour l'utilisateur (fonction retirée, navigation refaite, données migrées ou perdues). Remet MINEUR et CORRECTIF à 0.
   - **MINEUR** : nouvelle fonction compatible. Remet CORRECTIF à 0.
@@ -23,6 +23,7 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 ## Projet
 
-- App Android (Kotlin, vues classiques + Material 3), minSdk 26, targetSdk 35.
+- App Android « Mainichi », ex « Kanji du jour ». L'identifiant `com.kanjidujour.app` et le keystore ne changent pas, sinon les mises à jour ne s'installent plus par-dessus.
+- Kotlin, vues classiques et Material 3, minSdk 26, targetSdk 35.
 - Données kanji : `app/src/main/assets/kanji.json`, générées par `tools/build_data.py`.
 - L'utilisateur parle français : réponses et textes de l'app en français.

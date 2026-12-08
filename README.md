@@ -1,12 +1,14 @@
-# Kanji du jour
+# Mainichi
+
+« Mainichi » (毎日) veut dire « tous les jours » en japonais.
 
 Application Android qui affiche un kanji par jour : sa lecture principale en hiragana et en romaji, sa signification en français et un mot d'exemple.
 
 - Widget pour l'écran d'accueil.
 - Notification permanente sur l'écran verrouillé, en option.
 - Fond d'écran verrouillé : chaque jour, le kanji est dessiné sur ton image. En option.
-- Niveaux JLPT N5 à N1. L'appli reste sur le niveau choisi et recommence au premier kanji après le dernier. Tu changes de niveau dans les réglages.
-- Quiz kana : flashcards hiragana et katakana avec répétition espacée.
+- Niveaux JLPT N5 à N1, un ou plusieurs à la fois. Chaque jour, l'appli passe au niveau suivant de ta sélection. Un niveau recommence au premier kanji après le dernier.
+- Quiz kana : flashcards hiragana et katakana avec répétition espacée. Tu choisis les catégories : monographes, diacritiques, digrammes et digrammes diacritiques.
 - Historique des kanji déjà vus, avec le détail de chacun.
 
 ## Compiler

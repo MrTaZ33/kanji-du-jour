@@ -60,7 +60,7 @@ object LockWallpaper {
             Settings.setWallpaperKanji(ctx, tag)
             true
         } catch (e: Exception) {
-            android.util.Log.w("KanjiDuJour", "wallpaper failed", e)
+            android.util.Log.w("Mainichi", "wallpaper failed", e)
             false
         }
     }
@@ -94,7 +94,7 @@ object LockWallpaper {
         bmp.recycle()
         true
     } catch (e: Exception) {
-        android.util.Log.w("KanjiDuJour", "import failed", e)
+        android.util.Log.w("Mainichi", "import failed", e)
         false
     }
 

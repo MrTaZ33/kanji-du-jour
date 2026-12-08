@@ -38,6 +38,7 @@ class QuizActivity : AppCompatActivity() {
 
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
     private var ignoreEvents = false
+    private val groupSwitches = mutableListOf<MaterialSwitch>()
 
     private val backToHome = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = showHome()
@@ -69,6 +70,14 @@ class QuizActivity : AppCompatActivity() {
         }
         findViewById<MaterialSwitch>(R.id.q_kata).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) { Srs.setKatakanaOn(this, on); showHome() }
+        }
+        val groups = findViewById<LinearLayout>(R.id.q_groups)
+        Kana.GROUP_NAMES.forEachIndexed { g, name ->
+            groupSwitches += MaterialSwitch(this).apply {
+                text = name
+                setOnCheckedChangeListener { _, on -> if (!ignoreEvents) { Srs.setGroupOn(this@QuizActivity, g, on); showHome() } }
+                groups.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+            }
         }
         findViewById<MaterialSwitch>(R.id.q_random).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) Srs.setRandomOn(this, on)
@@ -124,6 +133,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(this)
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(this)
+        groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(this, g) }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[Srs.newPerDay(this)] ?: R.id.q_new10)
         ignoreEvents = false
         buildGrids()
@@ -143,6 +153,7 @@ class QuizActivity : AppCompatActivity() {
                 setPadding(0, dp(14), 0, dp(6))
             })
             Kana.all.filter { it.katakana == kata }.groupBy { it.group }.forEach { (group, cards) ->
+            if (!Srs.groupOn(this, group)) return@forEach
             container.addView(TextView(this).apply {
                 text = Kana.GROUP_NAMES[group]
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)

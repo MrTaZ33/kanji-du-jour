@@ -1,28 +1,26 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kanji du jour</string>
-    <string name="widget_name">Kanji du jour</string>
+    <string name="app_name">Mainichi</string>
+    <string name="widget_name">Mainichi</string>
     <string name="widget_desc">Un kanji par jour, avec sa lecture en hiragana et en romaji</string>
     <string name="history">Historique</string>
     <string name="info_fmt">JLPT N%1$d · %2$d traits</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
-    <string name="level">Niveau JLPT</string>
-    <string name="level_help">Les kanji du niveau choisi défilent du plus courant au plus rare, un par jour. Après le dernier, le niveau recommence au premier. Tu choisis quand passer au niveau suivant.</string>
-    <string name="change_level_title">Passer au niveau N%1$d ?</string>
-    <string name="change_level_msg">Le kanji du jour sera remplacé tout de suite par un kanji de ce niveau. Ta progression dans chaque niveau est conservée.</string>
+    <string name="level">Niveaux JLPT</string>
+    <string name="level_help">Choisis un ou plusieurs niveaux. Chaque jour, l\'appli passe au niveau suivant de ta sélection et montre son prochain kanji, du plus courant au plus rare. Après le dernier kanji d\'un niveau, ce niveau recommence au premier. Ta progression dans chaque niveau est conservée.</string>
     <string name="lockscreen">Écran verrouillé</string>
     <string name="notif_switch">Notification permanente</string>
     <string name="notif_switch_sub">Affiche le kanji dans les notifications de l\'écran verrouillé</string>
-    <string name="notif_denied">Autorise les notifications pour Kanji du jour dans les paramètres Android.</string>
+    <string name="notif_denied">Autorise les notifications pour Mainichi dans les paramètres Android.</string>
     <string name="wallpaper_switch">Fond d\'écran verrouillé</string>
     <string name="wallpaper_switch_sub">Chaque jour à minuit, le kanji est dessiné par-dessus ton image et mis en fond d\'écran verrouillé.</string>
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Ton ancien fond se remet dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Widget d\'écran d\'accueil</string>
-    <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Kanji du jour. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
+    <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Mainichi. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
-    <string name="channel_name">Kanji du jour</string>
+    <string name="channel_name">Mainichi</string>
     <string name="channel_desc">Affiche le kanji du jour sur l\'écran verrouillé</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
@@ -51,10 +49,11 @@
     <string name="quiz_settings">Réglages</string>
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
+    <string name="quiz_groups">Catégories à réviser. Les catégories désactivées ne sortent pas dans le quiz.</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>
     <string name="quiz_new_per_day">Nouvelles cartes par jour</string>
-    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nSans le hasard, les nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
+    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nSans le hasard, les nouvelles cartes des catégories actives arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>
     <string name="quiz_reset">Remettre à zéro la progression</string>
@@ -74,7 +73,7 @@
     <string name="quiz_other_kata">en katakana : %1$s</string>
     <string name="quiz_done">Session terminée.\n%1$d réponse(s) · %2$d bonne(s) du premier coup</string>
     <string name="quiz_back">Retour</string>
-    <string name="quiz_none_enabled">Active au moins hiragana ou katakana.</string>
+    <string name="quiz_none_enabled">Active au moins un alphabet et une catégorie.</string>
     <string name="wallpaper_title">Remplacer le fond d\'écran verrouillé ?</string>
     <string name="wallpaper_msg">Chaque jour, l\'appli remplace ton fond d\'écran verrouillé par ton image avec le kanji du jour dessus. Choisis d\'abord cette image avec « Choisir mon image ». Prends la même que ton fond actuel. L\'écran d\'accueil ne change pas.</string>
     <string name="settings">Réglages</string>

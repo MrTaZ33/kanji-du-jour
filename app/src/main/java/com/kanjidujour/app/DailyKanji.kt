@@ -8,13 +8,15 @@ import java.time.LocalDate
 data class HistoryEntry(val date: String, val kanji: String)
 
 /**
- * Keeps track of the chosen JLPT level, the position in that level and the
- * kanji of the day. The kanji changes once per calendar day; when the end of
- * the level is reached it starts again from the beginning of the same level.
+ * Keeps track of the chosen JLPT levels, the position in each level and the
+ * kanji of the day. The kanji changes once per calendar day, taking the chosen
+ * levels in turn; a level starts again from its first kanji after its last one.
  */
 object DailyKanji {
     private const val PREFS = "daily"
-    private const val KEY_LEVEL = "level"
+    private const val KEY_LEVEL = "level"     // single level chosen before 2.3.0
+    private const val KEY_LEVELS = "levels"
+    private const val KEY_TURN = "turn"
     private const val KEY_INDEX = "index_"   // + level
     private const val KEY_DATE = "date"
     private const val KEY_TODAY = "today"
@@ -23,10 +25,13 @@ object DailyKanji {
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
-    fun level(ctx: Context): Int = prefs(ctx).getInt(KEY_LEVEL, 5)
+    /** Chosen levels, N5 first. Defaults to the single level of older versions. */
+    fun levels(ctx: Context): List<Int> =
+        prefs(ctx).getStringSet(KEY_LEVELS, null)?.map { it.toInt() }?.sortedDescending()
+            ?: listOf(prefs(ctx).getInt(KEY_LEVEL, 5))
 
     /** Number of kanji already shown in the current pass of [level]. */
-    fun position(ctx: Context, level: Int = level(ctx)): Int = prefs(ctx).getInt(KEY_INDEX + level, 0)
+    fun position(ctx: Context, level: Int): Int = prefs(ctx).getInt(KEY_INDEX + level, 0)
 
     /** Today's kanji, picking a new one if the day changed. */
     @Synchronized
@@ -34,23 +39,26 @@ object DailyKanji {
         val p = prefs(ctx)
         val todayStr = LocalDate.now().toString()
         val stored = p.getString(KEY_TODAY, null)?.let { KanjiData.find(ctx, it) }
-        if (stored != null && p.getString(KEY_DATE, null) == todayStr && stored.level == level(ctx)) {
+        if (stored != null && p.getString(KEY_DATE, null) == todayStr && stored.level in levels(ctx)) {
             return stored
         }
         return pickNext(ctx, todayStr)
     }
 
-    /** Switch to another level: today's kanji is replaced right away by one of the new level. */
+    /** Change the chosen levels. Today's kanji is replaced only if its level is no longer chosen. */
     @Synchronized
-    fun setLevel(ctx: Context, level: Int) {
-        if (level == level(ctx)) return
-        prefs(ctx).edit().putInt(KEY_LEVEL, level).apply()
-        pickNext(ctx, LocalDate.now().toString())
+    fun setLevels(ctx: Context, levels: Set<Int>) {
+        require(levels.isNotEmpty() && levels.all { it in 1..5 })
+        prefs(ctx).edit().putStringSet(KEY_LEVELS, levels.map { it.toString() }.toSet()).apply()
+        val stored = prefs(ctx).getString(KEY_TODAY, null)?.let { KanjiData.find(ctx, it) }
+        if (stored == null || stored.level !in levels) pickNext(ctx, LocalDate.now().toString())
     }
 
     private fun pickNext(ctx: Context, dateStr: String): Kanji {
         val p = prefs(ctx)
-        val lvl = level(ctx)
+        val levels = levels(ctx)
+        val turn = p.getInt(KEY_TURN, 0)
+        val lvl = levels[turn % levels.size]
         val list = KanjiData.byLevel(ctx, lvl)
         val idx = p.getInt(KEY_INDEX + lvl, 0) % list.size
         val k = list[idx]
@@ -60,6 +68,7 @@ object DailyKanji {
         history.add(0, HistoryEntry(dateStr, k.k))
         p.edit()
             .putInt(KEY_INDEX + lvl, (idx + 1) % list.size)
+            .putInt(KEY_TURN, (turn + 1) % 60)  // 60 is a multiple of every selection size (1 to 5)
             .putString(KEY_DATE, dateStr)
             .putString(KEY_TODAY, k.k)
             .putString(KEY_HISTORY, encode(history.take(MAX_HISTORY)))

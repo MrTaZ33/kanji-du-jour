@@ -56,23 +56,14 @@ class SettingsActivity : AppCompatActivity() {
         notifSwitch = findViewById(R.id.switch_notif)
         wallSwitch = findViewById(R.id.switch_wallpaper)
 
-        levelGroup.addOnButtonCheckedListener { _, id, checked ->
-            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
-            val lvl = levelButtons.entries.first { it.value == id }.key
-            if (lvl == DailyKanji.level(this)) return@addOnButtonCheckedListener
-            MaterialAlertDialogBuilder(this)
-                .setTitle(getString(R.string.change_level_title, lvl))
-                .setMessage(R.string.change_level_msg)
-                .setPositiveButton(R.string.ok) { _, _ ->
-                    thread {
-                        DailyKanji.setLevel(this, lvl)
-                        runOnUiThread { refresh() }
-                        Updater.refreshAll(this)
-                    }
-                }
-                .setNegativeButton(R.string.cancel) { _, _ -> refresh() }
-                .setOnCancelListener { refresh() }
-                .show()
+        levelGroup.addOnButtonCheckedListener { group, _, _ ->
+            if (ignoreEvents) return@addOnButtonCheckedListener
+            val chosen = levelButtons.filterValues { it in group.checkedButtonIds }.keys
+            if (chosen.isEmpty()) return@addOnButtonCheckedListener
+            thread {
+                DailyKanji.setLevels(this, chosen)
+                Updater.refreshAll(this)
+            }
         }
 
         notifSwitch.setOnCheckedChangeListener { _, on ->
@@ -155,10 +146,13 @@ class SettingsActivity : AppCompatActivity() {
 
     private fun refresh() {
         thread {
-            val lvl = DailyKanji.level(this)
+            val levels = DailyKanji.levels(this)
             runOnUiThread {
                 ignoreEvents = true
-                levelGroup.check(levelButtons.getValue(lvl))
+                // check before unchecking so selectionRequired never blocks
+                levelButtons.entries.sortedBy { it.key !in levels }.forEach { (l, id) ->
+                    if (l in levels) levelGroup.check(id) else levelGroup.uncheck(id)
+                }
                 notifSwitch.isChecked = Settings.notificationEnabled(this) && Notifier.canPost(this)
                 wallSwitch.isChecked = Settings.wallpaperEnabled(this)
                 posGroup.check(posButtons.getValue(Settings.wallpaperPosition(this)))
