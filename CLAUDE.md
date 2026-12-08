@@ -12,8 +12,12 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 ## Livraison de l'APK
 
-- Nom du fichier livré : `KanjiDuJour-v<versionName>.apk` (ex. `KanjiDuJour-v1.5.apk`), à la racine du dépôt.
-- Incrémenter `versionCode` et `versionName` dans `app/build.gradle.kts` à chaque nouvelle version.
+- Nom du fichier livré : `KanjiDuJour-v<versionName>.apk` (ex. `KanjiDuJour-v2.0.0.apk`), à la racine du dépôt (supprimer l'ancien).
+- Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` : modifier seulement `major` / `minor` / `patch` dans `app/build.gradle.kts` (`versionCode` en découle).
+  - **MAJEUR** : rupture pour l'utilisateur (fonction retirée, navigation refaite, données migrées ou perdues). Remet MINEUR et CORRECTIF à 0.
+  - **MINEUR** : nouvelle fonction compatible. Remet CORRECTIF à 0.
+  - **CORRECTIF** : correction ou ajustement sans nouvelle fonction.
+- Ajouter une entrée dans `CHANGELOG.md` et un tag git `vX.Y.Z` à chaque livraison.
 - Signer avec `kanjidujour.jks` / `keystore.properties` (non versionnés, fournis par l'utilisateur) pour que la mise à jour s'installe par-dessus.
 
 ## Projet

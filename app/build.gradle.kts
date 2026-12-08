@@ -18,8 +18,12 @@ android {
         applicationId = "com.kanjidujour.app"
         minSdk = 26
         targetSdk = 35
-        versionCode = 8
-        versionName = "2.0"
+        // SemVer MAJEUR.MINEUR.CORRECTIF : règles dans CHANGELOG.md
+        val major = 2
+        val minor = 0
+        val patch = 0
+        versionCode = major * 10000 + minor * 100 + patch
+        versionName = "$major.$minor.$patch"
     }
 
     signingConfigs {

@@ -1,0 +1,36 @@
+# Changelog
+
+Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
+
+- **MAJEUR** : rupture pour l'utilisateur (fonction retirée, navigation refaite, données migrées ou perdues).
+- **MINEUR** : nouvelle fonction compatible.
+- **CORRECTIF** : correction ou ajustement sans nouvelle fonction.
+
+`versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
+
+## 2.0.0 (ancien 2.0)
+- Refonte complète de l'interface (papier / encre, Material 3, edge-to-edge).
+- Nouvelle navigation : réglages et historique sur des écrans dédiés.
+- Retrait du widget écran verrouillé Samsung (non supporté par One UI).
+
+## 1.3.1 (ancien 1.6)
+- Correction : boutons masqués par les barres système.
+- Noms des catégories de kana.
+
+## 1.3.0 (ancien 1.5)
+- Quiz kana : flashcards hiragana / katakana avec répétition espacée.
+
+## 1.2.1 (ancien 1.4)
+- Kanji placé près de l'horloge pour ne pas gêner le capteur d'empreinte.
+
+## 1.2.0 (ancien 1.3)
+- Fond d'écran verrouillé : kanji dessiné par-dessus ta propre image.
+
+## 1.1.1 (ancien 1.2)
+- Tentative de compatibilité FaceWidget Samsung pour le widget verrouillé.
+
+## 1.1.0 (ancien 1.1)
+- Widget écran verrouillé / AOD Samsung.
+
+## 1.0.0 (ancien 1.0)
+- Première version : kanji du jour, widget, notification, niveaux JLPT.
