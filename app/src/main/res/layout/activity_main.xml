@@ -25,6 +25,19 @@
             layout="@layout/kanji_detail"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
+
+        <!-- Drawn over the card's top-right corner; shown once Japanese text-to-speech is ready -->
+        <Button
+            android:id="@+id/d_speak"
+            style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+            android:layout_width="56dp"
+            android:layout_height="56dp"
+            android:layout_gravity="top|end"
+            android:layout_margin="8dp"
+            android:contentDescription="@string/kanji_listen"
+            android:visibility="gone"
+            app:icon="@drawable/ic_volume_up"
+            app:iconSize="28dp" />
     </com.google.android.material.card.MaterialCardView>
 
     <TextView

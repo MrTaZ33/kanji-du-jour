@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.9.1
+- Bouton haut-parleur plus grand, posé en haut à droite de la carte par-dessus le contenu, sans décaler les autres éléments.
+
 ## 2.9.0
 - Kanji quiz : il s'ouvre une fois vus autant de kanji que tout le niveau N5, soit 79. L'accueil affiche le compte, par exemple « 12 / 79 kanji vus ».
 - Carte du kanji : bouton haut-parleur pour écouter la lecture principale.
