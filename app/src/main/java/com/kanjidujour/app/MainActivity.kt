@@ -2,6 +2,7 @@ package com.kanjidujour.app
 
 import android.content.Intent
 import android.os.Bundle
+import android.speech.tts.TextToSpeech
 import android.util.TypedValue
 import android.view.View
 import android.view.Menu
@@ -14,10 +15,14 @@ import androidx.core.view.doOnLayout
 import androidx.core.view.doOnNextLayout
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.progressindicator.LinearProgressIndicator
+import java.util.Locale
 import kotlin.concurrent.thread
 
 /** Today: the kanji of the day, level progress, quiz and history. */
 class MainActivity : AppCompatActivity() {
+
+    private var tts: TextToSpeech? = null
+    private var today: Kanji? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -32,6 +37,15 @@ class MainActivity : AppCompatActivity() {
         }
         val pad = (16 * resources.displayMetrics.density).toInt()
         findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
+        val speak = findViewById<View>(R.id.d_speak)
+        tts = TextToSpeech(this) { status ->
+            val ok = status == TextToSpeech.SUCCESS &&
+                (tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
+            speak.visibility = if (ok) View.VISIBLE else View.GONE
+        }
+        speak.setOnClickListener {
+            today?.let { tts?.speak(it.mainKana, TextToSpeech.QUEUE_FLUSH, null, "kanji") }
+        }
         findViewById<Button>(R.id.btn_quiz).setOnClickListener { startActivity(Intent(this, QuizActivity::class.java)) }
         findViewById<Button>(R.id.btn_kanji_quiz).setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))
@@ -50,6 +64,11 @@ class MainActivity : AppCompatActivity() {
             if (i < steps.size && kanji.height < minHeight) { steps[i](); kanji.doOnNextLayout { step(i + 1) } }
         }
         kanji.doOnLayout { step(0) }
+    }
+
+    override fun onDestroy() {
+        tts?.shutdown()
+        super.onDestroy()
     }
 
     override fun onCreateOptionsMenu(menu: Menu): Boolean {
@@ -76,6 +95,8 @@ class MainActivity : AppCompatActivity() {
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
             val todo = Srs.dueCards(this).size + Srs.newCards(this).size
             val kanjiTodo = KanjiSrs.dueCards(this).size + KanjiSrs.newCards(this).size
+            val kanjiSeen = KanjiSrs.seenCount(this)
+            val kanjiUnlockAt = KanjiSrs.unlockAt(this)
             runOnUiThread {
                 DetailBinder.bind(findViewById(R.id.detail), k)
                 fitCard()
@@ -83,8 +104,12 @@ class MainActivity : AppCompatActivity() {
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
                 findViewById<Button>(R.id.btn_quiz).text =
                     if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open)
-                findViewById<Button>(R.id.btn_kanji_quiz).text =
-                    if (kanjiTodo > 0) getString(R.string.kanji_quiz_open_due, kanjiTodo) else getString(R.string.kanji_quiz_open)
+                findViewById<Button>(R.id.btn_kanji_quiz).text = when {
+                    kanjiSeen < kanjiUnlockAt -> getString(R.string.kanji_quiz_open_locked, kanjiSeen, kanjiUnlockAt)
+                    kanjiTodo > 0 -> getString(R.string.kanji_quiz_open_due, kanjiTodo)
+                    else -> getString(R.string.kanji_quiz_open)
+                }
+                today = k
             }
         }
         Updater.refreshAll(this)

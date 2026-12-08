@@ -169,7 +169,8 @@ class QuizActivity : AppCompatActivity() {
         val start = findViewById<Button>(R.id.q_start)
         findViewById<TextView>(R.id.q_today).text = when {
             due + new > 0 -> getString(R.string.quiz_today, due, new)
-            kanjiMode && deck.enabledCards(this).isEmpty() -> getString(R.string.kanji_quiz_empty)
+            kanjiMode && !KanjiSrs.unlocked(this) ->
+                getString(R.string.kanji_quiz_locked, KanjiSrs.unlockAt(this), KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
         }
         start.isEnabled = due + new > 0

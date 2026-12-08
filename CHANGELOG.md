@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.9.0
+- Kanji quiz : il s'ouvre une fois vus autant de kanji que tout le niveau N5, soit 79. L'accueil affiche le compte, par exemple « 12 / 79 kanji vus ».
+- Carte du kanji : bouton haut-parleur pour écouter la lecture principale.
+
 ## 2.8.0
 - Kanji quiz : flashcards avec répétition espacée sur les kanji déjà vus en kanji du jour. La progression est séparée de celle du quiz kana.
 - Accueil : bouton Kanji quiz. L'historique passe dans la barre du haut, à côté des réglages.

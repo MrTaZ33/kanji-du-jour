@@ -189,9 +189,17 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
     }
 }
 
-/** Kanji deck: the kanji already shown as kanji of the day, oldest first. */
+/**
+ * Kanji deck: the kanji already shown as kanji of the day, oldest first.
+ * Locked until as many kanji have been seen as the whole N5 level holds.
+ */
 object KanjiSrs : Deck<Kanji>("kanji_quiz", "kanji_srs.json") {
+    fun unlockAt(ctx: Context) = KanjiData.byLevel(ctx, 5).size
+    fun seenCount(ctx: Context) = DailyKanji.history(ctx).map { it.kanji }.distinct().size
+    fun unlocked(ctx: Context) = seenCount(ctx) >= unlockAt(ctx)
+
     override fun enabledCards(ctx: Context): List<Kanji> {
+        if (!unlocked(ctx)) return emptyList()
         val byChar = KanjiData.all(ctx).associateBy { it.k }
         return DailyKanji.history(ctx).asReversed().map { it.kanji }.distinct().mapNotNull { byChar[it] }
     }

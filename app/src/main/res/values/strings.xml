@@ -89,8 +89,10 @@
     <string name="kanji_quiz_title">Kanji quiz</string>
     <string name="kanji_quiz_open">Kanji quiz</string>
     <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s) aujourd\'hui</string>
-    <string name="kanji_quiz_empty">Aucun kanji vu pour l\'instant.\nChaque kanji du jour s\'ajoute ici.</string>
-    <string name="kanji_quiz_how">Les cartes sont les kanji déjà vus en kanji du jour, du plus ancien au plus récent. Regarde le kanji, dis sa lecture et son sens, puis touche « Voir la réponse ». Raté, Hésité et Bon marchent comme pour le quiz kana.</string>
+    <string name="kanji_quiz_locked">Le Kanji quiz s\'ouvre quand tu as vu %1$d kanji, autant que tout le niveau N5.\nTu en as vu %2$d.</string>
+    <string name="kanji_quiz_open_locked">Kanji quiz · %1$d / %2$d kanji vus</string>
+    <string name="kanji_listen">Écouter la prononciation</string>
+    <string name="kanji_quiz_how">Les cartes sont les kanji déjà vus en kanji du jour, du plus ancien au plus récent. Le quiz s\'ouvre une fois vus autant de kanji que tout le niveau N5. Regarde le kanji, dis sa lecture et son sens, puis touche « Voir la réponse ». Raté, Hésité et Bon marchent comme pour le quiz kana.</string>
     <string name="quiz_kind_new">· NOUVEAU</string>
     <string name="quiz_other_hira">en hiragana : %1$s</string>
     <string name="quiz_other_kata">en katakana : %1$s</string>
