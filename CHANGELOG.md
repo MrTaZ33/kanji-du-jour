@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.7.0
+- Réglages : curseur d'opacité du fond des widgets, de 0 à 100 %.
+
 ## 2.6.0
 - Widget bandeau 5×1 : kanji, lecture, romaji et sens sur une ligne.
 - Carte du kanji : clé du kanji avec son sens, année où il est appris au Japon, rang de fréquence dans la presse et deux mots courants en plus.

@@ -169,6 +169,21 @@
                 android:text="@string/widget_help" />
 
             <TextView
+                android:id="@+id/widget_opacity_label"
+                style="@style/Help"
+                android:layout_marginTop="16dp"
+                android:textColor="?attr/colorOnSurface" />
+
+            <com.google.android.material.slider.Slider
+                android:id="@+id/widget_opacity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:contentDescription="@string/widget_opacity_desc"
+                android:stepSize="10"
+                android:valueFrom="0"
+                android:valueTo="100" />
+
+            <TextView
                 style="@style/Help"
                 android:layout_marginTop="32dp"
                 android:gravity="center"

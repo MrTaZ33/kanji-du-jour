@@ -9,6 +9,10 @@ object Settings {
     fun notificationEnabled(ctx: Context) = prefs(ctx).getBoolean("notif", false)
     fun setNotificationEnabled(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("notif", v).apply()
 
+    /** Widget background opacity, in percent. */
+    fun widgetOpacity(ctx: Context) = prefs(ctx).getInt("widget_opacity", 90)
+    fun setWidgetOpacity(ctx: Context, v: Int) = prefs(ctx).edit().putInt("widget_opacity", v).apply()
+
     fun wallpaperEnabled(ctx: Context) = prefs(ctx).getBoolean("wallpaper", false)
     fun setWallpaperEnabled(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("wallpaper", v).apply()
 

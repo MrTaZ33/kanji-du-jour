@@ -49,6 +49,7 @@ open class KanjiWidget : AppWidgetProvider() {
 
         private fun build(ctx: Context, k: Kanji, layout: Int): RemoteViews {
             val v = RemoteViews(ctx.packageName, layout)
+            v.setInt(R.id.w_bg, "setImageAlpha", Settings.widgetOpacity(ctx) * 255 / 100)
             v.setTextViewText(R.id.w_kanji, k.k)
             if (layout == R.layout.widget_tiny) return v.also { it.setOnClickPendingIntent(R.id.w_root, open(ctx)) }
             v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)

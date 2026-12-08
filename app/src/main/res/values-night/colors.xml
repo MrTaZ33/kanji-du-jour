@@ -14,7 +14,7 @@
     <color name="vermillion_container">#8C1D18</color>
     <color name="on_vermillion_container">#FFDAD5</color>
 
-    <color name="widget_bg">#E6141519</color>
+    <color name="widget_bg">#141519</color>
     <color name="widget_fg">#F0F0F0</color>
     <color name="widget_sub">#B8B0A3</color>
     <color name="widget_accent">#FF8A7A</color>

@@ -14,6 +14,8 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.slider.Slider
+import android.widget.TextView
 import kotlin.concurrent.thread
 
 /** Level, lock screen wallpaper, notification and widget settings. */
@@ -97,6 +99,20 @@ class SettingsActivity : AppCompatActivity() {
             }
         }
 
+        val opacityLabel = findViewById<TextView>(R.id.widget_opacity_label)
+        findViewById<Slider>(R.id.widget_opacity).apply {
+            value = Settings.widgetOpacity(this@SettingsActivity).toFloat()
+            opacityLabel.text = getString(R.string.widget_opacity, value.toInt())
+            setLabelFormatter { "${it.toInt()} %" }
+            addOnChangeListener { _, v, _ -> opacityLabel.text = getString(R.string.widget_opacity, v.toInt()) }
+            addOnSliderTouchListener(object : Slider.OnSliderTouchListener {
+                override fun onStartTrackingTouch(slider: Slider) {}
+                override fun onStopTrackingTouch(slider: Slider) {
+                    Settings.setWidgetOpacity(this@SettingsActivity, slider.value.toInt())
+                    Updater.refreshAll(this@SettingsActivity)
+                }
+            })
+        }
         posGroup = findViewById(R.id.pos_group)
         sizeGroup = findViewById(R.id.size_group)
         posGroup.addOnButtonCheckedListener { _, id, checked ->

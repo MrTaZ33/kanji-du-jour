@@ -1,22 +1,35 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- 1x1: the kanji alone, sized to the cell. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:id="@+id/w_root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
-    android:gravity="center"
-    android:padding="6dp">
+    android:layout_height="match_parent">
 
-    <TextView
-        android:id="@+id/w_kanji"
+    <!-- Background as an image so its opacity can be set from RemoteViews -->
+    <ImageView
+        android:id="@+id/w_bg"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:autoSizeMaxTextSize="64sp"
-        android:autoSizeMinTextSize="20sp"
-        android:autoSizeTextType="uniform"
+        android:importantForAccessibility="no"
+        android:scaleType="fitXY"
+        android:src="@drawable/widget_bg" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
         android:gravity="center"
-        android:maxLines="1"
-        android:text="日"
-        android:textColor="@color/widget_fg" />
-</LinearLayout>
+        android:padding="6dp">
+
+        <TextView
+            android:id="@+id/w_kanji"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:autoSizeMaxTextSize="64sp"
+            android:autoSizeMinTextSize="20sp"
+            android:autoSizeTextType="uniform"
+            android:gravity="center"
+            android:maxLines="1"
+            android:text="日"
+            android:textColor="@color/widget_fg" />
+    </LinearLayout>
+</FrameLayout>

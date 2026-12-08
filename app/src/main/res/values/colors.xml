@@ -25,7 +25,7 @@
     <color name="kana_mastered">#2E7D4F</color>
 
     <!-- Home screen widget -->
-    <color name="widget_bg">#F2FAF7F0</color>
+    <color name="widget_bg">#FAF7F0</color>
     <color name="widget_fg">#1A1A1A</color>
     <color name="widget_sub">#4A4A4A</color>
     <color name="widget_accent">#B3261E</color>

@@ -27,6 +27,8 @@
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Ton ancien fond se remet dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Widget d\'écran d\'accueil</string>
     <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Mainichi. Cinq tailles sont proposées : 1×1, 2×1, 2×2, 3×2 et 5×1. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
+    <string name="widget_opacity">Opacité du fond des widgets : %1$d %%</string>
+    <string name="widget_opacity_desc">Opacité du fond des widgets</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
     <string name="channel_name">Mainichi</string>
