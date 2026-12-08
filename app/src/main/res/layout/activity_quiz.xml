@@ -38,21 +38,21 @@
                     android:layout_height="wrap_content"
                     android:gravity="center_horizontal"
                     android:orientation="vertical"
-                    android:padding="20dp">
+                    android:padding="16dp">
 
                     <TextView
                         android:id="@+id/q_today"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:gravity="center"
-                        android:textAppearance="?attr/textAppearanceHeadlineSmall" />
+                        android:textAppearance="?attr/textAppearanceTitleMedium" />
 
                     <!-- Streak: a flame with the number of days in a row, colored once today's quiz is done -->
                     <FrameLayout
                         android:id="@+id/q_flame"
-                        android:layout_width="88dp"
-                        android:layout_height="88dp"
-                        android:layout_marginTop="16dp">
+                        android:layout_width="56dp"
+                        android:layout_height="56dp"
+                        android:layout_marginTop="12dp">
 
                         <ImageView
                             android:id="@+id/q_flame_icon"
@@ -67,9 +67,9 @@
                             android:layout_height="match_parent"
                             android:gravity="center"
                             android:importantForAccessibility="no"
-                            android:paddingTop="28dp"
+                            android:paddingTop="18dp"
                             android:textColor="@android:color/white"
-                            android:textSize="24sp"
+                            android:textSize="16sp"
                             android:textStyle="bold" />
                     </FrameLayout>
 
@@ -100,121 +100,6 @@
 
             <TextView
                 style="@style/Section"
-                android:text="@string/quiz_settings" />
-
-            <LinearLayout
-                android:id="@+id/q_kana_settings"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_hira"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/quiz_hiragana" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_kata"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/quiz_katakana" />
-
-                <TextView
-                    style="@style/Help"
-                    android:text="@string/quiz_groups" />
-
-                <LinearLayout
-                    android:id="@+id/q_groups"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="vertical" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_random"
-                    android:layout_marginTop="8dp"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="@string/quiz_random" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_random_help" />
-            </LinearLayout>
-
-            <TextView
-                style="@style/Help"
-                android:text="@string/quiz_new_per_day" />
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/q_new_group"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <Button android:id="@+id/q_new5" style="@style/LevelButton" android:text="5" />
-                <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
-                <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-            <TextView
-                style="@style/Help"
-                android:text="@string/quiz_max_sessions" />
-
-            <com.google.android.material.button.MaterialButtonToggleGroup
-                android:id="@+id/q_sessions_group"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                app:selectionRequired="true"
-                app:singleSelection="true">
-
-                <Button android:id="@+id/q_s1" style="@style/LevelButton" android:text="1" />
-                <Button android:id="@+id/q_s2" style="@style/LevelButton" android:text="2" />
-                <Button android:id="@+id/q_s3" style="@style/LevelButton" android:text="3" />
-                <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
-            </com.google.android.material.button.MaterialButtonToggleGroup>
-
-            <LinearLayout
-                android:id="@+id/q_kana_settings2"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="vertical">
-
-            <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_reminder"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:text="@string/quiz_reminder" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_reminder_help" />
-
-                <Button
-                    android:id="@+id/q_reminder_time"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="8dp"
-                    android:minHeight="48dp" />
-
-                <TextView
-                    style="@style/Help"
-                    android:text="@string/quiz_how" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/q_kanji_how"
-                style="@style/Help"
-                android:text="@string/kanji_quiz_how"
-                android:visibility="gone" />
-
-            <TextView
-                style="@style/Section"
                 android:text="@string/quiz_progress" />
 
             <TextView
@@ -227,15 +112,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
-
-            <Button
-                android:id="@+id/q_reset"
-                style="?attr/borderlessButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="center_horizontal"
-                android:layout_marginTop="16dp"
-                android:text="@string/quiz_reset" />
         </LinearLayout>
     </ScrollView>
 

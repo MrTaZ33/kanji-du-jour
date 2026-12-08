@@ -2,7 +2,10 @@ package com.kanjidujour.app
 
 import android.Manifest
 import android.os.Build
+import android.content.Intent
 import android.os.Bundle
+import android.view.Menu
+import android.view.MenuItem
 import android.speech.tts.TextToSpeech
 import android.util.TypedValue
 import android.view.Gravity
@@ -50,21 +53,6 @@ class QuizActivity : AppCompatActivity() {
     private var ttsReady = false
     private val serif by lazy { ResourcesCompat.getFont(this, R.font.serif_jp_semibold) }
 
-    private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
-    private val sessionButtons = mapOf(1 to R.id.q_s1, 2 to R.id.q_s2, 3 to R.id.q_s3, 5 to R.id.q_s5)
-    private var ignoreEvents = false
-    private val groupSwitches = mutableListOf<MaterialSwitch>()
-
-    private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
-        if (!granted) Toast.makeText(this, R.string.notif_denied, Toast.LENGTH_LONG).show()
-        setReminder(granted)
-    }
-
-    private fun setReminder(on: Boolean) {
-        Srs.setReminderOn(this, on)
-        Updater.scheduleQuizReminder(this)
-        showHome()
-    }
 
     private val backToHome = object : OnBackPressedCallback(false) {
         override fun handleOnBackPressed() = showHome()
@@ -75,8 +63,6 @@ class QuizActivity : AppCompatActivity() {
         setScreen(R.layout.activity_quiz)
         if (kanjiMode) {
             title = getString(R.string.kanji_quiz_title)
-            listOf(R.id.q_kana_settings, R.id.q_kana_settings2).forEach { findViewById<View>(it).visibility = View.GONE }
-            findViewById<View>(R.id.q_kanji_how).visibility = View.VISIBLE
         }
         onBackPressedDispatcher.addCallback(this, backToHome)
 
@@ -95,61 +81,24 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
         findViewById<Button>(R.id.q_good).setOnClickListener { grade(Grade.GOOD) }
-
-        findViewById<MaterialSwitch>(R.id.q_hira).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) { Srs.setHiraganaOn(this, on); showHome() }
-        }
-        findViewById<MaterialSwitch>(R.id.q_kata).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) { Srs.setKatakanaOn(this, on); showHome() }
-        }
-        val groups = findViewById<LinearLayout>(R.id.q_groups)
-        Kana.GROUP_NAMES.forEachIndexed { g, name ->
-            groupSwitches += MaterialSwitch(this).apply {
-                text = name
-                setOnCheckedChangeListener { _, on -> if (!ignoreEvents) { Srs.setGroupOn(this@QuizActivity, g, on); showHome() } }
-                groups.addView(this, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-            }
-        }
-        findViewById<MaterialSwitch>(R.id.q_random).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) Srs.setRandomOn(this, on)
-        }
-        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).addOnButtonCheckedListener { _, id, checked ->
-            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
-            deck.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
-            showHome()
-        }
         Notifier.cancelQuizReminder(this)
-        findViewById<MaterialSwitch>(R.id.q_reminder).setOnCheckedChangeListener { _, on ->
-            if (ignoreEvents) return@setOnCheckedChangeListener
-            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else setReminder(on)
-        }
-        findViewById<Button>(R.id.q_reminder_time).setOnClickListener {
-            val m = Srs.reminderMinutes(this)
-            val picker = MaterialTimePicker.Builder()
-                .setTimeFormat(TimeFormat.CLOCK_24H).setHour(m / 60).setMinute(m % 60)
-                .setTitleText(R.string.quiz_reminder_pick).build()
-            picker.addOnPositiveButtonClickListener {
-                Srs.setReminderMinutes(this, picker.hour * 60 + picker.minute)
-                Updater.scheduleQuizReminder(this)
-                showHome()
-            }
-            picker.show(supportFragmentManager, "reminder_time")
-        }
-        findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).addOnButtonCheckedListener { _, id, checked ->
-            if (ignoreEvents || !checked) return@addOnButtonCheckedListener
-            deck.setMaxSessions(this, sessionButtons.entries.first { it.value == id }.key)
-            showHome()
-        }
-        findViewById<Button>(R.id.q_reset).setOnClickListener {
-            MaterialAlertDialogBuilder(this)
-                .setTitle(R.string.quiz_reset)
-                .setMessage(R.string.quiz_reset_confirm)
-                .setPositiveButton(R.string.ok) { _, _ -> deck.reset(this); showHome() }
-                .setNegativeButton(R.string.cancel, null)
-                .show()
-        }
-        showHome()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (!backToHome.isEnabled) showHome()  // settings may have changed
+    }
+
+    override fun onCreateOptionsMenu(menu: Menu): Boolean {
+        menu.add(0, 1, 0, R.string.quiz_settings_title).setIcon(R.drawable.ic_settings)
+            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: MenuItem): Boolean {
+        if (item.itemId != 1) return super.onOptionsItemSelected(item)
+        startActivity(Intent(this, QuizSettingsActivity::class.java).putExtra(EXTRA_KANJI, kanjiMode))
+        return true
     }
 
     override fun onDestroy() {
@@ -185,21 +134,6 @@ class QuizActivity : AppCompatActivity() {
         }
         start.isEnabled = sessionsLeft > 0 && due + new > 0
         showStreak()
-        ignoreEvents = true
-        findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(this)
-        findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
-        findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(this)
-        groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(this, g) }
-        val reminderOn = Srs.reminderOn(this) && Notifier.canPost(this)
-        findViewById<MaterialSwitch>(R.id.q_reminder).isChecked = reminderOn
-        findViewById<Button>(R.id.q_reminder_time).apply {
-            isEnabled = reminderOn
-            val m = Srs.reminderMinutes(this@QuizActivity)
-            text = getString(R.string.quiz_reminder_time, String.format(Locale.FRANCE, "%02d:%02d", m / 60, m % 60))
-        }
-        findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[deck.newPerDay(this)] ?: R.id.q_new10)
-        findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).check(sessionButtons[deck.maxSessions(this)] ?: R.id.q_s1)
-        ignoreEvents = false
         buildGrids()
     }
 

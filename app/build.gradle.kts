@@ -20,8 +20,8 @@ android {
         targetSdk = 35
         // SemVer MAJEUR.MINEUR.CORRECTIF : règles dans CHANGELOG.md
         val major = 2
-        val minor = 11
-        val patch = 1
+        val minor = 12
+        val patch = 0
         versionCode = major * 10000 + minor * 100 + patch
         versionName = "$major.$minor.$patch"
     }

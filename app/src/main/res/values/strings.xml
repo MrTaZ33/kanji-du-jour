@@ -52,7 +52,12 @@
     <string name="wp_failed">Impossible de changer le fond d\'écran.</string>
     <string name="quiz_title">Hiragana quiz</string>
     <string name="quiz_open">Hiragana quiz</string>
-    <string name="quiz_open_due">Hiragana quiz · %1$d carte(s) aujourd\'hui</string>
+    <string name="quiz_open_due">Hiragana quiz · %1$d carte(s)</string>
+    <string name="quiz_settings_title">Réglages du quiz</string>
+    <string name="qs_cards">Cartes</string>
+    <string name="qs_pace">Rythme</string>
+    <string name="qs_reminder">Rappel</string>
+    <string name="qs_how">Fonctionnement</string>
     <string name="quiz_today">%1$d à revoir · %2$d nouveau(x)</string>
     <string name="quiz_nothing">Rien à revoir aujourd\'hui.\nLes prochaines cartes arrivent demain.</string>
     <string name="quiz_streak">%1$d jour(s) d\'affilée</string>
@@ -65,7 +70,6 @@
     <string name="word_en">%1$s (en anglais)</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>
-    <string name="quiz_settings">Réglages</string>
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
     <string name="quiz_groups">Catégories à réviser. Les catégories désactivées ne sortent pas dans le quiz.</string>
@@ -98,7 +102,7 @@
     <string name="quiz_kind_kanji">KANJI · N%1$d</string>
     <string name="kanji_quiz_title">Kanji quiz</string>
     <string name="kanji_quiz_open">Kanji quiz</string>
-    <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s) aujourd\'hui</string>
+    <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s)</string>
     <string name="kanji_quiz_locked">Le Kanji quiz s\'ouvre quand tu as vu %1$d kanji, autant que tout le niveau N5.\nTu en as vu %2$d.</string>
     <string name="kanji_quiz_open_locked">Kanji quiz · %1$d / %2$d kanji vus</string>
     <string name="strokes_open">Ordre des traits</string>

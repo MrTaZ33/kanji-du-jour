@@ -1,6 +1,7 @@
 package com.kanjidujour.app
 
 import android.content.Intent
+import android.content.res.ColorStateList
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.util.TypedValue
@@ -10,6 +11,7 @@ import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
 import android.widget.FrameLayout
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -17,6 +19,7 @@ import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnNextLayout
 import androidx.core.widget.TextViewCompat
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
@@ -59,6 +62,20 @@ class MainActivity : AppCompatActivity() {
         findViewById<Button>(R.id.btn_kanji_quiz).setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))
         }
+    }
+
+    /**
+     * Flame and streak count over a quiz button: full color once today's session is done,
+     * faded until then. [onFilled] is for the vermillion button, where the flame is white.
+     */
+    private fun showStreak(badge: Int, flame: Int, count: Int, streak: Pair<Int, Boolean>, onFilled: Boolean, visible: Boolean) {
+        findViewById<View>(badge).visibility = if (visible) View.VISIBLE else View.GONE
+        val color = MaterialColors.getColor(
+            this, if (onFilled) com.google.android.material.R.attr.colorOnPrimary else androidx.appcompat.R.attr.colorPrimary, 0
+        )
+        findViewById<View>(badge).alpha = if (streak.second) 1f else 0.5f
+        findViewById<ImageView>(flame).imageTintList = ColorStateList.valueOf(color)
+        findViewById<TextView>(count).apply { text = streak.first.toString(); setTextColor(color) }
     }
 
     /** On a short screen or a large font, drop the least useful lines until the kanji gets 72 dp. */
@@ -120,6 +137,8 @@ class MainActivity : AppCompatActivity() {
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
             val todo = Srs.todayCount(this)
+            val kanaStreak = Srs.streak(this) to Srs.studiedToday(this)
+            val kanjiStreak = KanjiSrs.streak(this) to KanjiSrs.studiedToday(this)
             val kanjiTodo = KanjiSrs.todayCount(this)
             val strokes = Strokes.load(this, k.k)
             val kanjiSeen = KanjiSrs.seenCount(this)
@@ -137,6 +156,9 @@ class MainActivity : AppCompatActivity() {
                     else -> getString(R.string.kanji_quiz_open)
                 }
                 today = k
+                showStreak(R.id.quiz_streak, R.id.quiz_flame, R.id.quiz_count, kanaStreak, onFilled = true, visible = true)
+                showStreak(R.id.kquiz_streak, R.id.kquiz_flame, R.id.kquiz_count, kanjiStreak, onFilled = false,
+                    visible = kanjiSeen >= kanjiUnlockAt)
                 todayStrokes = strokes
                 findViewById<View>(R.id.d_strokes).visibility = if (strokes != null) View.VISIBLE else View.GONE
             }

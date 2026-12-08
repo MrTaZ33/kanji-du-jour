@@ -107,10 +107,9 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     /** Cards the next session would hold; 0 once today's sessions are used up. */
     fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0) 0 else dueCards(ctx).size + newCards(ctx).size
 
-    /** Each session may add [newPerDay] new cards, up to [maxSessions] sessions a day. */
+    /** A session adds up to [newPerDay] new cards, and a day up to [newPerDay] × [maxSessions]. */
     fun newCards(ctx: Context): List<C> {
-        val allowed = newPerDay(ctx) * minOf(sessionsToday(ctx) + 1, maxSessions(ctx))
-        val left = max(0, allowed - newToday(ctx))
+        val left = minOf(newPerDay(ctx), max(0, newPerDay(ctx) * maxSessions(ctx) - newToday(ctx)))
         val unseen = enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }
         return (if (randomOn(ctx)) unseen.shuffled() else unseen).take(left)
     }

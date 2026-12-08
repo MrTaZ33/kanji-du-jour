@@ -8,6 +8,11 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.12.0
+- Correction : avec plusieurs sessions par jour, une session faite avant la mise à jour bloquait les nouvelles cartes de la session suivante.
+- Quiz : carte du jour et flamme plus petites. Les réglages passent dans un écran « Réglages du quiz » (engrenage), rangés par thème : Cartes, Rythme, Rappel, Fonctionnement.
+- Accueil : petite flamme avec la série sur les boutons des quiz.
+
 ## 2.11.1
 - Série du quiz : une flamme avec le nombre de jours d'affilée, rouge une fois le quiz du jour fait, grise avant. Les pastilles des jours disparaissent.
 - Mots d'exemple : un bouton information ouvre une petite fenêtre avec leurs traductions, à la place du toucher sur chaque mot.
