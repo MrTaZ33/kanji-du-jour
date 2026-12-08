@@ -120,7 +120,9 @@
         android:layout_width="match_parent"
         android:layout_height="match_parent"
         android:orientation="vertical"
-        android:padding="20dp"
+        android:paddingHorizontal="20dp"
+        android:paddingTop="20dp"
+        android:paddingBottom="40dp"
         android:visibility="gone">
 
         <com.google.android.material.progressindicator.LinearProgressIndicator

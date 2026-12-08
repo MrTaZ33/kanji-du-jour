@@ -57,7 +57,7 @@
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
     <string name="quiz_new_per_day">Nouvelles cartes par jour</string>
-    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté : il revient tout de suite puis demain. Hésité : il revient un peu plus tard. Bon : il revient de moins en moins souvent.\nLes nouvelles cartes arrivent dans l\'ordre : base, puis accents (が, ぱ…), puis combinaisons (きゃ, しゅ…).</string>
+    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté : il revient tout de suite puis demain. Hésité : il revient un peu plus tard. Bon : il revient de moins en moins souvent.\nLes nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>
     <string name="quiz_reset">Remettre à zéro la progression</string>

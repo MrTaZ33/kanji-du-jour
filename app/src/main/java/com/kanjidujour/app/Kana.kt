@@ -6,7 +6,7 @@ data class KanaCard(
     val char: String,
     val romaji: String,
     val katakana: Boolean,
-    val group: Int,          // 0 = base, 1 = accents (dakuten), 2 = combinations (yōon)
+    val group: Int,          // index in Kana.GROUP_NAMES
 ) {
     /** The same sound in the other script (あ <-> ア). */
     val counterpart: String get() = if (katakana) Kana.toHiragana(char) else Kana.toKatakana(char)
@@ -32,17 +32,22 @@ object Kana {
         "ば" to "ba", "び" to "bi", "ぶ" to "bu", "べ" to "be", "ぼ" to "bo",
         "ぱ" to "pa", "ぴ" to "pi", "ぷ" to "pu", "ぺ" to "pe", "ぽ" to "po",
     )
-    private val COMBOS: List<Pair<String, String>> = listOf(
-        "き" to "ky", "し" to "sh", "ち" to "ch", "に" to "ny", "ひ" to "hy", "み" to "my",
-        "り" to "ry", "ぎ" to "gy", "じ" to "j", "び" to "by", "ぴ" to "py",
-    ).flatMap { (c, r) -> listOf("ゃ" to "a", "ゅ" to "u", "ょ" to "o").map { (s, v) -> c + s to r + v } }
+    private fun digraphs(vararg rows: Pair<String, String>) = rows.flatMap { (c, r) ->
+        listOf("ゃ" to "a", "ゅ" to "u", "ょ" to "o").map { (s, v) -> c + s to r + v }
+    }
+    private val DIGRAPHS = digraphs(
+        "き" to "ky", "し" to "sh", "ち" to "ch", "に" to "ny", "ひ" to "hy", "み" to "my", "り" to "ry",
+    )
+    private val DIGRAPHS_DIACRITIC = digraphs("ぎ" to "gy", "じ" to "j", "び" to "by", "ぴ" to "py")
+
+    val GROUP_NAMES = listOf("Monographes", "Monographes diacritiques", "Digrammes", "Digrammes diacritiques")
 
     fun toKatakana(s: String) = s.map { if (it in 'ぁ'..'ゖ') it + 0x60 else it }.joinToString("")
     fun toHiragana(s: String) = s.map { if (it in 'ァ'..'ヶ') it - 0x60 else it }.joinToString("")
 
-    /** All cards, in learning order: base, accents, combinations (hiragana before katakana). */
+    /** All cards, in learning order of GROUP_NAMES (hiragana before katakana). */
     val all: List<KanaCard> by lazy {
-        val groups = listOf(BASE, ACCENTS, COMBOS)
+        val groups = listOf(BASE, ACCENTS, DIGRAPHS, DIGRAPHS_DIACRITIC)
         buildList {
             groups.forEachIndexed { g, list ->
                 list.forEach { (c, r) -> add(KanaCard("h:$c", c, r, false, g)) }

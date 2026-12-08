@@ -138,8 +138,14 @@ class QuizActivity : AppCompatActivity() {
                 setTextAppearanceCompat(this)
                 setPadding(0, dp(14), 0, dp(6))
             })
+            Kana.all.filter { it.katakana == kata }.groupBy { it.group }.forEach { (group, cards) ->
+            container.addView(TextView(this).apply {
+                text = Kana.GROUP_NAMES[group]
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
+                setPadding(0, dp(8), 0, dp(2))
+            })
             val grid = GridLayout(this).apply { columnCount = 8 }
-            Kana.all.filter { it.katakana == kata }.forEach { card ->
+            cards.forEach { card ->
                 val lvl = Srs.level(this, card.id)
                 grid.addView(TextView(this).apply {
                     text = card.char
@@ -154,6 +160,7 @@ class QuizActivity : AppCompatActivity() {
                 })
             }
             container.addView(grid)
+            }
         }
     }
 
@@ -183,6 +190,7 @@ class QuizActivity : AppCompatActivity() {
         val isNew = Srs.states(this)[card.id]?.seen != true
         findViewById<TextView>(R.id.q_kind).text =
             getString(if (card.katakana) R.string.quiz_kind_kata else R.string.quiz_kind_hira) +
+                " · " + Kana.GROUP_NAMES[card.group].uppercase() +
                 if (isNew) " " + getString(R.string.quiz_kind_new) else ""
         findViewById<TextView>(R.id.q_char).text = card.char
         findViewById<TextView>(R.id.q_romaji).apply { text = card.romaji; visibility = View.INVISIBLE }
