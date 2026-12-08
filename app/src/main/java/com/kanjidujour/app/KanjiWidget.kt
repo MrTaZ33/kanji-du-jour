@@ -24,6 +24,7 @@ open class KanjiWidget : AppWidgetProvider() {
             KanjiWidgetTiny::class.java to R.layout.widget_tiny,
             KanjiWidgetCompact::class.java to R.layout.widget_small,
             KanjiWidgetSquare::class.java to R.layout.widget_square,
+            KanjiWidgetWide::class.java to R.layout.widget_wide,
         )
 
         fun updateAll(ctx: Context, k: Kanji) {
@@ -52,7 +53,7 @@ open class KanjiWidget : AppWidgetProvider() {
             if (layout == R.layout.widget_tiny) return v.also { it.setOnClickPendingIntent(R.id.w_root, open(ctx)) }
             v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)
             v.setTextViewText(R.id.w_romaji, k.mainRomaji)
-            if (layout == R.layout.widget_square) v.setTextViewText(R.id.w_meaning, k.meaningText)
+            if (layout == R.layout.widget_square || layout == R.layout.widget_wide) v.setTextViewText(R.id.w_meaning, k.meaningText)
             if (layout == R.layout.widget_kanji) {
                 v.setTextViewText(R.id.w_meaning, k.meaningText)
                 if (k.exWord.isNotEmpty()) {
@@ -75,3 +76,4 @@ open class KanjiWidget : AppWidgetProvider() {
 class KanjiWidgetTiny : KanjiWidget()
 class KanjiWidgetCompact : KanjiWidget()
 class KanjiWidgetSquare : KanjiWidget()
+class KanjiWidgetWide : KanjiWidget()

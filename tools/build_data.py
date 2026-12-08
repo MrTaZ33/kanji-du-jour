@@ -7,6 +7,7 @@ import json
 import re
 import sqlite3
 import sys
+import unicodedata
 
 KANJI_JSON, DB, OUT = sys.argv[1:4]
 
@@ -114,6 +115,33 @@ def known(word, level):
     return all(level_of.get(ch, 0) >= level for ch in KANJI_RE.findall(word))
 
 
+def radical(lit):
+    """Classical (Kangxi) radical of the kanji and its French meaning."""
+    r = db.execute("SELECT r.value FROM radical r JOIN character c ON r.cid=c.ID "
+                   "WHERE c.literal=? AND r.rad_type='classical'", (lit,)).fetchone()
+    if not r:
+        return "", ""
+    ch = unicodedata.normalize("NFKC", chr(0x2F00 + int(r[0]) - 1))  # Kangxi radical block -> kanji
+    fr = fr_meanings(ch)
+    return RADICAL_FORM.get(ch, ch), fr[0] if fr else RADICAL_FR.get(ch, "")
+
+
+# French names of radicals that KANJIDIC2 has no French meaning for.
+RADICAL_FR = dict(zip(
+    "丨丶丿亅亠儿冂冖冫几凵勹匚匸卜卩厂厶囗夂夊宀尢尸屮巛巾幺广廴廾弋彐彡彳戈戶攴无歹殳毋气爻疋疒癶禾网而耒聿舛艮艸虍襾豕辵邑釆阜隶隹靑髟麥黃黍黑齒",
+    "trait vertical|point|trait oblique|crochet|couvercle|jambes|enceinte|couverture|glace|table|réceptacle|"
+    "envelopper|coffre|cacher|divination|sceau|falaise|privé|enclos|aller|marcher lentement|toit|boiteux|"
+    "cadavre|pousse|rivière|tissu|petit|abri|longue marche|deux mains|flèche|groin|poils|pas|hallebarde|porte|"
+    "frapper|non|mort|arme|ne pas|vapeur|croiser|pied|maladie|pieds écartés|céréale|filet|et|charrue|pinceau|"
+    "opposé|arrêt|herbe|tigre|couvrir|cochon|marcher|ville|distinguer|colline|atteindre|oiseau|bleu|cheveux|"
+    "blé|jaune|millet|noir|dents".split("|")))
+assert len(RADICAL_FR) == 71 and RADICAL_FR["齒"] == "dents"
+# Form a learner sees in modern Japanese kanji.
+RADICAL_FORM = dict(zip("艸辵阜邑攴网戶黑靑黃麥齒", "艹辶阝阝攵罒戸黒青黄麦歯"))
+
+
+assert radical("活")[0] == "水" and radical("日")[0] == "日"
+
 out = []
 missing_fr = 0
 for lit, v in src.items():
@@ -155,6 +183,9 @@ for lit, v in src.items():
     cands = sorted((w for w in words if lit in w[0] and w[0] != main[0] and 2 <= len(w[0]) <= 4),
                    key=lambda w: (w[2], abs(len(w[0]) - 2)))
     ex = next((w for w in cands if known(w[0], lvl)), None) or (cands[0] if cands else None)
+    rest = [w for w in cands if w != ex]
+    more = ([w for w in rest if known(w[0], lvl)] + [w for w in rest if not known(w[0], lvl)])[:2]
+    rad, rad_fr = radical(lit)
 
     fr = fr_meanings(lit)
     if not fr:
@@ -174,6 +205,10 @@ for lit, v in src.items():
         "exWord": ex[0] if ex else "",
         "exKana": ex[1] if ex else "",
         "exRomaji": romaji(ex[1]) if ex else "",
+        "more": [[w[0], w[1], romaji(w[1])] for w in more],
+        "rad": rad,
+        "radFr": rad_fr,
+        "grade": v.get("grade") or 0,
     })
 
 out.sort(key=lambda e: (-e["lvl"], e["freq"]))

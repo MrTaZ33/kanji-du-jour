@@ -16,6 +16,11 @@ data class Kanji(
     val exWord: String,
     val exKana: String,
     val exRomaji: String,
+    val more: List<List<String>>,  // other common words: [word, kana, romaji]
+    val radical: String,
+    val radicalFr: String,
+    val grade: Int,                // 1-6 primary school, 8 secondary, 9-10 names; 0 unknown
+    val freq: Int,                 // rank in newspapers, 9999 when unknown
 ) {
     val meaningText: String get() = meanings.joinToString(", ")
 }
@@ -51,6 +56,11 @@ object KanjiData {
                 exWord = o.getString("exWord"),
                 exKana = o.getString("exKana"),
                 exRomaji = o.getString("exRomaji"),
+                more = o.optJSONArray("more")?.let { a -> List(a.length()) { a.getJSONArray(it).strings() } }.orEmpty(),
+                radical = o.optString("rad"),
+                radicalFr = o.optString("radFr"),
+                grade = o.optInt("grade"),
+                freq = o.optInt("freq", 9999),
             )
         }
     }

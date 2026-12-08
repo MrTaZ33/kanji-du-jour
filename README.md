@@ -4,7 +4,7 @@
 
 Application Android qui affiche un kanji par jour : sa lecture principale en hiragana et en romaji, sa signification en français et un mot d'exemple.
 
-- Widgets pour l'écran d'accueil, en quatre tailles : 1×1, 2×1, 2×2 et 3×2.
+- Widgets pour l'écran d'accueil, en cinq tailles : 1×1, 2×1, 2×2, 3×2 et 5×1.
 - Notification permanente sur l'écran verrouillé, en option.
 - Fond d'écran verrouillé : chaque jour, le kanji est dessiné sur ton image. En option.
 - Niveaux JLPT N5 à N1, un ou plusieurs à la fois. Chaque jour, l'appli passe au niveau suivant de ta sélection. Un niveau recommence au premier kanji après le dernier.
