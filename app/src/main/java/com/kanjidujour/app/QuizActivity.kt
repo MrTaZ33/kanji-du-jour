@@ -70,6 +70,9 @@ class QuizActivity : AppCompatActivity() {
         findViewById<MaterialSwitch>(R.id.q_kata).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) { Srs.setKatakanaOn(this, on); showHome() }
         }
+        findViewById<MaterialSwitch>(R.id.q_random).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) Srs.setRandomOn(this, on)
+        }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).addOnButtonCheckedListener { _, id, checked ->
             if (ignoreEvents || !checked) return@addOnButtonCheckedListener
             Srs.setNewPerDay(this, newButtons.entries.first { it.value == id }.key)
@@ -120,6 +123,7 @@ class QuizActivity : AppCompatActivity() {
         ignoreEvents = true
         findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(this)
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(this)
+        findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(this)
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[Srs.newPerDay(this)] ?: R.id.q_new10)
         ignoreEvents = false
         buildGrids()

@@ -39,6 +39,8 @@ object Srs {
     fun setKatakanaOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("kata", v).apply()
     fun newPerDay(ctx: Context) = prefs(ctx).getInt("new_per_day", 10)
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
+    fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
+    fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
     fun enabledCards(ctx: Context) = Kana.all.filter { if (it.katakana) katakanaOn(ctx) else hiraganaOn(ctx) }
 
@@ -93,12 +95,15 @@ object Srs {
 
     fun newCards(ctx: Context): List<KanaCard> {
         val left = max(0, newPerDay(ctx) - newToday(ctx))
-        return enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }.take(left)
+        val unseen = enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }
+        return (if (randomOn(ctx)) unseen.shuffled() else unseen).take(left)
     }
 
-    /** Today's cards: reviews first (shuffled), then new cards in learning order. */
-    fun buildSession(ctx: Context): MutableList<KanaCard> =
-        (dueCards(ctx).shuffled() + newCards(ctx)).toMutableList()
+    /** Today's cards: reviews first (shuffled), then new cards in learning order; all mixed in random mode. */
+    fun buildSession(ctx: Context): MutableList<KanaCard> {
+        val cards = dueCards(ctx).shuffled() + newCards(ctx)
+        return (if (randomOn(ctx)) cards.shuffled() else cards).toMutableList()
+    }
 
     /** Days until the card comes back for each grade (0 = again today). */
     fun preview(s: CardState, g: Grade): Int = when (g) {

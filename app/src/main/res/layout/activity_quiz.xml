@@ -80,6 +80,17 @@
                 android:layout_height="wrap_content"
                 android:text="@string/quiz_katakana" />
 
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/q_random"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/quiz_random" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="0dp"
+                android:text="@string/quiz_random_help" />
+
             <TextView
                 style="@style/Help"
                 android:text="@string/quiz_new_per_day" />

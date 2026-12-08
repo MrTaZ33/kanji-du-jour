@@ -51,8 +51,10 @@
     <string name="quiz_settings">Réglages</string>
     <string name="quiz_hiragana">Hiragana (あいう…)</string>
     <string name="quiz_katakana">Katakana (アイウ…)</string>
+    <string name="quiz_random">Nouvelles cartes au hasard</string>
+    <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>
     <string name="quiz_new_per_day">Nouvelles cartes par jour</string>
-    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nLes nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
+    <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nSans le hasard, les nouvelles cartes arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>
     <string name="quiz_reset">Remettre à zéro la progression</string>
