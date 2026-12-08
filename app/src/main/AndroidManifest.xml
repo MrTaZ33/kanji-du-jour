@@ -12,6 +12,10 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KanjiDuJour">
 
+        <meta-data
+            android:name="SamsungBasicInteraction"
+            android:value="SEP10" />
+
         <activity
             android:name=".MainActivity"
             android:exported="true">
@@ -36,6 +40,18 @@
             <meta-data
                 android:name="android.appwidget.provider"
                 android:resource="@xml/kanji_widget_info" />
+        </receiver>
+
+        <receiver
+            android:name=".KanjiLockWidget"
+            android:exported="true"
+            android:label="@string/widget_lock_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanji_lock_widget_info" />
         </receiver>
 
         <receiver

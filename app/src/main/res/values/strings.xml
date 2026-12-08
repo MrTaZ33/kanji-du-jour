@@ -2,6 +2,7 @@
 <resources>
     <string name="app_name">Kanji du jour</string>
     <string name="widget_name">Kanji du jour</string>
+    <string name="widget_lock_name">Kanji du jour (écran verrouillé)</string>
     <string name="widget_desc">Un kanji par jour, avec sa lecture en hiragana et en romaji</string>
     <string name="history">Historique</string>
     <string name="today">Kanji du jour</string>
@@ -22,7 +23,7 @@
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Tu peux remettre ton ancien fond dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Ajouter le widget</string>
-    <string name="widget_help">Écran verrouillé (Samsung One UI 7+) : appuie longuement sur l\'écran verrouillé → Modifier → Widgets → Kanji du jour.\n\nÉcran d\'accueil : appui long sur l\'écran d\'accueil → Widgets → Kanji du jour.\n\nSi Samsung ne propose pas le widget sur l\'écran verrouillé, active la notification ou le fond d\'écran ci-dessus.</string>
+    <string name="widget_help">Écran verrouillé (Samsung One UI 7+) : appuie longuement sur l\'écran verrouillé → Modifier → touche la zone des widgets sous l\'horloge → Kanji du jour (écran verrouillé). Il peut aussi s\'afficher sur l\'écran Always On Display.\n\nÉcran d\'accueil : appui long sur l\'écran d\'accueil → Widgets → Kanji du jour.\n\nSi Samsung ne propose pas le widget sur l\'écran verrouillé, active la notification ou le fond d\'écran ci-dessus.</string>
     <string name="example">Exemple</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
