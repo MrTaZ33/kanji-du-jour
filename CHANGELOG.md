@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.5.0
+- Widgets d'écran d'accueil en quatre tailles : mini 1×1, compact 2×1, carré 2×2 et grand 3×2.
+
 ## 2.4.0
 - Quiz kana : rappel quotidien par notification, à l'heure de ton choix. Il ne s'affiche pas si les cartes du jour sont déjà faites.
 

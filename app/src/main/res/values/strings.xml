@@ -2,7 +2,10 @@
 <resources>
     <string name="app_name">Mainichi</string>
     <string name="widget_name">Mainichi</string>
-    <string name="widget_desc">Un kanji par jour, avec sa lecture en hiragana et en romaji</string>
+    <string name="widget_desc">Grand, 3×2 : kanji, lecture, romaji, sens et mot d\'exemple.</string>
+    <string name="widget_desc_tiny">Mini, 1×1 : le kanji seul.</string>
+    <string name="widget_desc_compact">Compact, 2×1 : kanji, lecture et romaji.</string>
+    <string name="widget_desc_square">Carré, 2×2 : kanji, lecture, romaji et sens.</string>
     <string name="history">Historique</string>
     <string name="info_fmt">JLPT N%1$d · %2$d traits</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
@@ -17,7 +20,7 @@
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
     <string name="wallpaper_off">Fond d\'écran automatique désactivé. Ton ancien fond se remet dans les paramètres de Samsung.</string>
     <string name="widget_help_title">Widget d\'écran d\'accueil</string>
-    <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Mainichi. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
+    <string name="widget_help">Fais un appui long sur l\'écran d\'accueil, touche Widgets, puis Mainichi. Quatre tailles sont proposées : 1×1, 2×1, 2×2 et 3×2. Samsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé. Utilise le fond d\'écran ou la notification ci-dessus.</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
     <string name="channel_name">Mainichi</string>

@@ -11,7 +11,8 @@ import android.util.SizeF
 import android.view.View
 import android.widget.RemoteViews
 
-class KanjiWidget : AppWidgetProvider() {
+/** Large 3x2 widget; the subclasses below are the other sizes offered in the widget picker. */
+open class KanjiWidget : AppWidgetProvider() {
 
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
         val pending = goAsync()
@@ -19,8 +20,18 @@ class KanjiWidget : AppWidgetProvider() {
     }
 
     companion object {
+        private val LAYOUTS = mapOf(
+            KanjiWidgetTiny::class.java to R.layout.widget_tiny,
+            KanjiWidgetCompact::class.java to R.layout.widget_small,
+            KanjiWidgetSquare::class.java to R.layout.widget_square,
+        )
+
         fun updateAll(ctx: Context, k: Kanji) {
             val manager = AppWidgetManager.getInstance(ctx)
+            LAYOUTS.forEach { (cls, layout) ->
+                val ids = manager.getAppWidgetIds(ComponentName(ctx, cls))
+                if (ids.isNotEmpty()) manager.updateAppWidget(ids, build(ctx, k, layout))
+            }
             val ids = manager.getAppWidgetIds(ComponentName(ctx, KanjiWidget::class.java))
             if (ids.isEmpty()) return
             val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -38,8 +49,10 @@ class KanjiWidget : AppWidgetProvider() {
         private fun build(ctx: Context, k: Kanji, layout: Int): RemoteViews {
             val v = RemoteViews(ctx.packageName, layout)
             v.setTextViewText(R.id.w_kanji, k.k)
+            if (layout == R.layout.widget_tiny) return v.also { it.setOnClickPendingIntent(R.id.w_root, open(ctx)) }
             v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)
             v.setTextViewText(R.id.w_romaji, k.mainRomaji)
+            if (layout == R.layout.widget_square) v.setTextViewText(R.id.w_meaning, k.meaningText)
             if (layout == R.layout.widget_kanji) {
                 v.setTextViewText(R.id.w_meaning, k.meaningText)
                 if (k.exWord.isNotEmpty()) {
@@ -48,12 +61,17 @@ class KanjiWidget : AppWidgetProvider() {
                 } else v.setViewVisibility(R.id.w_example, View.GONE)
                 v.setTextViewText(R.id.w_level, "N${k.level}")
             }
-            val open = PendingIntent.getActivity(
-                ctx, 0, Intent(ctx, MainActivity::class.java),
-                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-            )
-            v.setOnClickPendingIntent(R.id.w_root, open)
+            v.setOnClickPendingIntent(R.id.w_root, open(ctx))
             return v
         }
+
+        private fun open(ctx: Context) = PendingIntent.getActivity(
+            ctx, 0, Intent(ctx, MainActivity::class.java),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
     }
 }
+
+class KanjiWidgetTiny : KanjiWidget()
+class KanjiWidgetCompact : KanjiWidget()
+class KanjiWidgetSquare : KanjiWidget()

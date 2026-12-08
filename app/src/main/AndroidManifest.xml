@@ -50,6 +50,42 @@
         </receiver>
 
         <receiver
+            android:name=".KanjiWidgetTiny"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanji_widget_tiny" />
+        </receiver>
+
+        <receiver
+            android:name=".KanjiWidgetCompact"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanji_widget_compact" />
+        </receiver>
+
+        <receiver
+            android:name=".KanjiWidgetSquare"
+            android:exported="true"
+            android:label="@string/widget_name">
+            <intent-filter>
+                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+            </intent-filter>
+            <meta-data
+                android:name="android.appwidget.provider"
+                android:resource="@xml/kanji_widget_square" />
+        </receiver>
+
+        <receiver
             android:name=".DailyReceiver"
             android:exported="false">
             <intent-filter>
