@@ -5,6 +5,11 @@
 Applique le skill `ponytail` (`.claude/skills/ponytail/SKILL.md`, niveau **full**) à chaque tâche de code dans ce dépôt, dès le début de la session, sans attendre qu'on le demande. Il reste actif jusqu'à ce que l'utilisateur dise « stop ponytail » ou « normal mode ».
 Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
+## Autres skills du dépôt (`.claude/skills/`)
+
+- `ui-ux-pro-max` (nextlevelbuilder, MIT) : à utiliser pour tout travail d'interface. Design retenu : style « papier / encre » (E-Ink), un seul accent vermillon, vert réservé à la progression, Noto Serif JP pour le japonais, cibles tactiles ≥ 48 dp, pas d'emoji comme icône.
+- `edge-to-edge`, `android-intent-security`, `android-permissions-security` (Google `android/skills`, Apache 2.0) : bonnes pratiques Android. Chaque écran passe par `setScreen()` (`Screen.kt`) pour gérer les barres système.
+
 ## Livraison de l'APK
 
 - Nom du fichier livré : `KanjiDuJour-v<versionName>.apk` (ex. `KanjiDuJour-v1.5.apk`), à la racine du dépôt.

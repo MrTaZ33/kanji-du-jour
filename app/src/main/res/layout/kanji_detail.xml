@@ -4,42 +4,49 @@
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"
     android:orientation="vertical"
-    android:padding="20dp">
+    android:paddingHorizontal="24dp"
+    android:paddingVertical="28dp">
 
     <TextView
         android:id="@+id/d_kanji"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceDisplayLarge"
-        android:textSize="120sp" />
+        android:includeFontPadding="false"
+        android:textAppearance="@style/Text.Kanji"
+        android:textSize="128sp" />
 
     <TextView
         android:id="@+id/d_kana"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:textAppearance="?attr/textAppearanceHeadlineMedium" />
+        android:layout_marginTop="12dp"
+        android:textAppearance="@style/Text.Kana" />
 
     <TextView
         android:id="@+id/d_romaji"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:textAppearance="?attr/textAppearanceTitleLarge"
-        android:textColor="@color/accent"
-        android:textStyle="bold" />
+        android:textColor="?attr/colorPrimary" />
 
     <TextView
         android:id="@+id/d_meaning"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:layout_marginTop="16dp"
         android:gravity="center"
         android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+    <com.google.android.material.divider.MaterialDivider
+        android:layout_width="48dp"
+        android:layout_height="wrap_content"
+        android:layout_marginVertical="20dp" />
 
     <TextView
         android:id="@+id/d_example"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
+        android:fontFamily="@font/serif_jp_regular"
         android:gravity="center"
         android:textAppearance="?attr/textAppearanceTitleMedium" />
 
@@ -48,9 +55,11 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_marginTop="12dp"
+        android:fontFamily="@font/serif_jp_regular"
         android:gravity="center"
+        android:lineSpacingMultiplier="1.3"
         android:textAppearance="?attr/textAppearanceBodyMedium"
-        android:textColor="?android:attr/textColorSecondary" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 
     <TextView
         android:id="@+id/d_info"
@@ -58,5 +67,5 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="?android:attr/textColorSecondary" />
+        android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>

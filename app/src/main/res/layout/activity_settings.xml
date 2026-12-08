@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar"
+        app:title="@string/settings" />
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="24dp">
+
+            <TextView
+                style="@style/Section"
+                android:layout_marginTop="8dp"
+                android:text="@string/level" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/level_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button android:id="@+id/btn_n5" style="@style/LevelButton" android:text="N5" />
+                <Button android:id="@+id/btn_n4" style="@style/LevelButton" android:text="N4" />
+                <Button android:id="@+id/btn_n3" style="@style/LevelButton" android:text="N3" />
+                <Button android:id="@+id/btn_n2" style="@style/LevelButton" android:text="N2" />
+                <Button android:id="@+id/btn_n1" style="@style/LevelButton" android:text="N1" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/level_help" />
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/lockscreen" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_wallpaper"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="48dp"
+                android:text="@string/wallpaper_switch"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="0dp"
+                android:text="@string/wallpaper_switch_sub" />
+
+            <com.google.android.material.card.MaterialCardView
+                style="?attr/materialCardViewOutlinedStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="16dp"
+                app:cardCornerRadius="20dp">
+
+                <ImageView
+                    android:id="@+id/wp_preview"
+                    android:layout_width="wrap_content"
+                    android:layout_height="380dp"
+                    android:adjustViewBounds="true"
+                    android:contentDescription="@string/wp_preview"
+                    android:scaleType="fitCenter" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_pick"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:text="@string/wp_pick" />
+
+                <Button
+                    android:id="@+id/btn_remove"
+                    style="?attr/materialButtonOutlinedStyle"
+                    android:layout_width="0dp"
+                    android:layout_height="48dp"
+                    android:layout_weight="1"
+                    android:text="@string/wp_remove" />
+            </LinearLayout>
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="16dp"
+                android:text="@string/wp_position" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/pos_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button android:id="@+id/pos_top" style="@style/LevelButton" android:text="@string/wp_top" />
+                <Button android:id="@+id/pos_center" style="@style/LevelButton" android:text="@string/wp_center" />
+                <Button android:id="@+id/pos_bottom" style="@style/LevelButton" android:text="@string/wp_bottom" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="16dp"
+                android:text="@string/wp_size" />
+
+            <com.google.android.material.button.MaterialButtonToggleGroup
+                android:id="@+id/size_group"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                app:selectionRequired="true"
+                app:singleSelection="true">
+
+                <Button android:id="@+id/size_s" style="@style/LevelButton" android:text="@string/wp_small" />
+                <Button android:id="@+id/size_m" style="@style/LevelButton" android:text="@string/wp_medium" />
+                <Button android:id="@+id/size_l" style="@style/LevelButton" android:text="@string/wp_large" />
+            </com.google.android.material.button.MaterialButtonToggleGroup>
+
+            <Button
+                android:id="@+id/btn_apply"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="16dp"
+                android:text="@string/wp_apply" />
+
+            <com.google.android.material.materialswitch.MaterialSwitch
+                android:id="@+id/switch_notif"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp"
+                android:minHeight="48dp"
+                android:text="@string/notif_switch"
+                android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="0dp"
+                android:text="@string/notif_switch_sub" />
+
+            <TextView
+                style="@style/Section"
+                android:text="@string/widget_help_title" />
+
+            <TextView
+                style="@style/Help"
+                android:text="@string/widget_help" />
+
+            <TextView
+                style="@style/Help"
+                android:layout_marginTop="32dp"
+                android:gravity="center"
+                android:text="@string/credits"
+                android:textAppearance="?attr/textAppearanceBodySmall" />
+        </LinearLayout>
+    </ScrollView>
+</LinearLayout>

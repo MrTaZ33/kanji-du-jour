@@ -1,6 +1,5 @@
 package com.kanjidujour.app
 
-import android.graphics.Typeface
 import android.os.Bundle
 import android.speech.tts.TextToSpeech
 import android.util.TypedValue
@@ -14,6 +13,9 @@ import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
+import androidx.core.view.ViewCompat
+import com.google.android.material.color.MaterialColors
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
@@ -32,7 +34,7 @@ class QuizActivity : AppCompatActivity() {
 
     private var tts: TextToSpeech? = null
     private var ttsReady = false
-    private val serif by lazy { Typeface.createFromAsset(assets, "fonts/serif_jp_semibold.otf") }
+    private val serif by lazy { ResourcesCompat.getFont(this, R.font.serif_jp_semibold) }
 
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
     private var ignoreEvents = false
@@ -43,8 +45,7 @@ class QuizActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_quiz)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setScreen(R.layout.activity_quiz)
         onBackPressedDispatcher.addCallback(this, backToHome)
 
         tts = TextToSpeech(this) { status ->
@@ -54,7 +55,6 @@ class QuizActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<TextView>(R.id.q_char).typeface = serif
         findViewById<Button>(R.id.q_start).setOnClickListener { startSession() }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
@@ -153,7 +153,8 @@ class QuizActivity : AppCompatActivity() {
                     gravity = Gravity.CENTER
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
                     setBackgroundColor(colors[lvl])
-                    if (lvl >= 2) setTextColor(0xFFFFFFFF.toInt())
+                    setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
+                    contentDescription = "${card.char}, ${card.romaji}, ${levelNames[lvl]}"
                     layoutParams = GridLayout.LayoutParams().apply {
                         width = cell; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2))
                     }
@@ -164,9 +165,12 @@ class QuizActivity : AppCompatActivity() {
         }
     }
 
+    private val levelNames by lazy { resources.getStringArray(R.array.kana_levels) }
+
     private fun setTextAppearanceCompat(tv: TextView) {
-        tv.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
-        tv.setTextColor(ContextCompat.getColor(this, R.color.accent))
+        tv.setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleMedium)
+        tv.setTextColor(MaterialColors.getColor(tv, androidx.appcompat.R.attr.colorPrimary))
+        ViewCompat.setAccessibilityHeading(tv, true)
     }
 
     // ------------------------------------------------------------------ session

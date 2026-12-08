@@ -21,6 +21,7 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.util.DisplayMetrics
 import android.view.WindowManager
+import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
 import java.io.File
@@ -38,8 +39,8 @@ object LockWallpaper {
     private var serifRegular: Typeface? = null
 
     private fun fonts(ctx: Context): Pair<Typeface, Typeface> {
-        val b = serifBold ?: Typeface.createFromAsset(ctx.assets, "fonts/serif_jp_semibold.otf").also { serifBold = it }
-        val r = serifRegular ?: Typeface.createFromAsset(ctx.assets, "fonts/serif_jp_regular.otf").also { serifRegular = it }
+        val b = serifBold ?: ResourcesCompat.getFont(ctx, R.font.serif_jp_semibold)!!.also { serifBold = it }
+        val r = serifRegular ?: ResourcesCompat.getFont(ctx, R.font.serif_jp_regular)!!.also { serifRegular = it }
         return b to r
     }
 

@@ -1,16 +1,33 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="accent">#C41E3A</color>
-    <color name="widget_bg">#F2FFFFFF</color>
-    <color name="widget_fg">#1C1C1E</color>
-    <color name="widget_sub">#6B6B73</color>
-    <color name="widget_accent">#C41E3A</color>
-    <color name="ic_bg">#C41E3A</color>
-    <color name="grade_again">#C0392B</color>
-    <color name="grade_hard">#C98A1B</color>
-    <color name="grade_good">#2E8B57</color>
-    <color name="kana_new">#33888888</color>
-    <color name="kana_learning">#E0A63A</color>
-    <color name="kana_known">#7DBB8A</color>
-    <color name="kana_mastered">#2E8B57</color>
+    <!-- "Paper & ink" palette, single vermillion accent (light theme) -->
+    <color name="paper">#FAF7F0</color>
+    <color name="paper_container">#F1ECE1</color>
+    <color name="paper_container_high">#ECE6DA</color>
+    <color name="paper_container_highest">#E6E0D3</color>
+    <color name="ink">#1A1A1A</color>
+    <color name="ink_muted">#4A4A4A</color>
+    <color name="outline">#8A847A</color>
+    <color name="outline_variant">#D6CFC2</color>
+    <color name="vermillion">#B3261E</color>
+    <color name="on_vermillion">#FFFFFF</color>
+    <color name="vermillion_container">#F8DAD5</color>
+    <color name="on_vermillion_container">#410002</color>
+
+    <!-- Quiz grades (white text, contrast >= 4.5:1) -->
+    <color name="grade_again">#B3261E</color>
+    <color name="grade_hard">#8F5B00</color>
+    <color name="grade_good">#2E7D4F</color>
+    <!-- Kana progress grid -->
+    <color name="kana_new">#26888888</color>
+    <color name="kana_learning">#E8B55A</color>
+    <color name="kana_known">#9CCFA8</color>
+    <color name="kana_mastered">#2E7D4F</color>
+
+    <!-- Home screen widget -->
+    <color name="widget_bg">#F2FAF7F0</color>
+    <color name="widget_fg">#1A1A1A</color>
+    <color name="widget_sub">#4A4A4A</color>
+    <color name="widget_accent">#B3261E</color>
+    <color name="ic_bg">#B3261E</color>
 </resources>

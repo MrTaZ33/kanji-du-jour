@@ -21,7 +21,6 @@ class KanjiWidget : AppWidgetProvider() {
     companion object {
         fun updateAll(ctx: Context, k: Kanji) {
             val manager = AppWidgetManager.getInstance(ctx)
-            updateLock(ctx, manager, k)
             val ids = manager.getAppWidgetIds(ComponentName(ctx, KanjiWidget::class.java))
             if (ids.isEmpty()) return
             val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
@@ -36,34 +35,11 @@ class KanjiWidget : AppWidgetProvider() {
             manager.updateAppWidget(ids, views)
         }
 
-        /** Samsung lock screen / AOD widget: tiny (kanji + kana) or small (kanji + kana + romaji + meaning). */
-        private fun updateLock(ctx: Context, manager: AppWidgetManager, k: Kanji) {
-            val ids = manager.getAppWidgetIds(ComponentName(ctx, KanjiLockWidget::class.java))
-            if (ids.isEmpty()) return
-            val views = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                RemoteViews(
-                    mapOf(
-                        SizeF(20f, 20f) to build(ctx, k, R.layout.widget_lock_tiny),
-                        SizeF(110f, 40f) to build(ctx, k, R.layout.widget_lock),
-                    )
-                )
-            } else build(ctx, k, R.layout.widget_lock)
-            manager.updateAppWidget(ids, views)
-        }
-
-        /** Plain (non size-mapped) lock screen views, for Samsung FaceWidget. */
-        fun lockViews(ctx: Context, k: Kanji): RemoteViews = build(ctx, k, R.layout.widget_lock)
-
         private fun build(ctx: Context, k: Kanji, layout: Int): RemoteViews {
             val v = RemoteViews(ctx.packageName, layout)
             v.setTextViewText(R.id.w_kanji, k.k)
-            if (layout == R.layout.widget_lock_tiny) {
-                v.setTextViewText(R.id.w_kana, k.mainKana)
-            } else {
-                v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)
-                v.setTextViewText(R.id.w_romaji, k.mainRomaji)
-            }
-            if (layout == R.layout.widget_lock) v.setTextViewText(R.id.w_meaning, k.meanings.firstOrNull() ?: "")
+            v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)
+            v.setTextViewText(R.id.w_romaji, k.mainRomaji)
             if (layout == R.layout.widget_kanji) {
                 v.setTextViewText(R.id.w_meaning, k.meaningText)
                 if (k.exWord.isNotEmpty()) {

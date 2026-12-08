@@ -4,8 +4,6 @@
     <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
     <uses-permission android:name="android.permission.SET_WALLPAPER" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Samsung lock screen FaceWidget -->
-    <uses-permission android:name="com.samsung.systemui.permission.FACE_WIDGET" />
 
     <application
         android:allowBackup="true"
@@ -14,22 +12,6 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.KanjiDuJour">
 
-        <meta-data
-            android:name="SamsungBasicInteraction"
-            android:value="SEP10" />
-
-        <meta-data
-            android:name="com.samsung.systemui.facewidget.executable"
-            android:resource="@raw/facewidget" />
-
-        <receiver
-            android:name=".FaceWidgetReceiver"
-            android:exported="true"
-            android:permission="com.samsung.systemui.permission.FACE_WIDGET">
-            <intent-filter>
-                <action android:name="com.samsung.android.intent.action.REQUEST_SERVICEBOX_REMOTEVIEWS" />
-            </intent-filter>
-        </receiver>
 
         <activity
             android:name=".MainActivity"
@@ -39,6 +21,11 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <activity
+            android:name=".SettingsActivity"
+            android:label="@string/settings"
+            android:parentActivityName=".MainActivity" />
 
         <activity
             android:name=".QuizActivity"
@@ -63,20 +50,8 @@
         </receiver>
 
         <receiver
-            android:name=".KanjiLockWidget"
-            android:exported="true"
-            android:label="@string/widget_lock_name">
-            <intent-filter>
-                <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
-            </intent-filter>
-            <meta-data
-                android:name="android.appwidget.provider"
-                android:resource="@xml/kanji_lock_widget_info" />
-        </receiver>
-
-        <receiver
             android:name=".DailyReceiver"
-            android:exported="true">
+            android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
                 <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />

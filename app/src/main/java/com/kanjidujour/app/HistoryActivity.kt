@@ -17,8 +17,7 @@ class HistoryActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        setContentView(R.layout.activity_history)
-        supportActionBar?.setDisplayHomeAsUpEnabled(true)
+        setScreen(R.layout.activity_history)
 
         val entries = DailyKanji.history(this).mapNotNull { h -> KanjiData.find(this, h.kanji)?.let { h to it } }
         findViewById<TextView>(R.id.empty).visibility = if (entries.isEmpty()) View.VISIBLE else View.GONE

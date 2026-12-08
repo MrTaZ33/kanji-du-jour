@@ -1,8 +1,21 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="accent">#EF6262</color>
+    <!-- "Ink & paper" palette (dark theme) -->
+    <color name="paper">#121110</color>
+    <color name="paper_container">#1C1A18</color>
+    <color name="paper_container_high">#23211E</color>
+    <color name="paper_container_highest">#2B2825</color>
+    <color name="ink">#ECE6DA</color>
+    <color name="ink_muted">#B8B0A3</color>
+    <color name="outline">#8A847A</color>
+    <color name="outline_variant">#3A3632</color>
+    <color name="vermillion">#FFB4A9</color>
+    <color name="on_vermillion">#690003</color>
+    <color name="vermillion_container">#8C1D18</color>
+    <color name="on_vermillion_container">#FFDAD5</color>
+
     <color name="widget_bg">#E6141519</color>
     <color name="widget_fg">#F0F0F0</color>
-    <color name="widget_sub">#A0A0A8</color>
-    <color name="widget_accent">#EF6262</color>
+    <color name="widget_sub">#B8B0A3</color>
+    <color name="widget_accent">#FF8A7A</color>
 </resources>

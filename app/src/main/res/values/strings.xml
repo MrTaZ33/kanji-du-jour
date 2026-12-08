@@ -2,10 +2,8 @@
 <resources>
     <string name="app_name">Kanji du jour</string>
     <string name="widget_name">Kanji du jour</string>
-    <string name="widget_lock_name">Kanji du jour (écran verrouillé)</string>
     <string name="widget_desc">Un kanji par jour, avec sa lecture en hiragana et en romaji</string>
     <string name="history">Historique</string>
-    <string name="today">Kanji du jour</string>
     <string name="info_fmt">JLPT N%1$d · %2$d traits</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
     <string name="level">Niveau JLPT</string>
@@ -18,13 +16,10 @@
     <string name="notif_denied">Autorise les notifications pour Kanji du jour dans les paramètres Android.</string>
     <string name="wallpaper_switch">Fond d\'écran verrouillé</string>
     <string name="wallpaper_switch_sub">Chaque jour à minuit, le kanji est dessiné par-dessus ton image et mis en fond d\'écran verrouillé.</string>
-    <string name="wallpaper_title">Remplacer le fond d\'écran verrouillé ?</string>
-    <string name="wallpaper_msg">Ton fond d\'écran verrouillé sera remplacé chaque jour par ton image avec le kanji du jour par-dessus. Pense à choisir ton image (la même que ton fond actuel) avec « Choisir mon image ». L\'écran d\'accueil ne change pas.</string>
     <string name="wallpaper_done">Fond d\'écran verrouillé mis à jour</string>
-    <string name="wallpaper_off">Fond d\'écran automatique désactivé. Tu peux remettre ton ancien fond dans les paramètres de Samsung.</string>
-    <string name="widget_help_title">Ajouter le widget</string>
-    <string name="widget_help">Écran verrouillé (Samsung One UI 7+) : appuie longuement sur l\'écran verrouillé → Modifier → touche la zone des widgets sous l\'horloge → Kanji du jour (écran verrouillé). Il peut aussi s\'afficher sur l\'écran Always On Display.\n\nSi le widget n\'apparaît pas : Paramètres → Écran verrouillé et AOD → Widgets → active Kanji du jour (s\'il est dans la liste).\n\nÉcran d\'accueil : appui long sur l\'écran d\'accueil → Widgets → Kanji du jour.\n\nSi Samsung ne propose pas le widget sur l\'écran verrouillé, active la notification ou le fond d\'écran ci-dessus.</string>
-    <string name="example">Exemple</string>
+    <string name="wallpaper_off">Fond d\'écran automatique désactivé. Ton ancien fond se remet dans les paramètres de Samsung.</string>
+    <string name="widget_help_title">Widget d\'écran d\'accueil</string>
+    <string name="widget_help">Appui long sur l\'écran d\'accueil → Widgets → Kanji du jour. Samsung ne permet pas les widgets d\'applis externes sur l\'écran verrouillé : utilise le fond d\'écran ou la notification ci-dessus.</string>
     <string name="history_count">%1$d kanji vus</string>
     <string name="history_empty">Aucun kanji pour l\'instant.</string>
     <string name="channel_name">Kanji du jour</string>
@@ -50,7 +45,7 @@
     <string name="quiz_open">Hiragana quiz</string>
     <string name="quiz_open_due">Hiragana quiz · %1$d carte(s) aujourd\'hui</string>
     <string name="quiz_today">%1$d à revoir · %2$d nouveau(x)</string>
-    <string name="quiz_nothing">Rien à revoir aujourd\'hui 🎉\nReviens demain !</string>
+    <string name="quiz_nothing">Rien à revoir aujourd\'hui.\nReviens demain !</string>
     <string name="quiz_streak">Série : %1$d jour(s) d\'affilée</string>
     <string name="quiz_start">Commencer</string>
     <string name="quiz_settings">Réglages</string>
@@ -63,7 +58,7 @@
     <string name="quiz_reset">Remettre à zéro la progression</string>
     <string name="quiz_reset_confirm">Toute la progression du quiz sera effacée.</string>
     <string name="quiz_show">Voir la réponse</string>
-    <string name="quiz_listen">🔊 Écouter</string>
+    <string name="quiz_listen">Écouter la prononciation</string>
     <string name="quiz_again">Raté\n%1$s</string>
     <string name="quiz_hard">Hésité\n%1$s</string>
     <string name="quiz_good">Bon\n%1$s</string>
@@ -78,4 +73,13 @@
     <string name="quiz_done">Session terminée !\n%1$d réponse(s) · %2$d bonne(s) du premier coup</string>
     <string name="quiz_back">Retour</string>
     <string name="quiz_none_enabled">Active au moins hiragana ou katakana.</string>
+    <string name="wallpaper_title">Remplacer le fond d\'écran verrouillé ?</string>
+    <string name="wallpaper_msg">Ton fond d\'écran verrouillé sera remplacé chaque jour par ton image avec le kanji du jour par-dessus. Choisis d\'abord ton image (la même que ton fond actuel) avec « Choisir mon image ». L\'écran d\'accueil ne change pas.</string>
+    <string name="settings">Réglages</string>
+    <string-array name="kana_levels">
+        <item>pas encore vu</item>
+        <item>en cours</item>
+        <item>connu</item>
+        <item>maîtrisé</item>
+    </string-array>
 </resources>

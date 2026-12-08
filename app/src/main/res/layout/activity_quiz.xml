@@ -1,8 +1,20 @@
 <?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/toolbar"
+        style="@style/Toolbar"
+        app:title="@string/quiz_title" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
     <!-- Home: today's counts, settings, progress grid -->
     <ScrollView
@@ -41,7 +53,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="6dp"
                         android:textAppearance="?attr/textAppearanceBodyMedium"
-                        android:textColor="@color/accent" />
+                        android:textColor="?attr/colorPrimary" />
 
                     <Button
                         android:id="@+id/q_start"
@@ -122,7 +134,7 @@
         android:orientation="vertical"
         android:paddingHorizontal="20dp"
         android:paddingTop="20dp"
-        android:paddingBottom="40dp"
+        android:paddingBottom="24dp"
         android:visibility="gone">
 
         <com.google.android.material.progressindicator.LinearProgressIndicator
@@ -158,15 +170,15 @@
                 android:id="@+id/q_char"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:textAppearance="@style/Text.Kanji"
                 android:textSize="150sp" />
 
             <TextView
                 android:id="@+id/q_romaji"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textColor="@color/accent"
-                android:textSize="44sp"
-                android:textStyle="bold"
+                android:textAppearance="?attr/textAppearanceDisplaySmall"
+                android:textColor="?attr/colorPrimary"
                 android:visibility="invisible" />
 
             <TextView
@@ -180,18 +192,21 @@
 
             <Button
                 android:id="@+id/q_speak"
-                style="?attr/materialIconButtonStyle"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="@string/quiz_listen"
-                android:visibility="invisible" />
+                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:contentDescription="@string/quiz_listen"
+                android:visibility="invisible"
+                app:icon="@drawable/ic_volume_up"
+                app:iconSize="28dp" />
         </LinearLayout>
 
         <Button
             android:id="@+id/q_show"
             android:layout_width="match_parent"
-            android:layout_height="64dp"
+            android:layout_height="72dp"
+            android:textSize="16sp"
             android:text="@string/quiz_show" />
 
         <LinearLayout
@@ -234,7 +249,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="終"
-            android:textColor="@color/accent"
+            android:textColor="?attr/colorPrimary"
             android:textSize="96sp" />
 
         <TextView
@@ -252,4 +267,5 @@
             android:layout_marginTop="24dp"
             android:text="@string/quiz_back" />
     </LinearLayout>
-</FrameLayout>
+    </FrameLayout>
+</LinearLayout>

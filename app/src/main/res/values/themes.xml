@@ -1,8 +1,22 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <style name="Theme.KanjiDuJour" parent="Theme.Material3.DayNight">
-        <item name="colorPrimary">@color/accent</item>
-        <item name="colorSecondary">@color/accent</item>
-        <item name="android:windowOptOutEdgeToEdgeEnforcement" tools:targetApi="35">true</item>
+<resources>
+    <style name="Theme.KanjiDuJour" parent="Theme.Material3.DayNight.NoActionBar">
+        <item name="colorPrimary">@color/vermillion</item>
+        <item name="colorOnPrimary">@color/on_vermillion</item>
+        <item name="colorPrimaryContainer">@color/vermillion_container</item>
+        <item name="colorOnPrimaryContainer">@color/on_vermillion_container</item>
+        <item name="colorSecondary">@color/vermillion</item>
+        <item name="colorSecondaryContainer">@color/paper_container_highest</item>
+        <item name="colorOnSecondaryContainer">@color/ink</item>
+        <item name="android:colorBackground">@color/paper</item>
+        <item name="colorSurface">@color/paper</item>
+        <item name="colorOnSurface">@color/ink</item>
+        <item name="colorOnSurfaceVariant">@color/ink_muted</item>
+        <item name="colorSurfaceContainerLow">@color/paper_container</item>
+        <item name="colorSurfaceContainer">@color/paper_container</item>
+        <item name="colorSurfaceContainerHigh">@color/paper_container_high</item>
+        <item name="colorSurfaceContainerHighest">@color/paper_container_highest</item>
+        <item name="colorOutline">@color/outline</item>
+        <item name="colorOutlineVariant">@color/outline_variant</item>
     </style>
 </resources>
