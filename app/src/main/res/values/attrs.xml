@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Japanese font chosen in the settings (JpFont.kt): set by a JpFont.* theme overlay -->
+    <attr name="jpFontBold" format="reference" />
+    <attr name="jpFontRegular" format="reference" />
+</resources>

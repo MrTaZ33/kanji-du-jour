@@ -73,7 +73,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/serif_jp_regular"
+            android:fontFamily="?attr/jpFontRegular"
             android:gravity="center"
             android:lineSpacingMultiplier="1.2"
             android:textAppearance="?attr/textAppearanceTitleMedium" />
@@ -103,7 +103,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:fontFamily="@font/serif_jp_regular"
+            android:fontFamily="?attr/jpFontRegular"
             android:gravity="center"
             android:lineSpacingMultiplier="1.3"
             android:textAppearance="?attr/textAppearanceBodyMedium"

@@ -21,7 +21,6 @@ import android.text.TextPaint
 import android.text.TextUtils
 import android.util.DisplayMetrics
 import android.view.WindowManager
-import androidx.core.content.res.ResourcesCompat
 import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
 import java.io.File
@@ -35,14 +34,7 @@ import kotlin.math.roundToInt
  */
 object LockWallpaper {
 
-    private var serifBold: Typeface? = null
-    private var serifRegular: Typeface? = null
-
-    private fun fonts(ctx: Context): Pair<Typeface, Typeface> {
-        val b = serifBold ?: ResourcesCompat.getFont(ctx, R.font.serif_jp_semibold)!!.also { serifBold = it }
-        val r = serifRegular ?: ResourcesCompat.getFont(ctx, R.font.serif_jp_regular)!!.also { serifRegular = it }
-        return b to r
-    }
+    private fun fonts(ctx: Context): Pair<Typeface, Typeface> = JpFont.bold(ctx) to JpFont.regular(ctx)
 
     private fun isDark(ctx: Context) =
         (ctx.resources.configuration.uiMode and Configuration.UI_MODE_NIGHT_MASK) == Configuration.UI_MODE_NIGHT_YES

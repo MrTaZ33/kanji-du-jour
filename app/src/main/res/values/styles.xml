@@ -2,13 +2,13 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
     <!-- Japanese text: Noto Serif JP (ink-brush feel, matches the lock screen wallpaper) -->
     <style name="Text.Kanji" parent="TextAppearance.Material3.DisplayLarge">
-        <item name="fontFamily">@font/serif_jp_semibold</item>
-        <item name="android:fontFamily">@font/serif_jp_semibold</item>
+        <item name="fontFamily">?attr/jpFontBold</item>
+        <item name="android:fontFamily">?attr/jpFontBold</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
     <style name="Text.Kana" parent="TextAppearance.Material3.HeadlineMedium">
-        <item name="fontFamily">@font/serif_jp_semibold</item>
-        <item name="android:fontFamily">@font/serif_jp_semibold</item>
+        <item name="fontFamily">?attr/jpFontBold</item>
+        <item name="android:fontFamily">?attr/jpFontBold</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
     </style>
 

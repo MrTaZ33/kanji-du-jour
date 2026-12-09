@@ -23,10 +23,12 @@ import kotlin.concurrent.thread
 class MainActivity : AppCompatActivity() {
 
     private lateinit var card: KanjiCard
+    private var fontAtCreate = 0
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setScreen(R.layout.activity_main, showUp = false)
+        fontAtCreate = Settings.jpFont(this)
         // The header (kanji + reading) takes the height left in the card, so the card never scrolls;
         // the kanji fills its half of the header.
         findViewById<View>(R.id.d_header).layoutParams =
@@ -94,6 +96,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onResume() {
         super.onResume()
+        if (Settings.jpFont(this) != fontAtCreate) { recreate(); return }  // font changed in the settings
         thread {
             val k = DailyKanji.today(this)
             val lvl = k.level

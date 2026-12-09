@@ -14,6 +14,7 @@ import com.google.android.material.appbar.MaterialToolbar
  */
 fun AppCompatActivity.setScreen(layout: Int, showUp: Boolean = true) {
     enableEdgeToEdge()
+    theme.applyStyle(JpFont.current(this).overlay, true)
     setContentView(layout)
     ViewCompat.setOnApplyWindowInsetsListener(findViewById<View>(R.id.root)) { v, insets ->
         val b = insets.getInsets(WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout())

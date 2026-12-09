@@ -25,6 +25,6 @@ Source : https://github.com/DietrichGebert/ponytail (licence MIT).
 
 - App Android « Mainichi », ex « Kanji du jour ». L'identifiant `com.kanjidujour.app` et le keystore ne changent pas, sinon les mises à jour ne s'installent plus par-dessus.
 - Kotlin, vues classiques et Material 3, minSdk 26, targetSdk 35.
-- Données kanji : `app/src/main/assets/kanji.json`, générées par `tools/build_data.py` (KANJIDIC2 et JMdict de jamdict, plus `JMdict.gz` multilingue d'EDRDG pour les traductions françaises). Ordre des traits : `app/src/main/assets/strokes.tsv`, généré par `tools/build_strokes.py` depuis KanjiVG. Polices du quiz (`res/font/quiz_*.ttf`, option « Polices variées ») : `tools/build_fonts.py`, depuis les paquets npm `@fontsource`.
+- Données kanji : `app/src/main/assets/kanji.json`, générées par `tools/build_data.py` (KANJIDIC2 et JMdict de jamdict, plus `JMdict.gz` multilingue d'EDRDG pour les traductions françaises). Ordre des traits : `app/src/main/assets/strokes.tsv`, généré par `tools/build_strokes.py` depuis KanjiVG. Polices japonaises (`res/font/jp_*.ttf`, choix de la police et option « Polices variées ») : `tools/build_fonts.py`, depuis les paquets npm `@fontsource`.
 - L'utilisateur parle français : réponses et textes de l'app en français.
 - Ne pas expliquer les numéros de version dans les réponses : l'utilisateur connaît les règles.

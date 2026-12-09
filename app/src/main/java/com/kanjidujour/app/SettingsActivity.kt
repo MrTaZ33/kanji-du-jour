@@ -6,15 +6,18 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.RadioGroup
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
+import androidx.core.content.res.ResourcesCompat
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
+import com.google.android.material.radiobutton.MaterialRadioButton
 import com.google.android.material.slider.Slider
 import com.google.android.material.tabs.TabLayout
 import android.widget.TextView
@@ -64,6 +67,24 @@ class SettingsActivity : AppCompatActivity() {
         notifSwitch = findViewById(R.id.switch_notif)
         wallSwitch = findViewById(R.id.switch_wallpaper)
         quizPanel = QuizSettingsPanel(this)
+        val fontGroup = findViewById<RadioGroup>(R.id.font_group)
+        JpFont.choices.forEachIndexed { i, c ->
+            fontGroup.addView(MaterialRadioButton(this).apply {
+                id = View.generateViewId()
+                tag = i
+                text = getString(R.string.jp_font_sample, c.name)
+                typeface = ResourcesCompat.getFont(this@SettingsActivity, c.bold)
+                textSize = 18f
+                minHeight = (56 * resources.displayMetrics.density).toInt()
+                isChecked = i == Settings.jpFont(this@SettingsActivity)
+            })
+        }
+        fontGroup.setOnCheckedChangeListener { group, id ->
+            val i = group.findViewById<View>(id)?.tag as? Int ?: return@setOnCheckedChangeListener
+            if (i == Settings.jpFont(this)) return@setOnCheckedChangeListener
+            Settings.setJpFont(this, i)
+            wallpaperChanged()
+        }
         val tabs = findViewById<TabLayout>(R.id.settings_tabs)
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
             override fun onTabSelected(tab: TabLayout.Tab) = showTab(tab.position)

@@ -52,6 +52,28 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
+                <!-- Japanese font of the whole app -->
+                <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+                    <LinearLayout style="@style/SettingsCardBody">
+
+                        <TextView
+                            style="@style/SettingsCardTitle"
+                            android:text="@string/jp_font" />
+
+                        <TextView
+                            style="@style/Help"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/jp_font_help" />
+
+                        <RadioGroup
+                            android:id="@+id/font_group"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- JLPT levels -->
                 <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
 

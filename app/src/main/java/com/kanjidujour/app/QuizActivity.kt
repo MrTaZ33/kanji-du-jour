@@ -41,11 +41,9 @@ class QuizActivity : AppCompatActivity() {
 
     private var tts: TextToSpeech? = null
     private var ttsReady = false
-    private val serif by lazy { ResourcesCompat.getFont(this, R.font.serif_jp_semibold) }
+    private val serif by lazy { JpFont.bold(this) }
     /** "Polices variées": rounded, pencil, felt pen, brush (tools/build_fonts.py). */
-    private val quizFonts by lazy {
-        listOf(R.font.quiz_zen_maru, R.font.quiz_klee, R.font.quiz_yomogi, R.font.quiz_yuji).map { ResourcesCompat.getFont(this, it) }
-    }
+    private val quizFonts by lazy { JpFont.quizFonts.map { ResourcesCompat.getFont(this, it) } }
 
 
     private val backToHome = object : OnBackPressedCallback(false) {

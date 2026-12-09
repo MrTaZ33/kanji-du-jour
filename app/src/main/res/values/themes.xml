@@ -18,5 +18,29 @@
         <item name="colorSurfaceContainerHighest">@color/paper_container_highest</item>
         <item name="colorOutline">@color/outline</item>
         <item name="colorOutlineVariant">@color/outline_variant</item>
+        <item name="jpFontBold">@font/serif_jp_semibold</item>
+        <item name="jpFontRegular">@font/serif_jp_regular</item>
+    </style>
+
+    <!-- Japanese font overlays, one per JpFont choice -->
+    <style name="JpFont.Noto" parent="">
+        <item name="jpFontBold">@font/serif_jp_semibold</item>
+        <item name="jpFontRegular">@font/serif_jp_regular</item>
+    </style>
+    <style name="JpFont.ZenMaru" parent="">
+        <item name="jpFontBold">@font/jp_zen_maru</item>
+        <item name="jpFontRegular">@font/jp_zen_maru</item>
+    </style>
+    <style name="JpFont.Klee" parent="">
+        <item name="jpFontBold">@font/jp_klee</item>
+        <item name="jpFontRegular">@font/jp_klee</item>
+    </style>
+    <style name="JpFont.Yomogi" parent="">
+        <item name="jpFontBold">@font/jp_yomogi</item>
+        <item name="jpFontRegular">@font/jp_yomogi</item>
+    </style>
+    <style name="JpFont.Yuji" parent="">
+        <item name="jpFontBold">@font/jp_yuji</item>
+        <item name="jpFontRegular">@font/jp_yuji</item>
     </style>
 </resources>

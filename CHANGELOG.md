@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.17.0
+- Réglages : choix de la police japonaise de toute l'appli (carte du jour, historique, quiz, fond d'écran verrouillé) parmi Noto Serif JP, Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku.
+- Ces polices contiennent maintenant aussi les lettres latines et tous les caractères des fiches, pour que les mots d'exemple et les lectures s'affichent entièrement dans la police choisie.
+
 ## 2.16.0
 - Quiz : option « Polices variées » (carte Affichage, pour chaque quiz). Chaque carte s'affiche dans une police tirée au hasard parmi Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku.
 
