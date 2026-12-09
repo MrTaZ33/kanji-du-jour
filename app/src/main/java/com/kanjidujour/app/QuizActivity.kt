@@ -1,9 +1,6 @@
 package com.kanjidujour.app
 
-import android.content.Intent
 import android.os.Bundle
-import android.view.Menu
-import android.view.MenuItem
 import android.speech.tts.TextToSpeech
 import android.util.TypedValue
 import android.view.Gravity
@@ -80,18 +77,6 @@ class QuizActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (!backToHome.isEnabled) showHome()  // settings may have changed
-    }
-
-    override fun onCreateOptionsMenu(menu: Menu): Boolean {
-        menu.add(0, 1, 0, R.string.quiz_settings_title).setIcon(R.drawable.ic_settings)
-            .setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS)
-        return true
-    }
-
-    override fun onOptionsItemSelected(item: MenuItem): Boolean {
-        if (item.itemId != 1) return super.onOptionsItemSelected(item)
-        startActivity(Intent(this, QuizSettingsActivity::class.java).putExtra(EXTRA_KANJI, kanjiMode))
-        return true
     }
 
     override fun onDestroy() {

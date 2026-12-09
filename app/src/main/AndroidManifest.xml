@@ -28,11 +28,6 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
-            android:name=".QuizSettingsActivity"
-            android:label="@string/quiz_settings_title"
-            android:parentActivityName=".QuizActivity" />
-
-        <activity
             android:name=".QuizActivity"
             android:label="@string/quiz_title"
             android:parentActivityName=".MainActivity" />

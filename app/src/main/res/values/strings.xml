@@ -53,7 +53,6 @@
     <string name="quiz_title">Hiragana quiz</string>
     <string name="quiz_open">Hiragana quiz</string>
     <string name="quiz_open_due">Hiragana quiz · %1$d carte(s)</string>
-    <string name="quiz_settings_title">Réglages du quiz</string>
     <string name="qs_cards">Cartes</string>
     <string name="qs_pace">Rythme</string>
     <string name="qs_reminder">Rappel</string>
@@ -101,6 +100,8 @@
     <string name="qs_streak">Flamme</string>
     <string name="streak_warn_switch">Alerte du soir</string>
     <string name="streak_warn_help">Vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit, faute de session dans la journée. Vaut pour les deux quiz.</string>
+    <string name="tab_daily">Kanji du jour</string>
+    <string name="settings_notif">Notification</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>

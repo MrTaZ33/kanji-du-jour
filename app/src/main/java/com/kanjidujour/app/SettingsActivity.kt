@@ -4,6 +4,7 @@ import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Build
 import android.os.Bundle
+import android.view.View
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
@@ -15,16 +16,21 @@ import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.slider.Slider
+import com.google.android.material.tabs.TabLayout
 import android.widget.TextView
 import kotlin.concurrent.thread
 
-/** Level, lock screen wallpaper, notification and widget settings. */
+/**
+ * All settings, one tab per feature: kanji of the day (levels, wallpaper, notification, widgets),
+ * kana quiz and kanji quiz (the same [QuizSettingsPanel], filled for one quiz or the other).
+ */
 class SettingsActivity : AppCompatActivity() {
 
     private lateinit var levelGroup: MaterialButtonToggleGroup
     private lateinit var notifSwitch: MaterialSwitch
     private lateinit var wallSwitch: MaterialSwitch
     private var ignoreEvents = false
+    private lateinit var quizPanel: QuizSettingsPanel
 
     private lateinit var posGroup: MaterialButtonToggleGroup
     private lateinit var sizeGroup: MaterialButtonToggleGroup
@@ -57,6 +63,16 @@ class SettingsActivity : AppCompatActivity() {
         levelGroup = findViewById(R.id.level_group)
         notifSwitch = findViewById(R.id.switch_notif)
         wallSwitch = findViewById(R.id.switch_wallpaper)
+        quizPanel = QuizSettingsPanel(this)
+        val tabs = findViewById<TabLayout>(R.id.settings_tabs)
+        tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {
+            override fun onTabSelected(tab: TabLayout.Tab) = showTab(tab.position)
+            override fun onTabUnselected(tab: TabLayout.Tab) {}
+            override fun onTabReselected(tab: TabLayout.Tab) {}
+        })
+        val start = savedInstanceState?.getInt(KEY_TAB) ?: 0
+        tabs.getTabAt(start)?.select()
+        showTab(start)
 
         levelGroup.addOnButtonCheckedListener { group, _, _ ->
             if (ignoreEvents) return@addOnButtonCheckedListener
@@ -144,6 +160,21 @@ class SettingsActivity : AppCompatActivity() {
         }
     }
 
+    private fun showTab(position: Int) {
+        findViewById<View>(R.id.settings_daily).visibility = if (position == 0) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.settings_quiz).visibility = if (position == 0) View.GONE else View.VISIBLE
+        if (position > 0) quizPanel.show(kanji = position == 2)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        super.onSaveInstanceState(outState)
+        outState.putInt(KEY_TAB, findViewById<TabLayout>(R.id.settings_tabs).selectedTabPosition)
+    }
+
+    private companion object {
+        const val KEY_TAB = "tab"
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         finish(); return true
     }
@@ -151,6 +182,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         refresh()
+        quizPanel.refresh()  // notification permission may have changed
         Updater.refreshAll(this)
     }
 

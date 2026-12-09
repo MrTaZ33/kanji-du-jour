@@ -1,0 +1,226 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Settings of one quiz (kana or kanji), one card per topic: SettingsActivity tabs -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+android:id="@+id/settings_quiz"
+android:layout_width="match_parent"
+android:layout_height="match_parent">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <!-- Cards: scripts and categories (kana only) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/qs_cards"
+            style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_cards" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_hira"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_hiragana" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_kata"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_katakana" />
+
+                <com.google.android.material.divider.MaterialDivider
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginVertical="8dp" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_groups" />
+
+                <LinearLayout
+                    android:id="@+id/q_groups"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Pace: new cards, sessions, random order -->
+        <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_pace" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_new_per_day" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/q_new_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button android:id="@+id/q_new5" style="@style/LevelButton" android:text="5" />
+                    <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
+                    <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <TextView
+                    style="@style/Help"
+                    android:text="@string/quiz_max_sessions" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/q_sessions_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button android:id="@+id/q_s1" style="@style/LevelButton" android:text="1" />
+                    <Button android:id="@+id/q_s2" style="@style/LevelButton" android:text="2" />
+                    <Button android:id="@+id/q_s3" style="@style/LevelButton" android:text="3" />
+                    <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <TextView
+                    style="@style/Help"
+                    android:text="@string/quiz_gap" />
+
+                <com.google.android.material.button.MaterialButtonToggleGroup
+                    android:id="@+id/q_gap_group"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <Button android:id="@+id/q_g0" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_none" />
+                    <Button android:id="@+id/q_g30" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_30" />
+                    <Button android:id="@+id/q_g60" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_1h" />
+                    <Button android:id="@+id/q_g120" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_2h" />
+                    <Button android:id="@+id/q_g240" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_4h" />
+                </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                <TextView
+                    style="@style/Help"
+                    android:text="@string/quiz_gap_help" />
+
+                <LinearLayout
+                    android:id="@+id/qs_random"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical">
+
+                    <com.google.android.material.divider.MaterialDivider
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginVertical="8dp" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/q_random"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/quiz_random" />
+
+                    <TextView
+                        style="@style/Help"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/quiz_random_help" />
+                </LinearLayout>
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Daily reminder (kana only) -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/qs_reminder"
+            style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_reminder" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_reminder"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_reminder" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_reminder_help" />
+
+                <Button
+                    android:id="@+id/q_reminder_time"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="48dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Evening streak warning (both quizzes) -->
+        <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_streak" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_streak_warn"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/streak_warn_switch" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/streak_warn_help" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- How it works -->
+        <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_how" />
+
+                <TextView
+                    android:id="@+id/qs_how_text"
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_how" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <Button
+            android:id="@+id/q_reset"
+            style="?attr/borderlessButtonStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="8dp"
+            android:text="@string/quiz_reset" />
+    </LinearLayout>
+</ScrollView>
