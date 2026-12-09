@@ -106,6 +106,7 @@
     <string name="jp_font">Police japonaise</string>
     <string name="jp_font_help">Pour tous les kana et kanji de l\'appli : carte du jour, historique, quiz et fond d\'écran verrouillé. Les widgets et la notification gardent la police du téléphone.</string>
     <string name="jp_font_sample">日本語 あいう  ·  %1$s</string>
+    <string name="kana_listen">Écouter le kana</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>

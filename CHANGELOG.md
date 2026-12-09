@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.17.3
+- Grille du Hiragana quiz : la fiche d'un kana affiché en grand a un bouton pour écouter sa prononciation, comme la carte du kanji.
+
 ## 2.17.2
 - Carte du kanji : le niveau JLPT passe dans un tampon rouge sur le coin haut du kanji, comme sur le fond d'écran. La ligne sous les lectures ne garde que les traits et la clé.
 - Carte du kanji : l'année d'apprentissage au Japon et le rang de fréquence sont retirés.

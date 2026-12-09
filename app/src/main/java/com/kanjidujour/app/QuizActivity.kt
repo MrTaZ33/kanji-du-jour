@@ -225,10 +225,11 @@ class QuizActivity : AppCompatActivity() {
         }
         if (card is Kanji) { KanjiCard.showDialog(this, card, levelLine); return }
         val kana = card as KanaCard
-        val view = LinearLayout(this).apply {
-            orientation = LinearLayout.VERTICAL
-            gravity = Gravity.CENTER_HORIZONTAL
-            setPadding(dp(24), dp(28), dp(24), dp(8))
+        val root = layoutInflater.inflate(R.layout.kana_card, null)
+        val view = root.findViewById<LinearLayout>(R.id.kana_body)
+        root.findViewById<View>(R.id.kana_speak).apply {
+            visibility = if (ttsReady) View.VISIBLE else View.GONE
+            setOnClickListener { tts?.speak(kana.char, TextToSpeech.QUEUE_FLUSH, null, "kana") }
         }
         view.addView(TextView(this).apply {
             text = kana.char
@@ -249,7 +250,7 @@ class QuizActivity : AppCompatActivity() {
             setPadding(0, dp(12), 0, 0)
         })
         view.addView(levelLine)
-        MaterialAlertDialogBuilder(this).setView(view).setPositiveButton(R.string.ok, null).show()
+        MaterialAlertDialogBuilder(this).setView(root).setPositiveButton(R.string.ok, null).show()
     }
 
     private val levelNames by lazy { resources.getStringArray(R.array.kana_levels) }
