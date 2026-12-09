@@ -23,12 +23,15 @@ class QuizSettingsActivity : AppCompatActivity() {
     private val deck: Deck<out Card> get() = if (kanjiMode) KanjiSrs else Srs
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
     private val sessionButtons = mapOf(1 to R.id.q_s1, 2 to R.id.q_s2, 3 to R.id.q_s3, 5 to R.id.q_s5)
+    private val gapButtons = mapOf(0 to R.id.q_g0, 30 to R.id.q_g30, 60 to R.id.q_g60, 120 to R.id.q_g120, 240 to R.id.q_g240)
+    /** What to switch on once the notification permission is answered. */
+    private var afterPermission: (Boolean) -> Unit = {}
     private val groupSwitches = mutableListOf<MaterialSwitch>()
     private var ignoreEvents = false
 
     private val askNotif = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) Toast.makeText(this, R.string.notif_denied, Toast.LENGTH_LONG).show()
-        setReminder(granted)
+        afterPermission(granted)
     }
 
     private fun setReminder(on: Boolean) {
@@ -70,8 +73,21 @@ class QuizSettingsActivity : AppCompatActivity() {
         }
         findViewById<MaterialSwitch>(R.id.q_reminder).setOnCheckedChangeListener { _, on ->
             if (ignoreEvents) return@setOnCheckedChangeListener
-            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
-            else setReminder(on)
+            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) {
+                afterPermission = ::setReminder
+                askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else setReminder(on)
+        }
+        findViewById<MaterialSwitch>(R.id.q_streak_warn).setOnCheckedChangeListener { _, on ->
+            if (ignoreEvents) return@setOnCheckedChangeListener
+            val set = { v: Boolean -> Srs.setStreakWarnOn(this, v); refresh() }
+            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(this)) {
+                afterPermission = set
+                askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else set(on)
+        }
+        findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).addOnButtonCheckedListener { _, id, checked ->
+            if (!ignoreEvents && checked) deck.setSessionGap(this, gapButtons.entries.first { it.value == id }.key)
         }
         findViewById<Button>(R.id.q_reminder_time).setOnClickListener {
             val m = Srs.reminderMinutes(this)
@@ -111,6 +127,8 @@ class QuizSettingsActivity : AppCompatActivity() {
         }
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[deck.newPerDay(this)] ?: R.id.q_new10)
         findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).check(sessionButtons[deck.maxSessions(this)] ?: R.id.q_s1)
+        findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).check(gapButtons[deck.sessionGap(this)] ?: R.id.q_g0)
+        findViewById<MaterialSwitch>(R.id.q_streak_warn).isChecked = Srs.streakWarnOn(this) && Notifier.canPost(this)
         ignoreEvents = false
     }
 

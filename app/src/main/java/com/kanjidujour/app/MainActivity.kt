@@ -3,34 +3,26 @@ package com.kanjidujour.app
 import android.content.Intent
 import android.content.res.ColorStateList
 import android.os.Bundle
-import android.speech.tts.TextToSpeech
 import android.util.TypedValue
-import android.view.Gravity
 import android.view.View
 import android.view.Menu
 import android.view.MenuItem
 import android.widget.Button
-import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.doOnLayout
 import androidx.core.view.doOnNextLayout
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import java.util.Locale
 import kotlin.concurrent.thread
 
 /** Today: the kanji of the day, level progress, quiz and history. */
 class MainActivity : AppCompatActivity() {
 
-    private var tts: TextToSpeech? = null
-    private var today: Kanji? = null
-    private var todayStrokes: Strokes? = null
+    private lateinit var card: KanjiCard
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -45,19 +37,7 @@ class MainActivity : AppCompatActivity() {
         }
         val pad = (16 * resources.displayMetrics.density).toInt()
         findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
-        val speak = findViewById<View>(R.id.d_speak)
-        tts = TextToSpeech(this) { status ->
-            val ok = status == TextToSpeech.SUCCESS &&
-                (tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
-            speak.visibility = if (ok) View.VISIBLE else View.GONE
-        }
-        speak.setOnClickListener {
-            today?.let { tts?.speak(it.mainKana, TextToSpeech.QUEUE_FLUSH, null, "kanji") }
-        }
-        findViewById<View>(R.id.d_strokes).setOnClickListener {
-            val k = today ?: return@setOnClickListener
-            todayStrokes?.let { showStrokes(k, it) }
-        }
+        card = KanjiCard(this, findViewById(R.id.card))
         findViewById<Button>(R.id.btn_quiz).setOnClickListener { startActivity(Intent(this, QuizActivity::class.java)) }
         findViewById<Button>(R.id.btn_kanji_quiz).setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))
@@ -92,25 +72,8 @@ class MainActivity : AppCompatActivity() {
         kanji.doOnLayout { step(0) }
     }
 
-    /** Dialog where the kanji draws itself stroke by stroke; "Rejouer" starts it again. */
-    private fun showStrokes(k: Kanji, s: Strokes) {
-        val size = (280 * resources.displayMetrics.density).toInt()
-        val view = StrokeOrderView(this).apply { setStrokes(s) }
-        val frame = FrameLayout(this).apply {
-            setPadding(0, size / 12, 0, 0)
-            addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER_HORIZONTAL))
-        }
-        MaterialAlertDialogBuilder(this)
-            .setTitle(getString(R.string.strokes_title, k.k, s.paths.size))
-            .setView(frame)
-            .setPositiveButton(R.string.ok, null)
-            .setNeutralButton(R.string.strokes_replay, null)
-            .show()
-            .getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { view.play() }
-    }
-
     override fun onDestroy() {
-        tts?.shutdown()
+        card.close()
         super.onDestroy()
     }
 
@@ -140,11 +103,10 @@ class MainActivity : AppCompatActivity() {
             val kanaStreak = Srs.streak(this) to Srs.studiedToday(this)
             val kanjiStreak = KanjiSrs.streak(this) to KanjiSrs.studiedToday(this)
             val kanjiTodo = KanjiSrs.todayCount(this)
-            val strokes = Strokes.load(this, k.k)
             val kanjiSeen = KanjiSrs.seenCount(this)
             val kanjiUnlockAt = KanjiSrs.UNLOCK_AT
             runOnUiThread {
-                DetailBinder.bind(findViewById(R.id.detail), k)
+                card.bind(k)
                 fitCard()
                 findViewById<TextView>(R.id.progress).text = getString(R.string.progress_fmt, lvl, pos, total)
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
@@ -155,12 +117,9 @@ class MainActivity : AppCompatActivity() {
                     kanjiTodo > 0 -> getString(R.string.kanji_quiz_open_due, kanjiTodo)
                     else -> getString(R.string.kanji_quiz_open)
                 }
-                today = k
                 showStreak(R.id.quiz_streak, R.id.quiz_flame, R.id.quiz_count, kanaStreak, onFilled = true, visible = true)
                 showStreak(R.id.kquiz_streak, R.id.kquiz_flame, R.id.kquiz_count, kanjiStreak, onFilled = false,
                     visible = kanjiSeen >= kanjiUnlockAt)
-                todayStrokes = strokes
-                findViewById<View>(R.id.d_strokes).visibility = if (strokes != null) View.VISIBLE else View.GONE
             }
         }
         Updater.refreshAll(this)

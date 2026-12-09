@@ -61,6 +61,10 @@
         <item name="backgroundTint">@color/level_button_bg</item>
         <item name="android:textColor">@color/level_button_text</item>
     </style>
+    <style name="LevelButton.Compact">
+        <item name="android:paddingStart">2dp</item>
+        <item name="android:paddingEnd">2dp</item>
+    </style>
     <style name="GradeButton" parent="Widget.Material3.Button">
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">72dp</item>

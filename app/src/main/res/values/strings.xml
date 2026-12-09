@@ -90,6 +90,17 @@
     <string name="streak_channel">Flamme en danger</string>
     <string name="streak_warn_title">Ta flamme s\'éteint à minuit</string>
     <string name="streak_warn_line">%1$s : série de %2$d jour(s). Une session suffit pour la garder.</string>
+    <string name="quiz_gap">Pause entre deux sessions</string>
+    <string name="quiz_gap_none">Aucune</string>
+    <string name="quiz_gap_30">30 min</string>
+    <string name="quiz_gap_1h">1 h</string>
+    <string name="quiz_gap_2h">2 h</string>
+    <string name="quiz_gap_4h">4 h</string>
+    <string name="quiz_gap_help">Après une session, la suivante s\'ouvre seulement une fois ce temps passé. Utile avec plusieurs sessions par jour.</string>
+    <string name="quiz_wait">Pause entre deux sessions.\nProchaine session possible à %1$s.</string>
+    <string name="qs_streak">Flamme</string>
+    <string name="streak_warn_switch">Alerte du soir</string>
+    <string name="streak_warn_help">Vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit, faute de session dans la journée. Vaut pour les deux quiz.</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>

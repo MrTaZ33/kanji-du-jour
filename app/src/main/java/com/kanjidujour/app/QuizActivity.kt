@@ -1,7 +1,5 @@
 package com.kanjidujour.app
 
-import android.Manifest
-import android.os.Build
 import android.content.Intent
 import android.os.Bundle
 import android.view.Menu
@@ -18,18 +16,13 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
 import androidx.activity.OnBackPressedCallback
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.content.ContextCompat
 import androidx.core.content.res.ResourcesCompat
 import androidx.core.view.ViewCompat
 import com.google.android.material.color.MaterialColors
-import com.google.android.material.button.MaterialButtonToggleGroup
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
-import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.progressindicator.LinearProgressIndicator
-import com.google.android.material.timepicker.MaterialTimePicker
-import com.google.android.material.timepicker.TimeFormat
 import java.util.Locale
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
@@ -119,20 +112,30 @@ class QuizActivity : AppCompatActivity() {
         backToHome.isEnabled = id != R.id.q_home
     }
 
+    private val refreshHome = Runnable { if (!backToHome.isEnabled) showHome() }
+
     private fun showHome() {
         show(R.id.q_home)
         val due = deck.dueCards(this).size
         val new = deck.newCards(this).size
         val start = findViewById<Button>(R.id.q_start)
         val sessionsLeft = deck.sessionsLeft(this)
+        val wait = deck.waitMillis(this)
         findViewById<TextView>(R.id.q_today).text = when {
             sessionsLeft == 0 -> getString(R.string.quiz_sessions_done, deck.maxSessions(this))
+            wait > 0 && due + new > 0 -> getString(
+                R.string.quiz_wait,
+                java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+            )
             due + new > 0 -> getString(R.string.quiz_today, due, new)
             kanjiMode && !KanjiSrs.unlocked(this) ->
                 getString(R.string.kanji_quiz_locked, KanjiSrs.UNLOCK_AT, KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
         }
-        start.isEnabled = sessionsLeft > 0 && due + new > 0
+        start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
+        // reopen the start button by itself when the pause ends
+        start.removeCallbacks(refreshHome)
+        if (wait > 0) start.postDelayed(refreshHome, wait + 1000)
         showStreak()
         buildGrids()
     }
@@ -220,39 +223,9 @@ class QuizActivity : AppCompatActivity() {
 
     /** Big view of a grid card: the kanji sheet, or the kana with its romaji; then its learning level. */
     private fun showCardDetail(card: Card) {
-        val view: LinearLayout
-        if (card is Kanji) {
-            view = layoutInflater.inflate(R.layout.kanji_detail, null) as LinearLayout
-            DetailBinder.bind(view, card)
-        } else {
-            val kana = card as KanaCard
-            view = LinearLayout(this).apply {
-                orientation = LinearLayout.VERTICAL
-                gravity = Gravity.CENTER_HORIZONTAL
-                setPadding(dp(24), dp(28), dp(24), dp(8))
-            }
-            view.addView(TextView(this).apply {
-                text = kana.char
-                typeface = serif
-                gravity = Gravity.CENTER
-                includeFontPadding = false
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, if (kana.char.length > 1) 72f else 112f)
-            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
-            view.addView(TextView(this).apply {
-                text = kana.romaji
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
-                setTextColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
-            })
-            view.addView(TextView(this).apply {
-                text = getString(if (kana.katakana) R.string.quiz_card_hira else R.string.quiz_card_kata, kana.counterpart) +
-                    "  ·  " + Kana.GROUP_NAMES[kana.group]
-                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
-                setPadding(0, dp(12), 0, 0)
-            })
-        }
         val state = deck.states(this)[card.id]
         val days = state?.due?.minus(java.time.LocalDate.now().toEpochDay())
-        view.addView(TextView(this).apply {
+        val levelLine = TextView(this).apply {
             text = levelNames[deck.level(this@QuizActivity, card.id)].replaceFirstChar { it.uppercase() } + when {
                 state?.seen != true || days == null -> ""
                 days <= 0 -> "  ·  " + getString(R.string.quiz_card_due_today)
@@ -262,7 +235,33 @@ class QuizActivity : AppCompatActivity() {
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
             setPadding(0, dp(12), 0, 0)
+        }
+        if (card is Kanji) { KanjiCard.showDialog(this, card, levelLine); return }
+        val kana = card as KanaCard
+        val view = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+            gravity = Gravity.CENTER_HORIZONTAL
+            setPadding(dp(24), dp(28), dp(24), dp(8))
+        }
+        view.addView(TextView(this).apply {
+            text = kana.char
+            typeface = serif
+            gravity = Gravity.CENTER
+            includeFontPadding = false
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, if (kana.char.length > 1) 72f else 112f)
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        view.addView(TextView(this).apply {
+            text = kana.romaji
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
+            setTextColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
         })
+        view.addView(TextView(this).apply {
+            text = getString(if (kana.katakana) R.string.quiz_card_hira else R.string.quiz_card_kata, kana.counterpart) +
+                "  ·  " + Kana.GROUP_NAMES[kana.group]
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
+            setPadding(0, dp(12), 0, 0)
+        })
+        view.addView(levelLine)
         MaterialAlertDialogBuilder(this).setView(view).setPositiveButton(R.string.ok, null).show()
     }
 

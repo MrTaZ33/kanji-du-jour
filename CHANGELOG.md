@@ -8,6 +8,11 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.14.0
+- Carte du kanji : la même sur l'accueil et en fenêtre (historique, grille du Kanji quiz), avec l'ordre des traits et l'écoute.
+- Réglages du quiz : interrupteur « Alerte du soir » pour la notification de flamme, dans une carte Flamme.
+- Réglages du quiz : pause entre deux sessions (aucune, 30 min, 1 h, 2 h ou 4 h). Pendant la pause, l'écran du quiz affiche l'heure de la prochaine session.
+
 ## 2.13.1
 - Carte du kanji : bouton d'information à côté du niveau, de la clé et de la fréquence.
 - Carte du kanji : avec des mots d'exemple longs, le texte passe à la ligne au lieu de pousser le bouton d'information hors de la carte.

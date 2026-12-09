@@ -8,7 +8,6 @@ import android.widget.BaseAdapter
 import android.widget.ListView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
@@ -41,9 +40,7 @@ class HistoryActivity : AppCompatActivity() {
             }
         }
         list.setOnItemClickListener { _, _, p, _ ->
-            val view = layoutInflater.inflate(R.layout.kanji_detail, null)
-            DetailBinder.bind(view, entries[p].second)
-            MaterialAlertDialogBuilder(this).setView(view).setPositiveButton(R.string.ok, null).show()
+            KanjiCard.showDialog(this, entries[p].second)
         }
     }
 

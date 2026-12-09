@@ -107,6 +107,28 @@
                         <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
                     </com.google.android.material.button.MaterialButtonToggleGroup>
 
+                    <TextView
+                        style="@style/Help"
+                        android:text="@string/quiz_gap" />
+
+                    <com.google.android.material.button.MaterialButtonToggleGroup
+                        android:id="@+id/q_gap_group"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        app:selectionRequired="true"
+                        app:singleSelection="true">
+
+                        <Button android:id="@+id/q_g0" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_none" />
+                        <Button android:id="@+id/q_g30" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_30" />
+                        <Button android:id="@+id/q_g60" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_1h" />
+                        <Button android:id="@+id/q_g120" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_2h" />
+                        <Button android:id="@+id/q_g240" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_4h" />
+                    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+                    <TextView
+                        style="@style/Help"
+                        android:text="@string/quiz_gap_help" />
+
                     <LinearLayout
                         android:id="@+id/qs_random"
                         android:layout_width="match_parent"
@@ -161,6 +183,28 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="8dp"
                         android:minHeight="48dp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Evening streak warning (both quizzes) -->
+            <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+                <LinearLayout style="@style/SettingsCardBody">
+
+                    <TextView
+                        style="@style/SettingsCardTitle"
+                        android:text="@string/qs_streak" />
+
+                    <com.google.android.material.materialswitch.MaterialSwitch
+                        android:id="@+id/q_streak_warn"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:text="@string/streak_warn_switch" />
+
+                    <TextView
+                        style="@style/Help"
+                        android:layout_marginTop="0dp"
+                        android:text="@string/streak_warn_help" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

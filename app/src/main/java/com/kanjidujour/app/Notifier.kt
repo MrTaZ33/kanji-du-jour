@@ -97,7 +97,7 @@ object Notifier {
 
     /** Late-evening warning: a quiz with a running streak has no session today. */
     fun warnStreak(ctx: Context) {
-        if (!canPost(ctx)) return
+        if (!Srs.streakWarnOn(ctx) || !canPost(ctx)) return
         val lines = listOf(Srs to R.string.quiz_title, KanjiSrs to R.string.kanji_quiz_title)
             .filter { (deck, _) -> deck.streak(ctx) > 0 && !deck.studiedToday(ctx) }
             .map { (deck, name) -> ctx.getString(R.string.streak_warn_line, ctx.getString(name), deck.streak(ctx)) }

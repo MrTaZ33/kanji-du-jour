@@ -1,0 +1,91 @@
+package com.kanjidujour.app
+
+import android.speech.tts.TextToSpeech
+import android.view.Gravity
+import android.view.View
+import android.widget.FrameLayout
+import android.widget.LinearLayout
+import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.app.AppCompatActivity
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
+import java.util.Locale
+import kotlin.concurrent.thread
+
+/**
+ * The kanji card of layout/kanji_card.xml, the same on the home screen and in popups:
+ * the kanji sheet, plus the stroke-order and listen buttons over its top corners.
+ */
+class KanjiCard(private val activity: AppCompatActivity, root: View) {
+    val detail: LinearLayout = root.findViewById(R.id.detail)
+    private val strokesButton: View = root.findViewById(R.id.d_strokes)
+    private val speakButton: View = root.findViewById(R.id.d_speak)
+    private var kanji: Kanji? = null
+    private var strokes: Strokes? = null
+    private var tts: TextToSpeech? = null
+
+    init {
+        tts = TextToSpeech(activity) { status ->
+            val ok = status == TextToSpeech.SUCCESS &&
+                (tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
+            speakButton.visibility = if (ok) View.VISIBLE else View.GONE
+        }
+        speakButton.setOnClickListener {
+            kanji?.let { tts?.speak(it.mainKana, TextToSpeech.QUEUE_FLUSH, null, "kanji") }
+        }
+        strokesButton.setOnClickListener {
+            val k = kanji ?: return@setOnClickListener
+            strokes?.let { showStrokes(k, it) }
+        }
+    }
+
+    fun bind(k: Kanji) {
+        kanji = k
+        strokes = null
+        DetailBinder.bind(detail, k)
+        strokesButton.visibility = View.GONE
+        thread(name = "strokes") {
+            val s = Strokes.load(activity, k.k)
+            activity.runOnUiThread {
+                if (kanji != k) return@runOnUiThread
+                strokes = s
+                strokesButton.visibility = if (s != null) View.VISIBLE else View.GONE
+            }
+        }
+    }
+
+    fun close() {
+        tts?.shutdown()
+        tts = null
+    }
+
+    /** Dialog where the kanji draws itself stroke by stroke; "Rejouer" starts it again. */
+    private fun showStrokes(k: Kanji, s: Strokes) {
+        val size = (280 * activity.resources.displayMetrics.density).toInt()
+        val view = StrokeOrderView(activity).apply { setStrokes(s) }
+        val frame = FrameLayout(activity).apply {
+            setPadding(0, size / 12, 0, 0)
+            addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER_HORIZONTAL))
+        }
+        MaterialAlertDialogBuilder(activity)
+            .setTitle(activity.getString(R.string.strokes_title, k.k, s.paths.size))
+            .setView(frame)
+            .setPositiveButton(R.string.ok, null)
+            .setNeutralButton(R.string.strokes_replay, null)
+            .show()
+            .getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { view.play() }
+    }
+
+    companion object {
+        /** The card in a popup (history, kanji quiz grid); [extra] goes under the sheet. */
+        fun showDialog(activity: AppCompatActivity, k: Kanji, extra: View? = null) {
+            val root = activity.layoutInflater.inflate(R.layout.kanji_card, null)
+            val card = KanjiCard(activity, root).apply { bind(k) }
+            extra?.let { card.detail.addView(it) }
+            MaterialAlertDialogBuilder(activity)
+                .setView(root)
+                .setPositiveButton(R.string.ok, null)
+                .setOnDismissListener { card.close() }
+                .show()
+        }
+    }
+}

@@ -43,6 +43,16 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
     fun maxSessions(ctx: Context) = prefs(ctx).getInt("max_sessions", 1)
     fun setMaxSessions(ctx: Context, v: Int) = prefs(ctx).edit().putInt("max_sessions", v).apply()
+    /** Minimum pause between two sessions, in minutes; 0 = none. */
+    fun sessionGap(ctx: Context) = prefs(ctx).getInt("session_gap", 0)
+    fun setSessionGap(ctx: Context, v: Int) = prefs(ctx).edit().putInt("session_gap", v).apply()
+
+    /** Milliseconds left before the next session may start; 0 when it can start now. */
+    fun waitMillis(ctx: Context): Long {
+        val gap = sessionGap(ctx)
+        if (gap == 0) return 0
+        return max(0L, prefs(ctx).getLong("last_session_at", 0) + gap * 60_000L - System.currentTimeMillis())
+    }
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
@@ -104,8 +114,8 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
 
     fun sessionsLeft(ctx: Context) = max(0, maxSessions(ctx) - sessionsToday(ctx))
 
-    /** Cards the next session would hold; 0 once today's sessions are used up. */
-    fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0) 0 else dueCards(ctx).size + newCards(ctx).size
+    /** Cards the next session would hold; 0 once today's sessions are used up or during the pause. */
+    fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0 || waitMillis(ctx) > 0) 0 else dueCards(ctx).size + newCards(ctx).size
 
     /** A session adds up to [newPerDay] new cards, and a day up to [newPerDay] × [maxSessions]. */
     fun newCards(ctx: Context): List<C> {
@@ -165,7 +175,8 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         val days = (studyDays(ctx) + t).filter { it > t - 60 }.map { it.toString() }.toSet()
         val p = prefs(ctx)
         p.edit().putStringSet("days", days)
-            .putLong("session_day", t).putInt("session_count", sessionsToday(ctx) + 1).apply()
+            .putLong("session_day", t).putInt("session_count", sessionsToday(ctx) + 1)
+            .putLong("last_session_at", System.currentTimeMillis()).apply()
         p.edit().putInt("best", best(ctx)).apply()
     }
 
@@ -197,7 +208,8 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         synchronized(this) { cache = mutableMapOf() }
         File(ctx.filesDir, file).delete()
         prefs(ctx).edit().remove("new_day").remove("new_count").remove("streak").remove("streak_day")
-            .remove("days").remove("best").remove("session_day").remove("session_count").apply()
+            .remove("days").remove("best").remove("session_day").remove("session_count")
+            .remove("last_session_at").apply()
     }
 }
 
@@ -209,6 +221,9 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
     fun setKatakanaOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("kata", v).apply()
     fun groupOn(ctx: Context, g: Int) = prefs(ctx).getBoolean("group_$g", true)
     fun setGroupOn(ctx: Context, g: Int, v: Boolean) = prefs(ctx).edit().putBoolean("group_$g", v).apply()
+    /** Evening warning when a streak would end at midnight; for both quizzes. */
+    fun streakWarnOn(ctx: Context) = prefs(ctx).getBoolean("streak_warn", true)
+    fun setStreakWarnOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("streak_warn", v).apply()
     fun reminderOn(ctx: Context) = prefs(ctx).getBoolean("reminder", false)
     fun setReminderOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reminder", v).apply()
     /** Reminder time, in minutes after midnight. */
