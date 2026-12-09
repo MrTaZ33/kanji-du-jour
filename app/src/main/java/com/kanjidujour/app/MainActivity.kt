@@ -33,8 +33,9 @@ class MainActivity : AppCompatActivity() {
         // the kanji fills its half of the header.
         findViewById<View>(R.id.d_header).layoutParams =
             LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+        findViewById<View>(R.id.d_kanji_box).layoutParams =
+            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1.2f)
         findViewById<TextView>(R.id.d_kanji).apply {
-            layoutParams = LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1.2f)
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, 240, 2, TypedValue.COMPLEX_UNIT_SP)
         }
         val pad = (16 * resources.displayMetrics.density).toInt()
@@ -66,7 +67,6 @@ class MainActivity : AppCompatActivity() {
         val minHeight = 72 * resources.displayMetrics.density
         val steps = listOf<() -> Unit>(
             { DetailBinder.limitWords(findViewById(R.id.detail), 1) },
-            { findViewById<View>(R.id.d_extra).visibility = View.GONE },
         )
         fun step(i: Int) {
             if (i < steps.size && kanji.height < minHeight) { steps[i](); kanji.doOnNextLayout { step(i + 1) } }

@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.17.2
+- Carte du kanji : le niveau JLPT passe dans un tampon rouge sur le coin haut du kanji, comme sur le fond d'écran. La ligne sous les lectures ne garde que les traits et la clé.
+- Carte du kanji : l'année d'apprentissage au Japon et le rang de fréquence sont retirés.
+
 ## 2.17.1
 - Carte du kanji : les lectures on et kun sont suivies de leur romaji, par exemple « にち、じつ (nichi, jitsu) ».
 
