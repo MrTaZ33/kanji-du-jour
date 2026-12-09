@@ -14,13 +14,32 @@ import com.google.android.material.color.MaterialColors
 import kotlin.math.floor
 import kotlin.math.min
 
-/** Stroke order of one kanji, from KanjiVG: paths and stroke number positions in a 109x109 box. */
-class Strokes(val paths: List<Path>, val numbers: List<PointF?>) {
+/**
+ * Stroke order from KanjiVG: paths and stroke number positions in a [width] x 109 box
+ * (109 wide for one character, more for a digraph such as きゃ).
+ */
+class Strokes(val paths: List<Path>, val numbers: List<PointF?>, val width: Float = BOX) {
     companion object {
         private const val BOX = 109f
+        /** Step between the characters of a digraph: the small kana sits close to the first one. */
+        private const val STEP = BOX * 0.8f
 
-        /** Reads the kanji's line in assets/strokes.tsv, or null if KanjiVG has no data for it. */
-        fun load(ctx: Context, kanji: String): Strokes? {
+        /** Strokes of [text], one character after the other; null if KanjiVG lacks one of them. */
+        fun load(ctx: Context, text: String): Strokes? {
+            if (text.length == 1) return loadOne(ctx, text)
+            val parts = text.map { loadOne(ctx, it.toString()) ?: return null }
+            val paths = mutableListOf<Path>()
+            val numbers = mutableListOf<PointF?>()
+            parts.forEachIndexed { i, s ->
+                val dx = i * STEP
+                s.paths.forEach { p -> paths += Path(p).apply { offset(dx, 0f) } }
+                s.numbers.forEach { n -> numbers += n?.let { PointF(it.x + dx, it.y) } }
+            }
+            return Strokes(paths, numbers, (parts.size - 1) * STEP + BOX)
+        }
+
+        /** Reads the character's line in assets/strokes.tsv, or null if KanjiVG has no data for it. */
+        private fun loadOne(ctx: Context, kanji: String): Strokes? {
             val line = ctx.assets.open("strokes.tsv").bufferedReader(Charsets.UTF_8).useLines { lines ->
                 lines.firstOrNull { it.startsWith(kanji + "\t") }
             } ?: return null
@@ -37,7 +56,7 @@ class Strokes(val paths: List<Path>, val numbers: List<PointF?>) {
     }
 }
 
-/** Draws a kanji stroke by stroke over a light outline of the whole character. */
+/** Draws a kanji or kana stroke by stroke over a light outline of the whole character. */
 class StrokeOrderView(ctx: Context) : View(ctx) {
     private var strokes: Strokes? = null
     private var lengths = FloatArray(0)
@@ -83,9 +102,10 @@ class StrokeOrderView(ctx: Context) : View(ctx) {
 
     override fun onDraw(canvas: Canvas) {
         val s = strokes ?: return
-        val scale = min(width, height) / Strokes.boxSize()
+        val box = Strokes.boxSize()
+        val scale = min(width / s.width, height / box)
         canvas.save()
-        canvas.translate((width - Strokes.boxSize() * scale) / 2, (height - Strokes.boxSize() * scale) / 2)
+        canvas.translate((width - s.width * scale) / 2, (height - box * scale) / 2)
         canvas.scale(scale, scale)
         s.paths.forEach { canvas.drawPath(it, ghost) }
         val done = floor(progress).toInt()

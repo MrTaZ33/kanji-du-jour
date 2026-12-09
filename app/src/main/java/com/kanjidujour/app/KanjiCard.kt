@@ -65,7 +65,8 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
             val view = StrokeOrderView(activity).apply { setStrokes(s) }
             val frame = FrameLayout(activity).apply {
                 setPadding(0, size / 12, 0, 0)
-                addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER_HORIZONTAL))
+                // a digraph is wider than tall: same width, less height
+                addView(view, FrameLayout.LayoutParams(size, (size * Strokes.boxSize() / s.width).toInt(), Gravity.CENTER_HORIZONTAL))
             }
             MaterialAlertDialogBuilder(activity)
                 .setTitle(activity.resources.getQuantityString(R.plurals.strokes_title, s.paths.size, char, s.paths.size))

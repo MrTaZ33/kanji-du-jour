@@ -234,7 +234,6 @@ class QuizActivity : AppCompatActivity() {
         }
         val strokesButton = root.findViewById<View>(R.id.kana_strokes)
         thread(name = "strokes") {
-            // shortcut: digraphs (きゃ) are two characters and get no animation
             val s = Strokes.load(this, kana.char) ?: return@thread
             runOnUiThread {
                 strokesButton.visibility = View.VISIBLE

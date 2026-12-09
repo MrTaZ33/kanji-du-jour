@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.17.5
+- Grille du Hiragana quiz : l'ordre des traits marche aussi pour les digrammes (きゃ, しょ…), les deux kana dessinés l'un après l'autre.
+
 ## 2.17.4
 - Grille du Hiragana quiz : la fiche d'un kana a aussi le bouton d'ordre des traits, comme la carte du kanji (hiragana et katakana seuls, pas les digrammes).
 
