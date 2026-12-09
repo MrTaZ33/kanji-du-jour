@@ -39,19 +39,17 @@ object DailyKanji {
         val p = prefs(ctx)
         val todayStr = LocalDate.now().toString()
         val stored = p.getString(KEY_TODAY, null)?.let { KanjiData.find(ctx, it) }
-        if (stored != null && p.getString(KEY_DATE, null) == todayStr && stored.level in levels(ctx)) {
+        if (stored != null && p.getString(KEY_DATE, null) == todayStr) {
             return stored
         }
         return pickNext(ctx, todayStr)
     }
 
-    /** Change the chosen levels. Today's kanji is replaced only if its level is no longer chosen. */
+    /** Change the chosen levels. They apply from tomorrow's kanji: today's stays. */
     @Synchronized
     fun setLevels(ctx: Context, levels: Set<Int>) {
         require(levels.isNotEmpty() && levels.all { it in 1..5 })
         prefs(ctx).edit().putStringSet(KEY_LEVELS, levels.map { it.toString() }.toSet()).apply()
-        val stored = prefs(ctx).getString(KEY_TODAY, null)?.let { KanjiData.find(ctx, it) }
-        if (stored == null || stored.level !in levels) pickNext(ctx, LocalDate.now().toString())
     }
 
     private fun pickNext(ctx: Context, dateStr: String): Kanji {

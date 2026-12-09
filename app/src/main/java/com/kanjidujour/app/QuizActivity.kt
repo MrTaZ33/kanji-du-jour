@@ -162,7 +162,14 @@ class QuizActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
         if (kanjiMode) {
-            addGrid(container, KanjiSrs.enabledCards(this)) { "${it.k}, ${it.mainKana}" }
+            KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
+                container.addView(TextView(this).apply {
+                    text = getString(R.string.quiz_grid_level, lvl, cards.size)
+                    setTextAppearanceCompat(this)
+                    setPadding(0, dp(14), 0, dp(6))
+                })
+                addGrid(container, cards) { "${it.k}, ${it.mainKana}" }
+            }
             return
         }
         for (kata in listOf(false, true)) {
@@ -184,9 +191,9 @@ class QuizActivity : AppCompatActivity() {
         }
     }
 
-    /** One colored cell per card, by learning level. */
+    /** One colored cell per card, by learning level. Cells share the width; a tap shows the card. */
     private fun <C : Card> addGrid(container: LinearLayout, cards: List<C>, describe: (C) -> String) {
-        val cell = dp(40)
+        val ripple = TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId
         val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
             .map { ContextCompat.getColor(this, it) }
         val grid = GridLayout(this).apply { columnCount = 8 }
@@ -200,12 +207,60 @@ class QuizActivity : AppCompatActivity() {
                 setBackgroundColor(colors[lvl])
                 setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
                 contentDescription = "${describe(card)}, ${levelNames[lvl]}"
-                layoutParams = GridLayout.LayoutParams().apply {
-                    width = cell; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2))
-                }
+                foreground = ContextCompat.getDrawable(context, ripple)
+                setOnClickListener { showCardDetail(card) }
+                layoutParams = GridLayout.LayoutParams(
+                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                ).apply { width = 0; height = dp(44); setMargins(dp(2), dp(2), dp(2), dp(2)) }
             })
         }
         container.addView(grid)
+    }
+
+    /** Big view of a grid card: the kanji sheet, or the kana with its romaji; then its learning level. */
+    private fun showCardDetail(card: Card) {
+        val view: LinearLayout
+        if (card is Kanji) {
+            view = layoutInflater.inflate(R.layout.kanji_detail, null) as LinearLayout
+            DetailBinder.bind(view, card)
+        } else {
+            val kana = card as KanaCard
+            view = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_HORIZONTAL
+                setPadding(dp(24), dp(28), dp(24), dp(8))
+            }
+            view.addView(TextView(this).apply {
+                text = kana.char
+                typeface = serif
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, if (kana.char.length > 1) 72f else 112f)
+            })
+            view.addView(TextView(this).apply {
+                text = kana.romaji
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
+                setTextColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
+            })
+            view.addView(TextView(this).apply {
+                text = getString(if (kana.katakana) R.string.quiz_card_hira else R.string.quiz_card_kata, kana.counterpart) +
+                    "  ·  " + Kana.GROUP_NAMES[kana.group]
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
+                setPadding(0, dp(12), 0, 0)
+            })
+        }
+        val state = deck.states(this)[card.id]
+        val days = state?.due?.minus(java.time.LocalDate.now().toEpochDay())
+        view.addView(TextView(this).apply {
+            text = levelNames[deck.level(this@QuizActivity, card.id)].replaceFirstChar { it.uppercase() } + when {
+                state?.seen != true || days == null -> ""
+                days <= 0 -> "  ·  " + getString(R.string.quiz_card_due_today)
+                else -> "  ·  " + getString(R.string.quiz_card_due_in, days)
+            }
+            gravity = Gravity.CENTER
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+            setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+            setPadding(0, dp(12), 0, 0)
+        })
+        MaterialAlertDialogBuilder(this).setView(view).setPositiveButton(R.string.ok, null).show()
     }
 
     private val levelNames by lazy { resources.getStringArray(R.array.kana_levels) }

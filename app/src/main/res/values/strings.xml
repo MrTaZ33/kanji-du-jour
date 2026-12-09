@@ -16,7 +16,7 @@
     <string name="freq_fmt">%1$s plus fréquent</string>
     <string name="progress_fmt">Niveau N%1$d · kanji %2$d / %3$d</string>
     <string name="level">Niveaux JLPT</string>
-    <string name="level_help">Choisis un ou plusieurs niveaux. Chaque jour, l\'appli passe au niveau suivant de ta sélection et montre son prochain kanji, du plus courant au plus rare. Après le dernier kanji d\'un niveau, ce niveau recommence au premier. Ta progression dans chaque niveau est conservée.</string>
+    <string name="level_help">Choisis un ou plusieurs niveaux. Chaque jour, l\'appli passe au niveau suivant de ta sélection et montre son prochain kanji, du plus courant au plus rare. Après le dernier kanji d\'un niveau, ce niveau recommence au premier. Ta progression dans chaque niveau est conservée. Un changement de niveaux compte à partir du kanji de demain.</string>
     <string name="lockscreen">Écran verrouillé</string>
     <string name="notif_switch">Notification permanente</string>
     <string name="notif_switch_sub">Affiche le kanji dans les notifications de l\'écran verrouillé</string>
@@ -80,6 +80,14 @@
     <string name="quiz_reminder_time">Heure du rappel : %1$s</string>
     <string name="quiz_reminder_pick">Heure du rappel</string>
     <string name="quiz_reminder_text">%1$d carte(s) à réviser aujourd\'hui.</string>
+    <string name="quiz_grid_level">N%1$d · %2$d kanji</string>
+    <string name="quiz_card_hira">Hiragana : %1$s</string>
+    <string name="quiz_card_kata">Katakana : %1$s</string>
+    <string name="quiz_card_due_today">à revoir aujourd\'hui</string>
+    <string name="quiz_card_due_in">prochaine révision dans %1$d j</string>
+    <string name="streak_channel">Flamme en danger</string>
+    <string name="streak_warn_title">Ta flamme s\'éteint à minuit</string>
+    <string name="streak_warn_line">%1$s : série de %2$d jour(s). Une session suffit pour la garder.</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>

@@ -229,8 +229,10 @@ object KanjiSrs : Deck<Kanji>("kanji_quiz", "kanji_srs.json") {
     fun seenCount(ctx: Context) = DailyKanji.history(ctx).map { it.kanji }.distinct().size
     fun unlocked(ctx: Context) = seenCount(ctx) >= UNLOCK_AT
 
-    override fun enabledCards(ctx: Context): List<Kanji> {
-        if (!unlocked(ctx)) return emptyList()
+    override fun enabledCards(ctx: Context): List<Kanji> = if (unlocked(ctx)) seenKanji(ctx) else emptyList()
+
+    /** Kanji shown as kanji of the day, oldest first, quiz unlocked or not. */
+    fun seenKanji(ctx: Context): List<Kanji> {
         val byChar = KanjiData.all(ctx).associateBy { it.k }
         return DailyKanji.history(ctx).asReversed().map { it.kanji }.distinct().mapNotNull { byChar[it] }
     }

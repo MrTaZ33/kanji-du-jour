@@ -22,6 +22,7 @@ object Updater {
                 if (Settings.wallpaperEnabled(app)) LockWallpaper.applyIfNeeded(app, k)
                 scheduleNextDay(app)
                 scheduleQuizReminder(app)
+                scheduleStreakWarning(app)
             } finally {
                 done?.invoke()
             }
@@ -40,6 +41,21 @@ object Updater {
         )
         am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, next, pi)
     }
+
+    /** Every evening at [STREAK_WARNING_HOUR]:30, warns about streaks that would end at midnight. */
+    private fun scheduleStreakWarning(ctx: Context) {
+        val pi = PendingIntent.getBroadcast(
+            ctx, 2,
+            Intent(ctx, DailyReceiver::class.java).setAction(DailyReceiver.ACTION_STREAK_WARNING),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        var at = LocalDate.now().atTime(STREAK_WARNING_HOUR, 30).atZone(ZoneId.systemDefault())
+        if (!at.isAfter(ZonedDateTime.now())) at = at.plusDays(1)
+        ctx.getSystemService(AlarmManager::class.java)
+            .setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at.toInstant().toEpochMilli(), pi)
+    }
+
+    private const val STREAK_WARNING_HOUR = 21
 
     /** Next quiz reminder at the chosen time, or none if the reminder is off. */
     fun scheduleQuizReminder(ctx: Context) {

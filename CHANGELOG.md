@@ -8,6 +8,12 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.13.0
+- Kanji quiz : grille de progression des kanji vus, rangés par niveau JLPT, visible même avant l'ouverture du quiz.
+- Grilles des quiz : toucher une case affiche le kana ou le kanji en grand, avec ses détails, son niveau d'apprentissage et sa prochaine révision.
+- Notification « Ta flamme s'éteint à minuit » vers 21 h 30 si une série est en cours et qu'aucune session n'a été faite dans la journée.
+- Correction : changer les niveaux JLPT ne remplace plus le kanji du jour. Les nouveaux niveaux comptent dès le lendemain.
+
 ## 2.12.2
 - Carte du kanji : bouton d'information à côté des lectures, qui explique on et kun.
 
