@@ -58,6 +58,8 @@
         <item name="android:layout_height">wrap_content</item>
         <item name="android:layout_weight">1</item>
         <item name="android:minHeight">48dp</item>
+        <item name="backgroundTint">@color/level_button_bg</item>
+        <item name="android:textColor">@color/level_button_text</item>
     </style>
     <style name="GradeButton" parent="Widget.Material3.Button">
         <item name="android:layout_width">0dp</item>

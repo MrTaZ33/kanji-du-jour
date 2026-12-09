@@ -142,7 +142,7 @@ class MainActivity : AppCompatActivity() {
             val kanjiTodo = KanjiSrs.todayCount(this)
             val strokes = Strokes.load(this, k.k)
             val kanjiSeen = KanjiSrs.seenCount(this)
-            val kanjiUnlockAt = KanjiSrs.unlockAt(this)
+            val kanjiUnlockAt = KanjiSrs.UNLOCK_AT
             runOnUiThread {
                 DetailBinder.bind(findViewById(R.id.detail), k)
                 fitCard()

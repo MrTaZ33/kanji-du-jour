@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.12.1
+- Réglages du quiz : le choix sélectionné (cartes par session, sessions par jour) est rempli en vermillon, bien visible.
+- Kanji quiz : s'ouvre après 15 kanji vus, au lieu de tout le niveau N5.
+
 ## 2.12.0
 - Correction : avec plusieurs sessions par jour, une session faite avant la mise à jour bloquait les nouvelles cartes de la session suivante.
 - Quiz : carte du jour et flamme plus petites. Les réglages passent dans un écran « Réglages du quiz » (engrenage), rangés par thème : Cartes, Rythme, Rappel, Fonctionnement.

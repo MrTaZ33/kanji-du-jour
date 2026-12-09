@@ -222,12 +222,12 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
 
 /**
  * Kanji deck: the kanji already shown as kanji of the day, oldest first.
- * Locked until as many kanji have been seen as the whole N5 level holds.
+ * Locked until [UNLOCK_AT] kanji have been seen: enough for a first session of mixed cards.
  */
 object KanjiSrs : Deck<Kanji>("kanji_quiz", "kanji_srs.json") {
-    fun unlockAt(ctx: Context) = KanjiData.byLevel(ctx, 5).size
+    const val UNLOCK_AT = 15
     fun seenCount(ctx: Context) = DailyKanji.history(ctx).map { it.kanji }.distinct().size
-    fun unlocked(ctx: Context) = seenCount(ctx) >= unlockAt(ctx)
+    fun unlocked(ctx: Context) = seenCount(ctx) >= UNLOCK_AT
 
     override fun enabledCards(ctx: Context): List<Kanji> {
         if (!unlocked(ctx)) return emptyList()
