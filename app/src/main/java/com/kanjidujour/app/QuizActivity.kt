@@ -203,6 +203,7 @@ class QuizActivity : AppCompatActivity() {
                 text = card.char
                 typeface = serif
                 gravity = Gravity.CENTER
+                includeFontPadding = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
                 setBackgroundColor(colors[lvl])
                 setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
@@ -214,7 +215,7 @@ class QuizActivity : AppCompatActivity() {
                 ).apply { width = 0; height = dp(44); setMargins(dp(2), dp(2), dp(2), dp(2)) }
             })
         }
-        container.addView(grid)
+        container.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
     /** Big view of a grid card: the kanji sheet, or the kana with its romaji; then its learning level. */
@@ -233,8 +234,10 @@ class QuizActivity : AppCompatActivity() {
             view.addView(TextView(this).apply {
                 text = kana.char
                 typeface = serif
+                gravity = Gravity.CENTER
+                includeFontPadding = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, if (kana.char.length > 1) 72f else 112f)
-            })
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
             view.addView(TextView(this).apply {
                 text = kana.romaji
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)

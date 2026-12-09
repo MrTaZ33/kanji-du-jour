@@ -42,6 +42,7 @@ object DetailBinder {
             if (k.kun.isNotEmpty()) add("訓 kun : " + k.kun.joinToString("、") { it.replace(".", "-") })
         }
         t(R.id.d_readings).text = readings.joinToString("\n")
+        root.findViewById<View>(R.id.d_info_help).setOnClickListener { showPopup(it, ctx.getText(R.string.info_help)) }
         root.findViewById<View>(R.id.d_readings_info).setOnClickListener {
             showPopup(it, ctx.getText(R.string.readings_help))
         }

@@ -69,6 +69,8 @@
     <string name="quiz_reminder_streak">%1$d carte(s) à réviser aujourd\'hui. Finis une session pour garder ta série de %2$d jour(s).</string>
     <string name="readings_info">Comprendre les lectures</string>
     <string name="readings_help"><b>音 on</b> : lecture d\'origine chinoise, écrite en katakana. On la trouve surtout dans les mots de plusieurs kanji.\n\n<b>訓 kun</b> : lecture japonaise, écrite en hiragana. On la trouve surtout quand le kanji est seul ou suivi de kana. Le tiret sépare le kanji des kana qui le suivent : た-べる s\'écrit 食べる.</string>
+    <string name="info_help_desc">Comprendre le niveau, la clé et la fréquence</string>
+    <string name="info_help"><b>JLPT</b> : niveau de l\'examen officiel de japonais, de N5 (débutant) à N1 (avancé).\n\n<b>Traits</b> : nombre de traits pour écrire le kanji.\n\n<b>Clé</b> : l\'élément qui sert à classer le kanji dans un dictionnaire. Elle donne souvent un indice sur le sens.\n\n<b>Année</b> : quand les écoliers japonais l\'apprennent.\n\n<b>Fréquence</b> : sa place parmi les kanji les plus courants dans les journaux japonais. Plus le nombre est petit, plus le kanji est courant.</string>
     <string name="word_en">%1$s (en anglais)</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>

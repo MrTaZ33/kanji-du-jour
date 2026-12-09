@@ -8,6 +8,12 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.13.1
+- Carte du kanji : bouton d'information à côté du niveau, de la clé et de la fréquence.
+- Carte du kanji : avec des mots d'exemple longs, le texte passe à la ligne au lieu de pousser le bouton d'information hors de la carte.
+- Kana affiché en grand : centré.
+- Grilles des quiz : kana et kanji mieux centrés dans leurs cases.
+
 ## 2.13.0
 - Kanji quiz : grille de progression des kanji vus, rangés par niveau JLPT, visible même avant l'ouverture du quiz.
 - Grilles des quiz : toucher une case affiche le kana ou le kanji en grand, avec ses détails, son niveau d'apprentissage et sa prochaine révision.
