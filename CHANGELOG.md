@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.16.0
+- Quiz : option « Polices variées » (carte Affichage, pour chaque quiz). Chaque carte s'affiche dans une police tirée au hasard parmi Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku.
+
 ## 2.15.0
 - Réglages : un seul écran, ouvert depuis l'accueil, avec un onglet par fonction : Kanji du jour, Hiragana quiz, Kanji quiz. Les réglages du kanji du jour sont rangés en cartes, comme ceux des quiz.
 - Quiz : l'engrenage de l'écran du quiz est retiré, les réglages sont dans l'écran Réglages.

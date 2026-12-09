@@ -42,6 +42,10 @@ class QuizActivity : AppCompatActivity() {
     private var tts: TextToSpeech? = null
     private var ttsReady = false
     private val serif by lazy { ResourcesCompat.getFont(this, R.font.serif_jp_semibold) }
+    /** "Polices variées": rounded, pencil, felt pen, brush (tools/build_fonts.py). */
+    private val quizFonts by lazy {
+        listOf(R.font.quiz_zen_maru, R.font.quiz_klee, R.font.quiz_yomogi, R.font.quiz_yuji).map { ResourcesCompat.getFont(this, it) }
+    }
 
 
     private val backToHome = object : OnBackPressedCallback(false) {
@@ -300,7 +304,10 @@ class QuizActivity : AppCompatActivity() {
             else -> error("unknown card ${card.id}")
         }
         findViewById<TextView>(R.id.q_kind).text = kind + if (isNew) " " + getString(R.string.quiz_kind_new) else ""
-        findViewById<TextView>(R.id.q_char).text = card.char
+        findViewById<TextView>(R.id.q_char).apply {
+            text = card.char
+            typeface = if (deck.multiFontOn(this@QuizActivity)) quizFonts.random() else serif
+        }
         findViewById<TextView>(R.id.q_romaji).apply { text = answer; visibility = View.INVISIBLE }
         findViewById<TextView>(R.id.q_other).apply { text = detail; visibility = View.INVISIBLE }
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE

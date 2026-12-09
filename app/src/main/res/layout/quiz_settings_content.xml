@@ -197,6 +197,28 @@ android:layout_height="match_parent">
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Display: varied fonts on the cards -->
+        <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/qs_display" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_multi_font"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/quiz_multi_font" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_multi_font_help" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- How it works -->
         <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
 

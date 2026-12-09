@@ -35,7 +35,7 @@
     <string name="channel_desc">Affiche le kanji du jour sur l\'écran verrouillé</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
-    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia), ordre des traits : KanjiVG (Ulrich Apel, licence CC BY-SA 3.0).</string>
+    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia), ordre des traits : KanjiVG (Ulrich Apel, licence CC BY-SA 3.0), polices : Noto Serif JP, Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku (licence SIL Open Font License 1.1).</string>
     <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
     <string name="wp_pick">Choisir mon image</string>
     <string name="wp_remove">Fond uni</string>
@@ -102,6 +102,9 @@
     <string name="streak_warn_help">Vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit, faute de session dans la journée. Vaut pour les deux quiz.</string>
     <string name="tab_daily">Kanji du jour</string>
     <string name="settings_notif">Notification</string>
+    <string name="qs_display">Affichage</string>
+    <string name="quiz_multi_font">Polices variées</string>
+    <string name="quiz_multi_font_help">Chaque carte s\'affiche dans une police tirée au hasard : arrondie, crayon, feutre ou pinceau. Ton œil s\'habitue aux différentes formes d\'un même caractère. Désactivé, le quiz garde la police habituelle.</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>

@@ -93,6 +93,9 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
                 askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else set(on)
         }
+        findViewById<MaterialSwitch>(R.id.q_multi_font).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) deck.setMultiFontOn(a, on)
+        }
         findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).addOnButtonCheckedListener { _, id, checked ->
             if (!ignoreEvents && checked) deck.setSessionGap(a, gapButtons.entries.first { it.value == id }.key)
         }
@@ -123,6 +126,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_hira).isChecked = Srs.hiraganaOn(a)
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(a)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(a)
+        findViewById<MaterialSwitch>(R.id.q_multi_font).isChecked = deck.multiFontOn(a)
         groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(a, g) }
         val reminderOn = Srs.reminderOn(a) && Notifier.canPost(a)
         findViewById<MaterialSwitch>(R.id.q_reminder).isChecked = reminderOn

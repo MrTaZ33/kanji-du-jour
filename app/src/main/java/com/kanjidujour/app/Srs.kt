@@ -53,6 +53,9 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         if (gap == 0) return 0
         return max(0L, prefs(ctx).getLong("last_session_at", 0) + gap * 60_000L - System.currentTimeMillis())
     }
+    /** Each card in a font drawn at random among the quiz fonts (res/font/quiz_*). */
+    fun multiFontOn(ctx: Context) = prefs(ctx).getBoolean("multi_font", false)
+    fun setMultiFontOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("multi_font", v).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
