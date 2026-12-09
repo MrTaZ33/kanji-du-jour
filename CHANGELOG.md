@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.17.6
+- Nouvelle icône : « 毎日 » (mainichi, « tous les jours ») en blanc sur vermillon, à la place de 日 seul.
+
 ## 2.17.5
 - Grille du Hiragana quiz : l'ordre des traits marche aussi pour les digrammes (きゃ, しょ…), les deux kana dessinés l'un après l'autre.
 
