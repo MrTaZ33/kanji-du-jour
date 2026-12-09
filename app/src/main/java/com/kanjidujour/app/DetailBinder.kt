@@ -42,6 +42,9 @@ object DetailBinder {
             if (k.kun.isNotEmpty()) add("訓 kun : " + k.kun.joinToString("、") { it.replace(".", "-") })
         }
         t(R.id.d_readings).text = readings.joinToString("\n")
+        root.findViewById<View>(R.id.d_readings_info).setOnClickListener {
+            showPopup(it, ctx.getText(R.string.readings_help))
+        }
         val words = (listOf(listOf(k.exWord, k.exKana, k.exRomaji, k.exTr)) + k.more).filter { it[0].isNotEmpty() }
         root.findViewById<View>(R.id.d_example_row).visibility = if (words.isEmpty()) View.GONE else View.VISIBLE
         bindWords(root, words)
@@ -58,10 +61,9 @@ object DetailBinder {
         }
     }
 
-    /** Small popup sized to its content, below the button (above when there is no room). */
+    /** Translations of the example words, in bold word + muted kana + meaning blocks. */
     private fun showTranslations(anchor: View, words: List<List<String>>) {
         val ctx = anchor.context
-        val dp = ctx.resources.displayMetrics.density
         val muted = MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurfaceVariant)
         val sb = SpannableStringBuilder()
         words.forEachIndexed { i, w ->
@@ -75,8 +77,15 @@ object DetailBinder {
             sb.setSpan(ForegroundColorSpan(muted), kana, sb.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
             sb.append("\n").append(if (tr.startsWith("en:")) ctx.getString(R.string.word_en, tr.removePrefix("en:")) else tr)
         }
+        showPopup(anchor, sb)
+    }
+
+    /** Small popup sized to its content, below the button (above when there is no room). */
+    private fun showPopup(anchor: View, body: CharSequence) {
+        val ctx = anchor.context
+        val dp = ctx.resources.displayMetrics.density
         val content = TextView(ctx).apply {
-            text = sb
+            text = body
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             setTextColor(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurface))
             setBackgroundResource(R.drawable.bg_popup)
