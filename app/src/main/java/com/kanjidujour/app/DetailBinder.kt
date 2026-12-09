@@ -38,8 +38,11 @@ object DetailBinder {
             visibility = if (extra.isEmpty()) View.GONE else View.VISIBLE
         }
         val readings = buildList {
-            if (k.on.isNotEmpty()) add("音 on : " + k.on.joinToString("、"))
-            if (k.kun.isNotEmpty()) add("訓 kun : " + k.kun.joinToString("、") { it.replace(".", "-") })
+            // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
+            fun line(label: String, list: List<String>) = label + list.joinToString("、") +
+                "  (" + list.joinToString(", ") { Kana.toRomaji(it) } + ")"
+            if (k.on.isNotEmpty()) add(line("音 on : ", k.on))
+            if (k.kun.isNotEmpty()) add(line("訓 kun : ", k.kun.map { it.replace(".", "-") }))
         }
         t(R.id.d_readings).text = readings.joinToString("\n")
         root.findViewById<View>(R.id.d_info_help).setOnClickListener { showPopup(it, ctx.getText(R.string.info_help)) }

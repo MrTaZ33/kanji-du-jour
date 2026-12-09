@@ -56,5 +56,35 @@ object Kana {
         }
     }
 
+    private val ROMAJI: Map<String, String> by lazy {
+        listOf(BASE, ACCENTS, DIGRAPHS, DIGRAPHS_DIACRITIC).flatten().associate { (c, r) -> c to r.substringBefore(" (") }
+    }
+
+    /**
+     * Romaji of a reading, written like the data's (shou, gakkou): digraphs, っ doubles the next
+     * consonant, ー repeats the vowel, ん before a vowel or y gets an apostrophe; other characters (-, .) are kept.
+     */
+    fun toRomaji(reading: String): String {
+        val h = toHiragana(reading)
+        val sb = StringBuilder()
+        var i = 0
+        var double = false
+        var afterN = false
+        while (i < h.length) {
+            val c = h[i]
+            if (c == 'っ') { double = true; i++; continue }
+            if (c == 'ー') { sb.lastOrNull()?.takeIf { it in "aeiou" }?.let(sb::append); i++; continue }
+            val r = (if (i + 1 < h.length) ROMAJI[h.substring(i, i + 2)] else null)?.also { i += 2 }
+                ?: ROMAJI[c.toString()]?.also { i++ }
+                ?: c.toString().also { i++ }
+            if (double && r[0].isLetter()) sb.append(if (r.startsWith("ch")) 't' else r[0])
+            if (afterN && r[0] in "aeiouy") sb.append('\'')  // man'ichi, not ma-ni-chi
+            double = false
+            afterN = c == 'ん'
+            sb.append(r)
+        }
+        return sb.toString()
+    }
+
     fun byId(id: String) = all.firstOrNull { it.id == id }
 }
