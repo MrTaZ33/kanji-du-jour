@@ -21,6 +21,7 @@ import com.google.android.material.color.MaterialColors
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
+import kotlin.concurrent.thread
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
 class QuizActivity : AppCompatActivity() {
@@ -230,6 +231,15 @@ class QuizActivity : AppCompatActivity() {
         root.findViewById<View>(R.id.kana_speak).apply {
             visibility = if (ttsReady) View.VISIBLE else View.GONE
             setOnClickListener { tts?.speak(kana.char, TextToSpeech.QUEUE_FLUSH, null, "kana") }
+        }
+        val strokesButton = root.findViewById<View>(R.id.kana_strokes)
+        thread(name = "strokes") {
+            // shortcut: digraphs (きゃ) are two characters and get no animation
+            val s = Strokes.load(this, kana.char) ?: return@thread
+            runOnUiThread {
+                strokesButton.visibility = View.VISIBLE
+                strokesButton.setOnClickListener { KanjiCard.showStrokes(this, kana.char, s) }
+            }
         }
         view.addView(TextView(this).apply {
             text = kana.char

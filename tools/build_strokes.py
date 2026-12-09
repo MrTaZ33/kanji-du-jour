@@ -1,6 +1,6 @@
 """Generate app/src/main/assets/strokes.tsv from KanjiVG (CC BY-SA 3.0).
 
-One line per kanji of kanji.json: kanji <TAB> stroke paths joined by "|"
+One line per kanji of kanji.json, then per hiragana and katakana: kanji <TAB> stroke paths joined by "|"
 <TAB> stroke number positions "x,y;x,y;...", in a 109x109 box, in stroke order.
 
 Usage: python3 -I build_strokes.py <kanjivg kanji dir> <kanji.json> <output.tsv>
@@ -30,13 +30,15 @@ def strokes(ch):
 assert len(strokes("日")[0]) == 4 and strokes("日")[1][0] == ("25.25", "32.63")
 
 kanji = [e["k"] for e in json.load(open(KANJI_JSON, encoding="utf-8"))]
+kana = [chr(c) for c in range(0x3041, 0x3097)] + [chr(c) for c in range(0x30A1, 0x30F7)]
 missing = []
 with open(OUT, "w", encoding="utf-8") as out:
-    for ch in kanji:
+    for ch in kanji + kana:
         s = strokes(ch)
         if not s or not s[0]:
-            missing.append(ch)
+            if ch in kanji:
+                missing.append(ch)
             continue
         paths, pos = s
         out.write(ch + "\t" + "|".join(paths) + "\t" + ";".join(f"{x},{y}" for x, y in pos) + "\n")
-print(len(kanji) - len(missing), "kanji written, missing:", "".join(missing), file=sys.stderr)
+print(len(kanji) - len(missing), "kanji (and the kana KanjiVG has) written, missing:", "".join(missing), file=sys.stderr)

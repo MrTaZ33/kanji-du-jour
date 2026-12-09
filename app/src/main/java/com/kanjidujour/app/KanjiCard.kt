@@ -34,7 +34,7 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
         }
         strokesButton.setOnClickListener {
             val k = kanji ?: return@setOnClickListener
-            strokes?.let { showStrokes(k, it) }
+            strokes?.let { showStrokes(activity, k.k, it) }
         }
     }
 
@@ -58,24 +58,24 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
         tts = null
     }
 
-    /** Dialog where the kanji draws itself stroke by stroke; "Rejouer" starts it again. */
-    private fun showStrokes(k: Kanji, s: Strokes) {
-        val size = (280 * activity.resources.displayMetrics.density).toInt()
-        val view = StrokeOrderView(activity).apply { setStrokes(s) }
-        val frame = FrameLayout(activity).apply {
-            setPadding(0, size / 12, 0, 0)
-            addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER_HORIZONTAL))
-        }
-        MaterialAlertDialogBuilder(activity)
-            .setTitle(activity.getString(R.string.strokes_title, k.k, s.paths.size))
-            .setView(frame)
-            .setPositiveButton(R.string.ok, null)
-            .setNeutralButton(R.string.strokes_replay, null)
-            .show()
-            .getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { view.play() }
-    }
-
     companion object {
+        /** Dialog where the kanji (or kana) draws itself stroke by stroke; "Rejouer" starts it again. */
+        fun showStrokes(activity: AppCompatActivity, char: String, s: Strokes) {
+            val size = (280 * activity.resources.displayMetrics.density).toInt()
+            val view = StrokeOrderView(activity).apply { setStrokes(s) }
+            val frame = FrameLayout(activity).apply {
+                setPadding(0, size / 12, 0, 0)
+                addView(view, FrameLayout.LayoutParams(size, size, Gravity.CENTER_HORIZONTAL))
+            }
+            MaterialAlertDialogBuilder(activity)
+                .setTitle(activity.resources.getQuantityString(R.plurals.strokes_title, s.paths.size, char, s.paths.size))
+                .setView(frame)
+                .setPositiveButton(R.string.ok, null)
+                .setNeutralButton(R.string.strokes_replay, null)
+                .show()
+                .getButton(AlertDialog.BUTTON_NEUTRAL).setOnClickListener { view.play() }
+        }
+
         /** The card in a popup (history, kanji quiz grid); [extra] goes under the sheet. */
         fun showDialog(activity: AppCompatActivity, k: Kanji, extra: View? = null) {
             val root = activity.layoutInflater.inflate(R.layout.kanji_card, null)
