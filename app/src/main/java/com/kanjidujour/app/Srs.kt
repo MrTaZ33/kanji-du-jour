@@ -60,6 +60,10 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     /** Sessions drawn at random between normal and reverse (pick the character among 4). */
     fun reverseOn(ctx: Context) = prefs(ctx).getBoolean("reverse", false)
     fun setReverseOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reverse", v).apply()
+    /** The unfinished session (JSON, see QuizActivity), for today only: a new day starts afresh. */
+    fun savedSession(ctx: Context): String? = prefs(ctx).takeIf { it.getLong("saved_day", -1) == today() }?.getString("saved_session", null)
+    fun setSavedSession(ctx: Context, v: String?) =
+        prefs(ctx).edit().putString("saved_session", v).putLong("saved_day", today()).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 
@@ -210,7 +214,7 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         File(ctx.filesDir, file).delete()
         prefs(ctx).edit().remove("new_day").remove("new_count").remove("streak").remove("streak_day")
             .remove("days").remove("best").remove("session_day").remove("session_count")
-            .remove("last_session_at").apply()
+            .remove("last_session_at").remove("saved_session").apply()
     }
 }
 

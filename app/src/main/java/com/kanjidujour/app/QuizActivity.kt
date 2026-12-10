@@ -22,6 +22,8 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
 import kotlin.concurrent.thread
+import org.json.JSONArray
+import org.json.JSONObject
 import kotlin.random.Random
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
@@ -73,7 +75,9 @@ class QuizActivity : AppCompatActivity() {
         }
 
         // with the option on, each session is normal or reverse at random: the user finds out on the first card
-        findViewById<Button>(R.id.q_start).setOnClickListener { startSession(deck.reverseOn(this) && Random.nextBoolean()) }
+        findViewById<Button>(R.id.q_start).setOnClickListener {
+            if (!resumeSession()) startSession(deck.reverseOn(this) && Random.nextBoolean())
+        }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
         findViewById<Button>(R.id.q_show).setOnClickListener { if (reverse) grade(choiceGrade) else reveal() }
@@ -82,6 +86,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
         findViewById<Button>(R.id.q_good).setOnClickListener { grade(Grade.GOOD) }
         Notifier.cancelQuizReminder(this)
+        resumeSession()  // also after a rotation: the session in memory is gone
     }
 
     override fun onResume() {
@@ -129,6 +134,10 @@ class QuizActivity : AppCompatActivity() {
             else -> getString(R.string.quiz_nothing)
         }
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
+        deck.savedSession(this)?.let {
+            start.isEnabled = true
+            start.text = getString(R.string.quiz_resume)
+        } ?: start.setText(R.string.quiz_start)
         // reopen the start button by itself when the pause ends
         start.removeCallbacks(refreshHome)
         if (wait > 0) start.postDelayed(refreshHome, wait + 1000)
@@ -292,8 +301,33 @@ class QuizActivity : AppCompatActivity() {
         answered = 0
         firstTryGood = 0
         failedThisSession.clear()
+        saveSession()
         show(R.id.q_card)
         showCard()
+    }
+
+    // A session left unfinished (app closed, back to the home screen) is kept until it is finished: same cards, same type.
+    private fun saveSession() = deck.setSavedSession(this, JSONObject()
+        .put("cards", JSONArray(session.map { it.id }))
+        .put("total", total).put("answered", answered).put("good", firstTryGood)
+        .put("failed", JSONArray(failedThisSession.toList())).put("reverse", reverse).toString())
+
+    /** Picks up the unfinished session, if any; false when there is none. */
+    private fun resumeSession(): Boolean {
+        val o = deck.savedSession(this)?.let { runCatching { JSONObject(it) }.getOrNull() } ?: return false
+        val byId = (if (kanjiMode) KanjiData.all(this) else Kana.all).associateBy { it.id }
+        val ids = o.getJSONArray("cards")
+        session = (0 until ids.length()).mapNotNull { byId[ids.getString(it)] }.toMutableList()
+        if (session.isEmpty()) { deck.setSavedSession(this, null); return false }
+        total = o.getInt("total")
+        answered = o.getInt("answered")
+        firstTryGood = o.getInt("good")
+        failedThisSession.clear()
+        o.getJSONArray("failed").let { f -> (0 until f.length()).forEach { failedThisSession += f.getString(it) } }
+        reverse = o.getBoolean("reverse")
+        show(R.id.q_card)
+        showCard()
+        return true
     }
 
     private fun showCard() {
@@ -333,7 +367,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.q_romaji).apply { text = answer; visibility = View.INVISIBLE }
         findViewById<TextView>(R.id.q_other).apply { text = detail; visibility = View.INVISIBLE }
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
-        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; setText(R.string.quiz_show) }
+        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = true; setText(R.string.quiz_show) }
         findViewById<View>(R.id.q_grades).visibility = View.GONE
         findViewById<View>(R.id.q_choices).visibility = View.GONE
         if (reverse) showChoices(card, multiFont)
@@ -369,7 +403,8 @@ class QuizActivity : AppCompatActivity() {
             is KanaCard -> "${card.char}  ·  " + getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
             else -> ""
         }
-        findViewById<View>(R.id.q_show).visibility = View.GONE
+        // "Suivant" stays in place, greyed out until a character is picked
+        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = false; setText(R.string.quiz_next) }
         findViewById<View>(R.id.q_choices).visibility = View.VISIBLE
         val options = (distractors(card).take(3) + card).shuffled()
         choiceButtons.forEachIndexed { i, b ->
@@ -398,7 +433,7 @@ class QuizActivity : AppCompatActivity() {
         }
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
-        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; setText(R.string.quiz_next) }
+        findViewById<Button>(R.id.q_show).isEnabled = true
         findViewById<View>(R.id.q_choices).announceForAccessibility(
             getString(if (choiceGrade == Grade.GOOD) R.string.quiz_choice_good else R.string.quiz_choice_bad)
         )
@@ -469,6 +504,7 @@ class QuizActivity : AppCompatActivity() {
             if (g == Grade.GOOD) firstTryGood++
         }
         if (session.isEmpty()) {
+            deck.setSavedSession(this, null)
             show(R.id.q_done)
             deck.finishSession(this)
             val streak = deck.streak(this)
@@ -477,7 +513,7 @@ class QuizActivity : AppCompatActivity() {
                 getString(R.string.quiz_streak, streak),
                 getString(R.string.quiz_new_record).takeIf { streak > 1 && streak >= deck.best(this) },
             ).joinToString("\n\n")
-        } else showCard()
+        } else { saveSession(); showCard() }
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()

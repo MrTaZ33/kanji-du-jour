@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.22.0
+- Quiz : une session commencée se reprend là où on l'a laissée, même après avoir quitté l'appli (mêmes cartes, même type, classique ou à l'envers). Sur l'écran du quiz, le bouton devient « Reprendre la session ». Une session non finie est abandonnée au changement de jour.
+- Quiz à l'envers : le bouton « Suivant » reste affiché, grisé tant qu'aucun caractère n'est choisi.
+
 ## 2.21.2
 - Quiz : les boutons Raté / Hésité / Bon ne coupent plus « maintenant » et « session suivante » en plein mot ; le délai est écrit un peu plus petit.
 

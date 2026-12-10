@@ -75,6 +75,7 @@
     <string name="quiz_reverse_help">Chaque série est tirée au hasard : classique, ou à l\'envers. À l\'envers, on te donne le son ou le sens, et tu retrouves le caractère parmi 4. Tu le découvres à la première carte.</string>
     <string name="quiz_reverse_tag">À l\'envers</string>
     <string name="quiz_next">Suivant</string>
+    <string name="quiz_resume">Reprendre la session</string>
     <string name="trace_title">Tracé</string>
     <string name="trace_open">S\'entraîner au tracé</string>
     <string name="trace_kanji">Kanji vus</string>
