@@ -111,8 +111,9 @@ class QuizActivity : AppCompatActivity() {
 
     private fun showHome() {
         show(R.id.q_home)
-        val due = deck.dueCards(this).size
-        val new = deck.newCards(this).size
+        val (dueCards, newCards) = deck.nextSession(this)
+        val due = dueCards.size
+        val new = newCards.size
         val start = findViewById<Button>(R.id.q_start)
         val sessionsLeft = deck.sessionsLeft(this)
         val wait = deck.waitMillis(this)

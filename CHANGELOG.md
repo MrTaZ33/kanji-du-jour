@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.20.2
+- Quiz : le réglage « Cartes par session » (ex « Nouvelles cartes par session ») limite toute la session, révisions comprises. Les cartes à revoir passent en premier, les plus en retard d'abord, puis les nouvelles cartes complètent. Celles qui ne tiennent pas attendent la session suivante ou le lendemain.
+
 ## 2.20.1
 - Quiz à l'envers : plus de second bouton. Un réglage « Mélanger des séries à l'envers » (Hiragana quiz et Kanji quiz, chacun le sien) tire chaque série au hasard entre classique et à l'envers ; on le découvre à la première carte.
 

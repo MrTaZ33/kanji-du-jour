@@ -98,16 +98,6 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun state(ctx: Context, id: String): CardState = states(ctx).getOrPut(id) { CardState() }
 
     // ---------------------------------------------------------------- session
-    /** New cards already introduced today. */
-    fun newToday(ctx: Context): Int {
-        val p = prefs(ctx)
-        return if (p.getLong("new_day", -1) == today()) p.getInt("new_count", 0) else 0
-    }
-
-    private fun countNewToday(ctx: Context) {
-        prefs(ctx).edit().putLong("new_day", today()).putInt("new_count", newToday(ctx) + 1).apply()
-    }
-
     fun dueCards(ctx: Context): List<C> {
         val t = today()
         return enabledCards(ctx).filter { states(ctx)[it.id]?.let { s -> s.seen && s.due <= t } == true }
@@ -122,18 +112,23 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun sessionsLeft(ctx: Context) = max(0, maxSessions(ctx) - sessionsToday(ctx))
 
     /** Cards the next session would hold; 0 once today's sessions are used up or during the pause. */
-    fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0 || waitMillis(ctx) > 0) 0 else dueCards(ctx).size + newCards(ctx).size
+    fun todayCount(ctx: Context) = if (sessionsLeft(ctx) == 0 || waitMillis(ctx) > 0) 0 else nextSession(ctx).let { it.first.size + it.second.size }
 
-    /** A session adds up to [newPerDay] new cards, and a day up to [newPerDay] × [maxSessions]. */
-    fun newCards(ctx: Context): List<C> {
-        val left = minOf(newPerDay(ctx), max(0, newPerDay(ctx) * maxSessions(ctx) - newToday(ctx)))
+    /**
+     * The next session: at most [newPerDay] cards ("cartes par session"). Reviews come first, the most
+     * overdue first; the rest wait for a later session. New cards fill the places left.
+     */
+    fun nextSession(ctx: Context): Pair<List<C>, List<C>> {
+        val size = newPerDay(ctx)
+        val due = dueCards(ctx).sortedBy { states(ctx)[it.id]?.due ?: 0 }.take(size)
         val unseen = enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }
-        return (if (randomOn(ctx)) unseen.shuffled() else unseen).take(left)
+        return due to (if (randomOn(ctx)) unseen.shuffled() else unseen).take(size - due.size)
     }
 
-    /** Today's cards: reviews first (shuffled), then new cards in learning order; all mixed in random mode. */
+    /** The next session's cards: reviews (shuffled), then new cards in learning order; all mixed in random mode. */
     fun buildSession(ctx: Context): MutableList<C> {
-        val cards = dueCards(ctx).shuffled() + newCards(ctx)
+        val (due, new) = nextSession(ctx)
+        val cards = due.shuffled() + new
         return (if (randomOn(ctx)) cards.shuffled() else cards).toMutableList()
     }
 
@@ -146,7 +141,7 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
 
     fun answer(ctx: Context, id: String, g: Grade) {
         val s = state(ctx, id)
-        if (!s.seen) { s.seen = true; countNewToday(ctx) }
+        s.seen = true
         when (g) {
             Grade.AGAIN -> {
                 s.reps = 0; s.interval = 0; s.lapses++

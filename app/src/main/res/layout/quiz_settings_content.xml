@@ -81,6 +81,11 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/Help"
+                    android:layout_marginTop="4dp"
+                    android:text="@string/quiz_per_session_help" />
+
+                <TextView
+                    style="@style/Help"
                     android:text="@string/quiz_max_sessions" />
 
                 <com.google.android.material.button.MaterialButtonToggleGroup

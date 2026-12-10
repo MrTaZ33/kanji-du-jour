@@ -135,7 +135,8 @@
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_random_help">Les nouvelles cartes sont tirées au hasard parmi tous les groupes, et la session est mélangée. Pratique si tu connais déjà une partie des kana : réponds Bon et ils reviendront rarement.</string>
-    <string name="quiz_new_per_day">Nouvelles cartes par session</string>
+    <string name="quiz_new_per_day">Cartes par session</string>
+    <string name="quiz_per_session_help">Une session contient au plus ce nombre de cartes : d\'abord les cartes à revoir, les plus en retard en premier, puis des nouvelles cartes dans les places restantes. Les cartes à revoir qui n\'y tiennent pas passent à la session suivante, ou au lendemain.</string>
     <string name="quiz_max_sessions">Sessions par jour au maximum</string>
     <string name="quiz_sessions_done">Tu as fini tes %1$d session(s) du jour.\nReviens demain.</string>
     <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite, puis demain. Hésité la fait revenir un peu plus tard. Bon l\'espace un peu plus à chaque fois.\nSans le hasard, les nouvelles cartes des catégories actives arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
