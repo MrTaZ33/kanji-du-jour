@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.21.0
+- Hiragana quiz : les catégories (monographes, diacritiques, digrammes…) se règlent séparément pour les hiragana et les katakana. Les réglages d'avant sont repris pour les deux.
+
 ## 2.20.2
 - Quiz : le réglage « Cartes par session » (ex « Nouvelles cartes par session ») limite toute la session, révisions comprises. Les cartes à revoir passent en premier, les plus en retard d'abord, puis les nouvelles cartes complètent. Celles qui ne tiennent pas attendent la session suivante ou le lendemain.
 

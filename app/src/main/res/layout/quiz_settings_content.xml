@@ -23,32 +23,43 @@ android:layout_height="match_parent">
                     style="@style/SettingsCardTitle"
                     android:text="@string/qs_cards" />
 
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_groups" />
+
+                <!-- Each script, then its categories just below it, indented -->
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_hira"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/quiz_hiragana" />
+                    android:text="@string/quiz_hiragana"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
 
-                <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_kata"
+                <LinearLayout
+                    android:id="@+id/q_groups_h"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:text="@string/quiz_katakana" />
+                    android:layout_marginStart="16dp"
+                    android:orientation="vertical" />
 
                 <com.google.android.material.divider.MaterialDivider
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginVertical="8dp" />
 
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_groups" />
-
-                <LinearLayout
-                    android:id="@+id/q_groups"
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_kata"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:text="@string/quiz_katakana"
+                    android:textAppearance="?attr/textAppearanceTitleSmall" />
+
+                <LinearLayout
+                    android:id="@+id/q_groups_k"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
                     android:orientation="vertical" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>

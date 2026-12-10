@@ -28,7 +28,8 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     private val gapButtons = mapOf(0 to R.id.q_g0, 30 to R.id.q_g30, 60 to R.id.q_g60, 120 to R.id.q_g120, 240 to R.id.q_g240)
     /** What to switch on once the notification permission is answered. */
     private var afterPermission: (Boolean) -> Unit = {}
-    private val groupSwitches = mutableListOf<MaterialSwitch>()
+    /** Category switches of each script: hiragana (false) and katakana (true). */
+    private val groupSwitches = mapOf(false to mutableListOf<MaterialSwitch>(), true to mutableListOf())
     private var ignoreEvents = false
 
     private val askNotif = a.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
@@ -56,17 +57,19 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     init {
 
         findViewById<MaterialSwitch>(R.id.q_hira).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) Srs.setHiraganaOn(a, on)
+            if (!ignoreEvents) { Srs.setHiraganaOn(a, on); refresh() }
         }
         findViewById<MaterialSwitch>(R.id.q_kata).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) Srs.setKatakanaOn(a, on)
+            if (!ignoreEvents) { Srs.setKatakanaOn(a, on); refresh() }
         }
-        val groups = findViewById<LinearLayout>(R.id.q_groups)
-        Kana.GROUP_NAMES.forEachIndexed { g, name ->
-            groupSwitches += MaterialSwitch(a).apply apply@{
-                text = name
-                setOnCheckedChangeListener { _, on -> if (!ignoreEvents) Srs.setGroupOn(a, g, on) }
-                groups.addView(this@apply, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        for ((kata, switches) in groupSwitches) {
+            val groups = findViewById<LinearLayout>(if (kata) R.id.q_groups_k else R.id.q_groups_h)
+            Kana.GROUP_NAMES.forEachIndexed { g, name ->
+                switches += MaterialSwitch(a).apply apply@{
+                    text = name
+                    setOnCheckedChangeListener { _, on -> if (!ignoreEvents) Srs.setGroupOn(a, kata, g, on) }
+                    groups.addView(this@apply, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+                }
             }
         }
         findViewById<MaterialSwitch>(R.id.q_random).setOnCheckedChangeListener { _, on ->
@@ -131,7 +134,10 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(a)
         findViewById<MaterialSwitch>(R.id.q_multi_font).isChecked = deck.multiFontOn(a)
         findViewById<MaterialSwitch>(R.id.q_reverse).isChecked = deck.reverseOn(a)
-        groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(a, g) }
+        for ((kata, switches) in groupSwitches) {
+            val scriptOn = if (kata) Srs.katakanaOn(a) else Srs.hiraganaOn(a)
+            switches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(a, kata, g); sw.isEnabled = scriptOn }
+        }
         val reminderOn = Srs.reminderOn(a) && Notifier.canPost(a)
         findViewById<MaterialSwitch>(R.id.q_reminder).isChecked = reminderOn
         findViewById<Button>(R.id.q_reminder_time).apply {

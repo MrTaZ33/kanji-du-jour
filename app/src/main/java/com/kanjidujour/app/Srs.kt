@@ -221,8 +221,11 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
     fun setHiraganaOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("hira", v).apply()
     fun katakanaOn(ctx: Context) = prefs(ctx).getBoolean("kata", true)
     fun setKatakanaOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("kata", v).apply()
-    fun groupOn(ctx: Context, g: Int) = prefs(ctx).getBoolean("group_$g", true)
-    fun setGroupOn(ctx: Context, g: Int, v: Boolean) = prefs(ctx).edit().putBoolean("group_$g", v).apply()
+    /** Category [g] of one script; until set, it keeps the value of the shared switch of before 2.21.0. */
+    fun groupOn(ctx: Context, kata: Boolean, g: Int) =
+        prefs(ctx).getBoolean(groupKey(kata, g), prefs(ctx).getBoolean("group_$g", true))
+    fun setGroupOn(ctx: Context, kata: Boolean, g: Int, v: Boolean) = prefs(ctx).edit().putBoolean(groupKey(kata, g), v).apply()
+    private fun groupKey(kata: Boolean, g: Int) = if (kata) "group_k_$g" else "group_h_$g"
     /** Evening warning when a streak would end at midnight; for both quizzes. */
     fun streakWarnOn(ctx: Context) = prefs(ctx).getBoolean("streak_warn", true)
     fun setStreakWarnOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("streak_warn", v).apply()
@@ -233,7 +236,7 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
     fun setReminderMinutes(ctx: Context, v: Int) = prefs(ctx).edit().putInt("reminder_min", v).apply()
 
     override fun enabledCards(ctx: Context) = Kana.all.filter {
-        (if (it.katakana) katakanaOn(ctx) else hiraganaOn(ctx)) && groupOn(ctx, it.group)
+        (if (it.katakana) katakanaOn(ctx) else hiraganaOn(ctx)) && groupOn(ctx, it.katakana, it.group)
     }
 }
 

@@ -179,7 +179,7 @@ class QuizActivity : AppCompatActivity() {
                 setPadding(0, dp(14), 0, dp(6))
             })
             Kana.all.filter { it.katakana == kata }.groupBy { it.group }.forEach { (group, cards) ->
-                if (!Srs.groupOn(this, group)) return@forEach
+                if (!Srs.groupOn(this, kata, group)) return@forEach
                 container.addView(TextView(this).apply {
                     text = Kana.GROUP_NAMES[group]
                     setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
