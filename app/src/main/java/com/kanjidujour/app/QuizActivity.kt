@@ -431,7 +431,13 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_show).visibility = View.GONE
         findViewById<View>(R.id.q_grades).visibility = View.VISIBLE
         val s = deck.state(this, card.id)
-        fun label(g: Grade) = deck.preview(s, g).let { if (it == 0) getString(R.string.quiz_now) else getString(R.string.quiz_days, it) }
+        fun label(g: Grade) = deck.preview(s, g).let {
+            when {
+                g == Grade.HARD -> getString(R.string.quiz_next_session)
+                it == 0 -> getString(R.string.quiz_now)
+                else -> getString(R.string.quiz_days, it)
+            }
+        }
         findViewById<Button>(R.id.q_again).text = getString(R.string.quiz_again, label(Grade.AGAIN))
         findViewById<Button>(R.id.q_hard).text = getString(R.string.quiz_hard, label(Grade.HARD))
         findViewById<Button>(R.id.q_good).text = getString(R.string.quiz_good, label(Grade.GOOD))

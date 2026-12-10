@@ -27,9 +27,9 @@ interface Card {
 
 /**
  * Simple Anki-like scheduler, one instance per deck (own preferences and save file):
- *  - Raté   : back in the same session, then tomorrow; the card gets harder.
- *  - Hésité : comes back sooner than with "Bon" (interval × 1.2).
- *  - Bon    : interval grows (2 d, 4 d, then × ease ≈ 2.5).
+ *  - Raté   : back in the same session and in the next ones; starts over; the card gets harder.
+ *  - Hésité : back in the next session (today, or tomorrow once today's are done); interval kept.
+ *  - Bon    : interval grows (1 d, 4 d, then × ease ≈ 2.5).
  */
 abstract class Deck<C : Card>(private val prefsName: String, private val file: String) {
     protected fun prefs(ctx: Context) = ctx.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
@@ -132,11 +132,10 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
         return (if (randomOn(ctx)) cards.shuffled() else cards).toMutableList()
     }
 
-    /** Days until the card comes back for each grade (0 = again today). */
+    /** Days until the card comes back for each grade (0 = again today, in a later session). */
     fun preview(s: CardState, g: Grade): Int = when (g) {
-        Grade.AGAIN -> 0
-        Grade.HARD -> when (s.reps) { 0 -> 1; 1 -> 2; else -> max(s.interval + 1, (s.interval * 1.2).roundToInt()) }
-        Grade.GOOD -> when (s.reps) { 0 -> 2; 1 -> 4; else -> max(s.interval + 2, (s.interval * s.ease).roundToInt()) }
+        Grade.AGAIN, Grade.HARD -> 0
+        Grade.GOOD -> when (s.reps) { 0 -> 1; 1 -> 4; else -> max(s.interval + 2, (s.interval * s.ease).roundToInt()) }
     }
 
     fun answer(ctx: Context, id: String, g: Grade) {
@@ -149,9 +148,9 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
                 s.due = today()
             }
             Grade.HARD -> {
-                s.interval = preview(s, g); s.reps++
+                // due today: not again in this session, but in the next one
                 s.ease = max(1.3, s.ease - 0.15)
-                s.due = today() + s.interval
+                s.due = today()
             }
             Grade.GOOD -> {
                 s.interval = preview(s, g); s.reps++
