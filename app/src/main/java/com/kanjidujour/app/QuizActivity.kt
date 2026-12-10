@@ -438,9 +438,15 @@ class QuizActivity : AppCompatActivity() {
                 else -> getString(R.string.quiz_days, it)
             }
         }
-        findViewById<Button>(R.id.q_again).text = getString(R.string.quiz_again, label(Grade.AGAIN))
-        findViewById<Button>(R.id.q_hard).text = getString(R.string.quiz_hard, label(Grade.HARD))
-        findViewById<Button>(R.id.q_good).text = getString(R.string.quiz_good, label(Grade.GOOD))
+        // grade on the first line, delay smaller on the second
+        fun text(res: Int, g: Grade) = getString(res, label(g)).let { t ->
+            android.text.SpannableString(t).apply {
+                setSpan(android.text.style.RelativeSizeSpan(0.75f), t.indexOf('\n') + 1, t.length, 0)
+            }
+        }
+        findViewById<Button>(R.id.q_again).text = text(R.string.quiz_again, Grade.AGAIN)
+        findViewById<Button>(R.id.q_hard).text = text(R.string.quiz_hard, Grade.HARD)
+        findViewById<Button>(R.id.q_good).text = text(R.string.quiz_good, Grade.GOOD)
         speak()
     }
 

@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.21.2
+- Quiz : les boutons Raté / Hésité / Bon ne coupent plus « maintenant » et « session suivante » en plein mot ; le délai est écrit un peu plus petit.
+
 ## 2.21.1
 - Quiz : « Hésité » fait revenir la carte à la session suivante (le lendemain si les sessions du jour sont finies) au lieu de plusieurs jours plus tard. Un premier « Bon » la fait revenir le lendemain, puis l'écart grandit comme avant.
 
