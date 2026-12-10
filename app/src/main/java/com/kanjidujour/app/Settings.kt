@@ -9,6 +9,10 @@ object Settings {
     fun notificationEnabled(ctx: Context) = prefs(ctx).getBoolean("notif", false)
     fun setNotificationEnabled(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("notif", v).apply()
 
+    /** Romaji shown next to the kana everywhere; off to train reading kana alone. */
+    fun showRomaji(ctx: Context) = prefs(ctx).getBoolean("romaji", true)
+    fun setShowRomaji(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("romaji", v).apply()
+
     /** Index of the app's Japanese font in [JpFont.choices]. */
     fun jpFont(ctx: Context) = prefs(ctx).getInt("jp_font", 0)
     fun setJpFont(ctx: Context, v: Int) = prefs(ctx).edit().putInt("jp_font", v).apply()
@@ -38,7 +42,7 @@ object Settings {
     /** Changes whenever something that affects the rendered wallpaper changes. */
     fun wallpaperSignature(ctx: Context, k: Kanji, dark: Boolean): String {
         val base = baseImage(ctx)
-        return listOf(k.k, dark, wallpaperPosition(ctx), wallpaperSize(ctx), jpFont(ctx),
+        return listOf(k.k, dark, wallpaperPosition(ctx), wallpaperSize(ctx), jpFont(ctx), showRomaji(ctx),
             if (base.exists()) base.lastModified() else 0).joinToString("|")
     }
 }

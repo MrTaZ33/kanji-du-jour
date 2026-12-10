@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.19.0
+- Réglage « Afficher le romaji » (onglet Kanji du jour) : désactivé, les lectures ne sont plus écrites qu'en kana partout (cartes, historique, quiz, widgets, notification, fond d'écran), pour s'entraîner à lire. Le Hiragana quiz garde sa réponse en romaji.
+
 ## 2.18.1
 - Bouton son, lecture on : une seule lecture, celle affichée à côté du kanji (ou la première lecture on quand le mot affiché se lit en kun, comme 見る).
 

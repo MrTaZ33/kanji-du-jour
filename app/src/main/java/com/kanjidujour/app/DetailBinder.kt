@@ -21,7 +21,8 @@ object DetailBinder {
             contentDescription = root.context.getString(R.string.stamp_desc, k.level)
         }
         t(R.id.d_kana).text = if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana
-        t(R.id.d_romaji).text = k.mainRomaji
+        val romaji = Settings.showRomaji(root.context)
+        t(R.id.d_romaji).apply { text = k.mainRomaji; visibility = if (romaji) View.VISIBLE else View.GONE }
         t(R.id.d_meaning).text = k.meaningText
         val ctx = root.context
         t(R.id.d_info).text = buildList {
@@ -31,7 +32,7 @@ object DetailBinder {
         val readings = buildList {
             // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
             fun line(label: String, list: List<String>) = label + list.joinToString("、") +
-                "  (" + list.joinToString(", ") { Kana.toRomaji(it) } + ")"
+                if (romaji) "  (" + list.joinToString(", ") { Kana.toRomaji(it) } + ")" else ""
             if (k.on.isNotEmpty()) add(line("音 on : ", k.on))
             if (k.kun.isNotEmpty()) add(line("訓 kun : ", k.kun.map { it.replace(".", "-") }))
         }
@@ -49,7 +50,8 @@ object DetailBinder {
     private fun bindWords(root: View, words: List<List<String>>) {
         val ex = root.findViewById<TextView>(R.id.d_example)
         ex.setTag(R.id.d_example, words)
-        ex.text = words.joinToString("\n") { "${it[0]}   ${it[1]}   ${it[2]}" }
+        val romaji = Settings.showRomaji(root.context)
+        ex.text = words.joinToString("\n") { if (romaji) "${it[0]}   ${it[1]}   ${it[2]}" else "${it[0]}   ${it[1]}" }
         root.findViewById<View>(R.id.d_words_info).apply {
             visibility = if (words.any { it.getOrElse(3) { "" }.isNotEmpty() }) View.VISIBLE else View.GONE
             setOnClickListener { showTranslations(it, words) }

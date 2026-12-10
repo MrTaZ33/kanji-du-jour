@@ -6,6 +6,7 @@ import android.os.Build
 import android.os.Bundle
 import android.view.View
 import android.widget.Button
+import android.widget.CompoundButton
 import android.widget.RadioGroup
 import android.widget.ImageView
 import android.widget.Toast
@@ -67,6 +68,14 @@ class SettingsActivity : AppCompatActivity() {
         notifSwitch = findViewById(R.id.switch_notif)
         wallSwitch = findViewById(R.id.switch_wallpaper)
         quizPanel = QuizSettingsPanel(this)
+        findViewById<CompoundButton>(R.id.switch_romaji).apply {
+            isChecked = Settings.showRomaji(this@SettingsActivity)
+            setOnCheckedChangeListener { _, on ->
+                Settings.setShowRomaji(this@SettingsActivity, on)
+                updatePreview()
+                Updater.refreshAll(this@SettingsActivity)  // widgets, notification, wallpaper
+            }
+        }
         val fontGroup = findViewById<RadioGroup>(R.id.font_group)
         JpFont.choices.forEachIndexed { i, c ->
             fontGroup.addView(MaterialRadioButton(this).apply {

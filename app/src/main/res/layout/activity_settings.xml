@@ -52,6 +52,30 @@
                 android:orientation="vertical"
                 android:padding="16dp">
 
+                <!-- Romaji shown or hidden in the whole app -->
+                <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+                    <LinearLayout style="@style/SettingsCardBody">
+
+                        <TextView
+                            style="@style/SettingsCardTitle"
+                            android:text="@string/romaji_title" />
+
+                        <com.google.android.material.materialswitch.MaterialSwitch
+                            android:id="@+id/switch_romaji"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:minHeight="48dp"
+                            android:text="@string/romaji_switch"
+                            android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+                        <TextView
+                            style="@style/Help"
+                            android:layout_marginTop="0dp"
+                            android:text="@string/romaji_help" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- Japanese font of the whole app -->
                 <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
 

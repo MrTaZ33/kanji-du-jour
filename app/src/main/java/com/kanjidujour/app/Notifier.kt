@@ -32,8 +32,9 @@ object Notifier {
             }
         )
         val reading = if (k.mainWord != k.k) "${k.mainWord} ${k.mainKana}" else k.mainKana
-        val title = "${k.k}   $reading · ${k.mainRomaji}"
-        val example = if (k.exWord.isNotEmpty()) "\n${k.exWord}  ${k.exKana}  ${k.exRomaji}" else ""
+        val romaji = Settings.showRomaji(ctx)
+        val title = "${k.k}   $reading" + if (romaji) " · ${k.mainRomaji}" else ""
+        val example = if (k.exWord.isNotEmpty()) "\n${k.exWord}  ${k.exKana}" + if (romaji) "  ${k.exRomaji}" else "" else ""
         val text = k.meaningText + example
         val open = PendingIntent.getActivity(
             ctx, 0, Intent(ctx, MainActivity::class.java),

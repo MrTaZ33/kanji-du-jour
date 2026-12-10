@@ -53,12 +53,14 @@ open class KanjiWidget : AppWidgetProvider() {
             v.setTextViewText(R.id.w_kanji, k.k)
             if (layout == R.layout.widget_tiny) return v.also { it.setOnClickPendingIntent(R.id.w_root, open(ctx)) }
             v.setTextViewText(R.id.w_kana, if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana)
+            val romaji = Settings.showRomaji(ctx)
             v.setTextViewText(R.id.w_romaji, k.mainRomaji)
+            v.setViewVisibility(R.id.w_romaji, if (romaji) View.VISIBLE else View.GONE)
             if (layout == R.layout.widget_square || layout == R.layout.widget_wide) v.setTextViewText(R.id.w_meaning, k.meaningText)
             if (layout == R.layout.widget_kanji) {
                 v.setTextViewText(R.id.w_meaning, k.meaningText)
                 if (k.exWord.isNotEmpty()) {
-                    v.setTextViewText(R.id.w_example, "${k.exWord}  ${k.exKana}  ${k.exRomaji}")
+                    v.setTextViewText(R.id.w_example, "${k.exWord}  ${k.exKana}" + if (romaji) "  ${k.exRomaji}" else "")
                     v.setViewVisibility(R.id.w_example, View.VISIBLE)
                 } else v.setViewVisibility(R.id.w_example, View.GONE)
                 v.setTextViewText(R.id.w_level, "N${k.level}")

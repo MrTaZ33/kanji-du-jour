@@ -170,11 +170,12 @@ object LockWallpaper {
         data class Line(val text: String, val paint: TextPaint, val gapAfter: Float)
         val lines = buildList {
             add(Line(reading, tp(bold, 66f, ivory), 18f * s))
-            add(Line(k.mainRomaji, tp(regular, 44f, accent), 26f * s))
+            val romaji = Settings.showRomaji(ctx)
+            if (romaji) add(Line(k.mainRomaji, tp(regular, 44f, accent), 26f * s))
             add(Line(meaning, tp(regular, 34f, muted), 16f * s))
             if (k.exWord.isNotEmpty()) {
-                add(Line("${k.exWord}  ${k.exKana}", tp(regular, 34f, ivory), 8f * s))
-                add(Line(k.exRomaji, tp(regular, 30f, muted), 0f))
+                add(Line("${k.exWord}  ${k.exKana}", tp(regular, 34f, ivory), if (romaji) 8f * s else 0f))
+                if (romaji) add(Line(k.exRomaji, tp(regular, 30f, muted), 0f))
             }
         }.map { l ->
             l.copy(text = TextUtils.ellipsize(l.text, l.paint, maxCol, TextUtils.TruncateAt.END).toString())

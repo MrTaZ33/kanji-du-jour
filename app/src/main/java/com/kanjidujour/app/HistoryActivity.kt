@@ -32,7 +32,7 @@ class HistoryActivity : AppCompatActivity() {
                 val v = convert ?: LayoutInflater.from(parent.context).inflate(R.layout.item_history, parent, false)
                 val (h, k) = entries[p]
                 v.findViewById<TextView>(R.id.h_kanji).text = k.k
-                v.findViewById<TextView>(R.id.h_reading).text = "${k.mainKana} · ${k.mainRomaji}"
+                v.findViewById<TextView>(R.id.h_reading).text = if (Settings.showRomaji(this@HistoryActivity)) "${k.mainKana} · ${k.mainRomaji}" else k.mainKana
                 v.findViewById<TextView>(R.id.h_meaning).text = k.meaningText
                 v.findViewById<TextView>(R.id.h_date).text =
                     runCatching { LocalDate.parse(h.date).format(fmt) }.getOrDefault(h.date) + "  ·  N${k.level}"

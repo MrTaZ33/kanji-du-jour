@@ -103,6 +103,9 @@
     <string name="qs_display">Affichage</string>
     <string name="quiz_multi_font">Polices variées</string>
     <string name="quiz_multi_font_help">Chaque carte s\'affiche dans une police tirée au hasard : arrondie, crayon, feutre ou pinceau. Ton œil s\'habitue aux différentes formes d\'un même caractère. Désactivé, le quiz garde la police japonaise choisie dans l\'onglet Kanji du jour.</string>
+    <string name="romaji_title">Romaji</string>
+    <string name="romaji_switch">Afficher le romaji</string>
+    <string name="romaji_help">Désactivé, l\'appli n\'écrit plus les lectures qu\'en kana, pour t\'habituer à les lire : cartes, historique, quiz, widgets, notification et fond d\'écran. Le Hiragana quiz garde sa réponse en romaji.</string>
     <string name="jp_font">Police japonaise</string>
     <string name="jp_font_help">Pour tous les kana et kanji de l\'appli : carte du jour, historique, quiz et fond d\'écran verrouillé. Les widgets et la notification gardent la police du téléphone.</string>
     <string name="jp_font_sample">日本語 あいう  ·  %1$s</string>

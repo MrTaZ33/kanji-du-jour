@@ -249,6 +249,7 @@ class QuizActivity : AppCompatActivity() {
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
         view.addView(TextView(this).apply {
             text = kana.romaji
+            visibility = if (Settings.showRomaji(this@QuizActivity)) View.VISIBLE else View.GONE
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
             setTextColor(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
         })
@@ -301,11 +302,12 @@ class QuizActivity : AppCompatActivity() {
                 detail = getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
             }
             is Kanji -> {
+                val romaji = Settings.showRomaji(this)
                 kind = getString(R.string.quiz_kind_kanji, card.level)
                 answer = if (card.mainWord != card.k) "${card.mainWord} ${card.mainKana}" else card.mainKana
                 detail = listOfNotNull(
-                    card.mainRomaji, card.meaningText,
-                    card.exWord.takeIf { it.isNotEmpty() }?.let { "$it  ${card.exKana}  ${card.exRomaji}" },
+                    card.mainRomaji.takeIf { romaji }, card.meaningText,
+                    card.exWord.takeIf { it.isNotEmpty() }?.let { if (romaji) "$it  ${card.exKana}  ${card.exRomaji}" else "$it  ${card.exKana}" },
                     card.exTr.takeIf { it.isNotEmpty() && !it.startsWith("en:") },
                 ).joinToString("\n")
             }
