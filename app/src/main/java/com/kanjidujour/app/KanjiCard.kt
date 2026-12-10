@@ -5,6 +5,7 @@ import android.view.Gravity
 import android.view.View
 import android.widget.FrameLayout
 import android.widget.LinearLayout
+import android.widget.PopupMenu
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -29,8 +30,19 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
                 (tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
             speakButton.visibility = if (ok) View.VISIBLE else View.GONE
         }
-        speakButton.setOnClickListener {
-            kanji?.let { tts?.speak(it.mainKana, TextToSpeech.QUEUE_FLUSH, null, "kanji") }
+        speakButton.setOnClickListener { v ->
+            val k = kanji ?: return@setOnClickListener
+            // the 、 between readings makes the voice pause; ひと.つ is said ひとつ, ひと- is said ひと
+            fun say(list: List<String>) =
+                tts?.speak(list.joinToString("、") { it.replace(".", "").trim('-') }, TextToSpeech.QUEUE_FLUSH, null, "kanji")
+            val choices = listOf("音 on : " to k.on, "訓 kun : " to k.kun).filter { it.second.isNotEmpty() }
+            if (choices.size < 2) { say(choices.firstOrNull()?.second ?: listOf(k.mainKana)); return@setOnClickListener }
+            PopupMenu(activity, v).apply {
+                choices.forEachIndexed { i, (label, list) ->
+                    menu.add(0, i, i, label + list.joinToString("、") { it.replace(".", "-") })
+                }
+                setOnMenuItemClickListener { say(choices[it.itemId].second); true }
+            }.show()
         }
         strokesButton.setOnClickListener {
             val k = kanji ?: return@setOnClickListener

@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.18.0
+- Carte kanji : le bouton son propose la lecture on (sino-japonaise) ou kun (japonaise). Toutes les lectures du groupe choisi sont dites à la suite. Si le kanji n'a qu'un des deux groupes, il est dit directement.
+
 ## 2.17.6
 - Nouvelle icône : « 毎日 » (mainichi, « tous les jours ») en blanc sur vermillon, à la place de 日 seul.
 
