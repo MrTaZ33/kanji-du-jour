@@ -95,6 +95,20 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="@string/quiz_start" />
+
+                    <!-- Same session, the other way round: the sound or meaning is shown, the character is picked among 4 -->
+                    <Button
+                        android:id="@+id/q_start_reverse"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:minHeight="48dp"
+                        android:text="@string/quiz_start_reverse" />
+
+                    <TextView
+                        style="@style/Help"
+                        android:gravity="center"
+                        android:text="@string/quiz_reverse_help" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -189,6 +203,35 @@
                 android:visibility="invisible"
                 app:icon="@drawable/ic_volume_up"
                 app:iconSize="28dp" />
+        </LinearLayout>
+
+        <!-- Reverse quiz: 4 characters to pick from -->
+        <LinearLayout
+            android:id="@+id/q_choices"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/q_c0" style="@style/ChoiceButton" android:layout_marginEnd="8dp" />
+                <Button android:id="@+id/q_c1" style="@style/ChoiceButton" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:orientation="horizontal">
+
+                <Button android:id="@+id/q_c2" style="@style/ChoiceButton" android:layout_marginEnd="8dp" />
+                <Button android:id="@+id/q_c3" style="@style/ChoiceButton" />
+            </LinearLayout>
         </LinearLayout>
 
         <Button

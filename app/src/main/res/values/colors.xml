@@ -19,6 +19,9 @@
     <color name="grade_hard">#8F5B00</color>
     <color name="grade_good">#2E7D4F</color>
     <!-- Kana progress grid -->
+    <color name="trace_good">#2E7D4F</color>
+    <color name="trace_medium">#D9822B</color>
+    <color name="trace_bad">#B3261E</color>
     <color name="kana_new">#26888888</color>
     <color name="kana_learning">#E8B55A</color>
     <color name="kana_known">#9CCFA8</color>

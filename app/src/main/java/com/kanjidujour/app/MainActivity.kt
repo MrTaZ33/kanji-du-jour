@@ -41,6 +41,7 @@ class MainActivity : AppCompatActivity() {
         val pad = (16 * resources.displayMetrics.density).toInt()
         findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
         card = KanjiCard(this, findViewById(R.id.card))
+        findViewById<Button>(R.id.btn_trace).setOnClickListener { startActivity(Intent(this, TraceActivity::class.java)) }
         findViewById<Button>(R.id.btn_quiz).setOnClickListener { startActivity(Intent(this, QuizActivity::class.java)) }
         findViewById<Button>(R.id.btn_kanji_quiz).setOnClickListener {
             startActivity(Intent(this, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))

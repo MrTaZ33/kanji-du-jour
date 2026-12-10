@@ -39,6 +39,11 @@ class QuizActivity : AppCompatActivity() {
     private var firstTryGood = 0
     private val failedThisSession = mutableSetOf<String>()
     private var revealed = false
+    /** Session the other way round: the sound or meaning is shown, the character is picked among 4. */
+    private var reverse = false
+    private var choiceGrade = Grade.GOOD
+    private val choiceButtons by lazy { listOf(R.id.q_c0, R.id.q_c1, R.id.q_c2, R.id.q_c3).map { findViewById<Button>(it) } }
+    private val choiceTint by lazy { choiceButtons[0].backgroundTintList }
 
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -66,10 +71,11 @@ class QuizActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<Button>(R.id.q_start).setOnClickListener { startSession() }
+        findViewById<Button>(R.id.q_start).setOnClickListener { startSession(false) }
+        findViewById<Button>(R.id.q_start_reverse).setOnClickListener { startSession(true) }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
-        findViewById<Button>(R.id.q_show).setOnClickListener { reveal() }
+        findViewById<Button>(R.id.q_show).setOnClickListener { if (reverse) grade(choiceGrade) else reveal() }
         findViewById<Button>(R.id.q_speak).setOnClickListener { speak() }
         findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
@@ -121,6 +127,7 @@ class QuizActivity : AppCompatActivity() {
             else -> getString(R.string.quiz_nothing)
         }
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
+        findViewById<Button>(R.id.q_start_reverse).isEnabled = start.isEnabled
         // reopen the start button by itself when the pause ends
         start.removeCallbacks(refreshHome)
         if (wait > 0) start.postDelayed(refreshHome, wait + 1000)
@@ -272,7 +279,8 @@ class QuizActivity : AppCompatActivity() {
     }
 
     // ------------------------------------------------------------------ session
-    private fun startSession() {
+    private fun startSession(reverse: Boolean) {
+        this.reverse = reverse
         if (deck.enabledCards(this).isEmpty()) {
             if (!kanjiMode) Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show()
             return
@@ -313,21 +321,100 @@ class QuizActivity : AppCompatActivity() {
             }
             else -> error("unknown card ${card.id}")
         }
-        findViewById<TextView>(R.id.q_kind).text = kind + if (isNew) " " + getString(R.string.quiz_kind_new) else ""
+        findViewById<TextView>(R.id.q_kind).text = kind + (if (isNew) " " + getString(R.string.quiz_kind_new) else "") +
+            if (reverse) " · " + getString(R.string.quiz_reverse_tag) else ""
+        val multiFont = deck.multiFontOn(this)
         findViewById<TextView>(R.id.q_char).apply {
             text = card.char
-            typeface = if (deck.multiFontOn(this@QuizActivity)) quizFonts.random() else serif
+            typeface = if (multiFont) quizFonts.random() else serif
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 150f)
         }
         findViewById<TextView>(R.id.q_romaji).apply { text = answer; visibility = View.INVISIBLE }
         findViewById<TextView>(R.id.q_other).apply { text = detail; visibility = View.INVISIBLE }
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
-        findViewById<View>(R.id.q_show).visibility = View.VISIBLE
+        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; setText(R.string.quiz_show) }
         findViewById<View>(R.id.q_grades).visibility = View.GONE
+        findViewById<View>(R.id.q_choices).visibility = View.GONE
+        if (reverse) showChoices(card, multiFont)
         findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
         findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
             max = total
             setProgressCompat(total - distinctLeft(), true)
         }
+    }
+
+    /**
+     * Reverse card: the romaji (kana) or the meaning and reading (kanji) in place of the character,
+     * and 4 characters to pick from. The pick grades the card: right is "good", wrong is "again".
+     */
+    private fun showChoices(card: Card, multiFont: Boolean) {
+        revealed = true  // no tap-to-reveal: the pick reveals
+        val romaji = Settings.showRomaji(this)
+        findViewById<TextView>(R.id.q_char).apply {
+            typeface = serif
+            when (card) {
+                is KanaCard -> { text = card.romaji; setTextSize(TypedValue.COMPLEX_UNIT_SP, 72f) }
+                is Kanji -> { text = card.meaningText; setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f); gravity = Gravity.CENTER }
+            }
+        }
+        if (card is Kanji) findViewById<TextView>(R.id.q_romaji).apply {
+            text = card.mainKana + if (romaji) "  ·  ${card.mainRomaji}" else ""
+            visibility = View.VISIBLE
+        }
+        // what the pick reveals under the prompt
+        findViewById<TextView>(R.id.q_other).text = when (card) {
+            is Kanji -> (if (card.mainWord != card.k) "${card.mainWord}  ${card.mainKana}" else card.k) +
+                (card.exWord.takeIf { it.isNotEmpty() }?.let { "\n$it  ${card.exKana}" } ?: "")
+            is KanaCard -> "${card.char}  ·  " + getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
+            else -> ""
+        }
+        findViewById<View>(R.id.q_show).visibility = View.GONE
+        findViewById<View>(R.id.q_choices).visibility = View.VISIBLE
+        val options = (distractors(card).take(3) + card).shuffled()
+        choiceButtons.forEachIndexed { i, b ->
+            val option = options.getOrNull(i)
+            b.visibility = if (option == null) View.INVISIBLE else View.VISIBLE
+            b.text = option?.char
+            b.typeface = if (multiFont) quizFonts.random() else serif
+            b.isEnabled = true
+            b.backgroundTintList = choiceTint
+            b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
+            b.setOnClickListener { pick(card, option ?: return@setOnClickListener, options) }
+        }
+    }
+
+    private fun pick(card: Card, option: Card, options: List<Card>) {
+        choiceGrade = if (option.id == card.id) Grade.GOOD else Grade.AGAIN
+        choiceButtons.forEachIndexed { i, b ->
+            b.isEnabled = false
+            val color = when (options.getOrNull(i)?.id) {
+                card.id -> R.color.grade_good
+                option.id -> R.color.grade_again
+                else -> return@forEachIndexed
+            }
+            b.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, color))
+            b.setTextColor(0xFFFFFFFF.toInt())
+        }
+        findViewById<View>(R.id.q_other).visibility = View.VISIBLE
+        findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
+        findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; setText(R.string.quiz_next) }
+        findViewById<View>(R.id.q_choices).announceForAccessibility(
+            getString(if (choiceGrade == Grade.GOOD) R.string.quiz_choice_good else R.string.quiz_choice_bad)
+        )
+        speak()
+    }
+
+    /** Wrong answers that look plausible: kana of the same script, same group first; kanji already seen first. */
+    private fun distractors(card: Card): List<Card> = when (card) {
+        is KanaCard -> {
+            // じ "ji" and ぢ "ji (di)" sound the same: never offer both
+            fun sounds(k: KanaCard) = k.romaji.split(' ', '(', ')').filter { it.isNotEmpty() }.toSet()
+            Kana.all.filter { it.katakana == card.katakana && it.char.length == card.char.length && (sounds(it) intersect sounds(card)).isEmpty() }
+                .shuffled().sortedBy { if (it.group == card.group) 0 else 1 }
+        }
+        is Kanji -> (KanjiSrs.seenKanji(this).shuffled() + KanjiData.byLevel(this, card.level).shuffled())
+            .filter { it.k != card.k && it.meaningText != card.meaningText }.distinctBy { it.k }
+        else -> emptyList()
     }
 
     /** Cards not yet cleared (a failed card counts once even if queued again). */

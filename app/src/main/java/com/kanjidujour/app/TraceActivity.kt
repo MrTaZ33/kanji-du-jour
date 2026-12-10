@@ -1,0 +1,101 @@
+package com.kanjidujour.app
+
+import android.content.Context
+import android.content.res.ColorStateList
+import android.os.Bundle
+import android.view.Gravity
+import android.view.View
+import android.widget.Button
+import android.widget.CompoundButton
+import android.widget.FrameLayout
+import android.widget.ImageView
+import android.widget.TextView
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButtonToggleGroup
+import kotlin.concurrent.thread
+
+/** Free practice, outside the quiz sessions: trace a kana or a kanji already seen, and see how close it is. */
+class TraceActivity : AppCompatActivity() {
+    private lateinit var trace: TraceView
+    private var char = ""
+    private var strokes: Strokes? = null
+    private val prefs by lazy { getSharedPreferences("trace", Context.MODE_PRIVATE) }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        setScreen(R.layout.activity_trace)
+        trace = TraceView(this)
+        findViewById<FrameLayout>(R.id.t_frame).addView(trace, FrameLayout.LayoutParams(
+            FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        trace.onResult = ::showVerdict
+
+        findViewById<CompoundButton>(R.id.t_guide).apply {
+            isChecked = prefs.getBoolean("guide", true)
+            trace.showGuide = isChecked
+            setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("guide", on).apply(); trace.showGuide = on }
+        }
+        val sets = listOf(R.id.t_hira, R.id.t_kata, R.id.t_kanji)
+        findViewById<MaterialButtonToggleGroup>(R.id.t_set).apply {
+            check(sets[prefs.getInt("set", 0)])
+            addOnButtonCheckedListener { _, id, checked ->
+                if (!checked) return@addOnButtonCheckedListener
+                prefs.edit().putInt("set", sets.indexOf(id)).apply()
+                next()
+            }
+        }
+        findViewById<Button>(R.id.t_clear).setOnClickListener { trace.clear(); showHint() }
+        findViewById<Button>(R.id.t_next).setOnClickListener { next() }
+        findViewById<Button>(R.id.t_order).setOnClickListener { strokes?.let { KanjiCard.showStrokes(this, char, it) } }
+        next()
+    }
+
+    override fun onSupportNavigateUp(): Boolean { finish(); return true }
+
+    /** A random character of the chosen set, other than the current one, that has stroke data. */
+    private fun next() {
+        val set = prefs.getInt("set", 0)
+        val romaji = Settings.showRomaji(this)
+        val pool: List<Pair<String, String>> = when (set) {
+            2 -> KanjiSrs.seenKanji(this).ifEmpty { listOf(DailyKanji.today(this)) }
+                .map { it.k to it.mainKana + (if (romaji) " · ${it.mainRomaji}" else "") + "\n" + it.meaningText }
+            else -> Kana.all.filter { it.katakana == (set == 1) && it.char.length == 1 }
+                .map { it.char to (if (romaji) it.romaji else "") }
+        }
+        val pick = pool.filter { it.first != char }.ifEmpty { pool }.random()
+        char = pick.first
+        strokes = null
+        findViewById<TextView>(R.id.t_char).text = char
+        findViewById<TextView>(R.id.t_info).text = pick.second
+        thread(name = "strokes") {
+            val s = Strokes.load(this, pick.first)
+            runOnUiThread {
+                if (char != pick.first) return@runOnUiThread
+                if (s == null) { next(); return@runOnUiThread }
+                strokes = s
+                trace.setStrokes(s)
+                showHint()
+            }
+        }
+    }
+
+    private fun showHint() {
+        findViewById<View>(R.id.t_verdict_icon).visibility = View.GONE
+        findViewById<TextView>(R.id.t_verdict).text =
+            resources.getQuantityString(R.plurals.trace_hint, trace.strokeCount, trace.strokeCount)
+    }
+
+    private fun showVerdict(v: Int) {
+        val (icon, color, text) = listOf(
+            Triple(R.drawable.ic_check, R.color.trace_good, R.string.trace_good),
+            Triple(R.drawable.ic_check, R.color.trace_medium, R.string.trace_medium),
+            Triple(R.drawable.ic_close, R.color.trace_bad, R.string.trace_bad),
+        )[v]
+        findViewById<ImageView>(R.id.t_verdict_icon).apply {
+            setImageResource(icon)
+            imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this@TraceActivity, color))
+            visibility = View.VISIBLE
+        }
+        findViewById<TextView>(R.id.t_verdict).setText(text)
+    }
+}

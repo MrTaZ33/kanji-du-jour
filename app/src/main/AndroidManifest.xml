@@ -33,6 +33,11 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".TraceActivity"
+            android:label="@string/trace_title"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
             android:name=".HistoryActivity"
             android:label="@string/history"
             android:parentActivityName=".MainActivity" />

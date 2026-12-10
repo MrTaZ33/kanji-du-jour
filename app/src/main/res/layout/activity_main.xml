@@ -134,5 +134,14 @@
                     android:textStyle="bold" />
             </LinearLayout>
         </FrameLayout>
+
+        <Button
+            android:id="@+id/btn_trace"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent"
+            android:layout_height="56dp"
+            android:layout_marginTop="8dp"
+            android:text="@string/trace_open"
+            app:icon="@drawable/ic_brush" />
     </LinearLayout>
 </LinearLayout>
