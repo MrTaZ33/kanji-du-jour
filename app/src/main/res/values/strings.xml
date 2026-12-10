@@ -71,8 +71,8 @@
     <string name="word_en">%1$s (en anglais)</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>
-    <string name="quiz_start_reverse">Commencer à l\'envers</string>
-    <string name="quiz_reverse_help">À l\'envers, on te donne le son ou le sens et tu retrouves le caractère parmi 4. Ça compte comme une série normale.</string>
+    <string name="quiz_reverse_switch">Mélanger des séries à l\'envers</string>
+    <string name="quiz_reverse_help">Chaque série est tirée au hasard : classique, ou à l\'envers. À l\'envers, on te donne le son ou le sens, et tu retrouves le caractère parmi 4. Tu le découvres à la première carte.</string>
     <string name="quiz_reverse_tag">À l\'envers</string>
     <string name="quiz_next">Suivant</string>
     <string name="trace_title">Tracé</string>

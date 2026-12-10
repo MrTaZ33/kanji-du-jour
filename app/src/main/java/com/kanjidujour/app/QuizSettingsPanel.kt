@@ -93,6 +93,9 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
                 askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else set(on)
         }
+        findViewById<MaterialSwitch>(R.id.q_reverse).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) deck.setReverseOn(a, on)
+        }
         findViewById<MaterialSwitch>(R.id.q_multi_font).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) deck.setMultiFontOn(a, on)
         }
@@ -127,6 +130,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(a)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(a)
         findViewById<MaterialSwitch>(R.id.q_multi_font).isChecked = deck.multiFontOn(a)
+        findViewById<MaterialSwitch>(R.id.q_reverse).isChecked = deck.reverseOn(a)
         groupSwitches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(a, g) }
         val reminderOn = Srs.reminderOn(a) && Notifier.canPost(a)
         findViewById<MaterialSwitch>(R.id.q_reminder).isChecked = reminderOn

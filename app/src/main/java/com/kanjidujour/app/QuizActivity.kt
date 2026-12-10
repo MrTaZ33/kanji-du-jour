@@ -22,6 +22,7 @@ import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.progressindicator.LinearProgressIndicator
 import java.util.Locale
 import kotlin.concurrent.thread
+import kotlin.random.Random
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
 class QuizActivity : AppCompatActivity() {
@@ -71,8 +72,8 @@ class QuizActivity : AppCompatActivity() {
             }
         }
 
-        findViewById<Button>(R.id.q_start).setOnClickListener { startSession(false) }
-        findViewById<Button>(R.id.q_start_reverse).setOnClickListener { startSession(true) }
+        // with the option on, each session is normal or reverse at random: the user finds out on the first card
+        findViewById<Button>(R.id.q_start).setOnClickListener { startSession(deck.reverseOn(this) && Random.nextBoolean()) }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
         findViewById<Button>(R.id.q_show).setOnClickListener { if (reverse) grade(choiceGrade) else reveal() }
@@ -127,7 +128,6 @@ class QuizActivity : AppCompatActivity() {
             else -> getString(R.string.quiz_nothing)
         }
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
-        findViewById<Button>(R.id.q_start_reverse).isEnabled = start.isEnabled
         // reopen the start button by itself when the pause ends
         start.removeCallbacks(refreshHome)
         if (wait > 0) start.postDelayed(refreshHome, wait + 1000)

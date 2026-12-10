@@ -95,20 +95,6 @@
                         android:layout_height="wrap_content"
                         android:layout_marginTop="16dp"
                         android:text="@string/quiz_start" />
-
-                    <!-- Same session, the other way round: the sound or meaning is shown, the character is picked among 4 -->
-                    <Button
-                        android:id="@+id/q_start_reverse"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:minHeight="48dp"
-                        android:text="@string/quiz_start_reverse" />
-
-                    <TextView
-                        style="@style/Help"
-                        android:gravity="center"
-                        android:text="@string/quiz_reverse_help" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 

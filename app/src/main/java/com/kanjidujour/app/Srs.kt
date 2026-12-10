@@ -56,6 +56,10 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     /** Each card in a font drawn at random among the quiz fonts (res/font/quiz_*). */
     fun multiFontOn(ctx: Context) = prefs(ctx).getBoolean("multi_font", false)
     fun setMultiFontOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("multi_font", v).apply()
+
+    /** Sessions drawn at random between normal and reverse (pick the character among 4). */
+    fun reverseOn(ctx: Context) = prefs(ctx).getBoolean("reverse", false)
+    fun setReverseOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reverse", v).apply()
     fun randomOn(ctx: Context) = prefs(ctx).getBoolean("random", false)
     fun setRandomOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("random", v).apply()
 

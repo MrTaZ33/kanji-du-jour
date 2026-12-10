@@ -197,6 +197,29 @@ android:layout_height="match_parent">
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
+        <!-- Reverse sessions mixed with normal ones, drawn at random -->
+        <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
+
+            <LinearLayout style="@style/SettingsCardBody">
+
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/quiz_reverse_tag" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_reverse"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/quiz_reverse_switch" />
+
+                <TextView
+                    style="@style/Help"
+                    android:layout_marginTop="0dp"
+                    android:text="@string/quiz_reverse_help" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
         <!-- Display: varied fonts on the cards -->
         <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
 

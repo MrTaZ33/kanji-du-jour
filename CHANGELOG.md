@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.20.1
+- Quiz à l'envers : plus de second bouton. Un réglage « Mélanger des séries à l'envers » (Hiragana quiz et Kanji quiz, chacun le sien) tire chaque série au hasard entre classique et à l'envers ; on le découvre à la première carte.
+
 ## 2.20.0
 - Quiz à l'envers, pour le Hiragana quiz et le Kanji quiz : on voit le romaji (kana) ou le sens et la lecture (kanji), et on retrouve le caractère parmi 4. Un second bouton « Commencer à l'envers » le lance ; chaque série compte comme une série normale, on peut donc mélanger les deux.
 - Nouvel écran « S'entraîner au tracé » depuis l'accueil : on trace au doigt un hiragana, un katakana ou un kanji déjà vu, avec ou sans modèle. Chaque trait est comparé au modèle (forme, place, sens, ordre) : vert si c'est bien tracé, orange si c'est presque, croix rouge sinon. Hors des séries de quiz.
