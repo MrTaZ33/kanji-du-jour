@@ -15,7 +15,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButtonToggleGroup
 import kotlin.concurrent.thread
 
-/** Free practice, outside the quiz sessions: trace a kana or a kanji already seen, and see how close it is. */
+/** Free practice, outside the quiz sessions: trace a kana (all categories, digraphs included) or a kanji already seen. */
 class TraceActivity : AppCompatActivity() {
     private lateinit var trace: TraceView
     private var char = ""
@@ -59,7 +59,7 @@ class TraceActivity : AppCompatActivity() {
         val pool: List<Pair<String, String>> = when (set) {
             2 -> KanjiSrs.seenKanji(this).ifEmpty { listOf(DailyKanji.today(this)) }
                 .map { it.k to it.mainKana + (if (romaji) " · ${it.mainRomaji}" else "") + "\n" + it.meaningText }
-            else -> Kana.all.filter { it.katakana == (set == 1) && it.char.length == 1 }
+            else -> Kana.all.filter { it.katakana == (set == 1) }
                 .map { it.char to (if (romaji) it.romaji else "") }
         }
         val pick = pool.filter { it.first != char }.ifEmpty { pool }.random()

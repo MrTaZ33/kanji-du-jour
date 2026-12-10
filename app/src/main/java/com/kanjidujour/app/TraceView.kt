@@ -14,7 +14,6 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import kotlin.math.hypot
 import kotlin.math.max
-import kotlin.math.min
 
 /**
  * Square where the user traces a character with a finger, stroke after stroke.
@@ -51,6 +50,7 @@ class TraceView(ctx: Context) : View(ctx) {
 
     fun setStrokes(s: Strokes) {
         strokes = s
+        requestLayout()  // a digraph (きゃ) is wider than tall
         clear()
     }
 
@@ -61,11 +61,14 @@ class TraceView(ctx: Context) : View(ctx) {
     }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-        val size = min(MeasureSpec.getSize(widthMeasureSpec), MeasureSpec.getSize(heightMeasureSpec))
-        setMeasuredDimension(size, size)
+        val w = MeasureSpec.getSize(widthMeasureSpec)
+        val h = MeasureSpec.getSize(heightMeasureSpec)
+        val ratio = boxWidth / BOX
+        if (w / ratio <= h) setMeasuredDimension(w, (w / ratio).toInt()) else setMeasuredDimension((h * ratio).toInt(), h)
     }
 
-    private val scale get() = width / BOX
+    private val boxWidth get() = strokes?.width ?: BOX
+    private val scale get() = width / boxWidth
 
     @SuppressLint("ClickableViewAccessibility")  // drawing surface, nothing to click
     override fun onTouchEvent(e: MotionEvent): Boolean {
@@ -90,9 +93,10 @@ class TraceView(ctx: Context) : View(ctx) {
     override fun onDraw(canvas: Canvas) {
         canvas.save()
         canvas.scale(scale, scale)
-        canvas.drawRect(0.5f, 0.5f, BOX - 0.5f, BOX - 0.5f, frame)
-        canvas.drawLine(BOX / 2, 0f, BOX / 2, BOX, grid)
-        canvas.drawLine(0f, BOX / 2, BOX, BOX / 2, grid)
+        val bw = boxWidth
+        canvas.drawRect(0.5f, 0.5f, bw - 0.5f, BOX - 0.5f, frame)
+        if (bw == BOX) canvas.drawLine(BOX / 2, 0f, BOX / 2, BOX, grid)
+        canvas.drawLine(0f, BOX / 2, bw, BOX / 2, grid)
         if (showGuide) strokes?.paths?.forEach { canvas.drawPath(it, guide) }
         drawn.forEachIndexed { i, pts ->
             val path = Path().apply { moveTo(pts[0].x, pts[0].y); pts.drop(1).forEach { lineTo(it.x, it.y) } }
