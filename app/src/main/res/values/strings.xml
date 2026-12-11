@@ -90,6 +90,10 @@
     <string name="trace_good">Bien tracé</string>
     <string name="trace_medium">Presque : reprends les traits en orange</string>
     <string name="trace_bad">À refaire : les traits en rouge sont mal placés, dans le mauvais sens ou dans le mauvais ordre</string>
+    <plurals name="quiz_sessions_left">
+        <item quantity="one">%1$d session restante sur %2$d aujourd\'hui</item>
+        <item quantity="other">%1$d sessions restantes sur %2$d aujourd\'hui</item>
+    </plurals>
     <plurals name="trace_hint">
         <item quantity="one">Trace %d trait.</item>
         <item quantity="other">Trace les %d traits dans l\'ordre.</item>

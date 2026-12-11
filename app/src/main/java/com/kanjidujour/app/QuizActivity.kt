@@ -142,7 +142,8 @@ class QuizActivity : AppCompatActivity() {
             kanjiMode && !KanjiSrs.unlocked(this) ->
                 getString(R.string.kanji_quiz_locked, KanjiSrs.UNLOCK_AT, KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
-        }
+        } + if (sessionsLeft > 0) "\n" + resources.getQuantityString(
+            R.plurals.quiz_sessions_left, sessionsLeft, sessionsLeft, deck.maxSessions(this)) else ""
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
         deck.savedSession(this)?.let {
             start.isEnabled = true
