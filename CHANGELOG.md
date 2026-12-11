@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.23.2
+- Écran du quiz : textes plus courts. « Sessions restantes : 3/5 » sous les cartes ; pendant la pause, une seule ligne « Prochaine session à 15:30 · 3/5 restantes ».
+
 ## 2.23.1
 - Écran du quiz : affiche le nombre de sessions restantes aujourd'hui (« 3 sessions restantes sur 5 aujourd'hui »).
 

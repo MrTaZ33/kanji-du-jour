@@ -90,10 +90,7 @@
     <string name="trace_good">Bien tracé</string>
     <string name="trace_medium">Presque : reprends les traits en orange</string>
     <string name="trace_bad">À refaire : les traits en rouge sont mal placés, dans le mauvais sens ou dans le mauvais ordre</string>
-    <plurals name="quiz_sessions_left">
-        <item quantity="one">%1$d session restante sur %2$d aujourd\'hui</item>
-        <item quantity="other">%1$d sessions restantes sur %2$d aujourd\'hui</item>
-    </plurals>
+    <string name="quiz_sessions_left">Sessions restantes : %1$d/%2$d</string>
     <plurals name="trace_hint">
         <item quantity="one">Trace %d trait.</item>
         <item quantity="other">Trace les %d traits dans l\'ordre.</item>
@@ -123,7 +120,7 @@
     <string name="quiz_gap_2h">2 h</string>
     <string name="quiz_gap_4h">4 h</string>
     <string name="quiz_gap_help">Après une session, la suivante s\'ouvre seulement une fois ce temps passé. Utile avec plusieurs sessions par jour.</string>
-    <string name="quiz_wait">Pause entre deux sessions.\nProchaine session possible à %1$s.</string>
+    <string name="quiz_wait">Prochaine session à %1$s · %2$d/%3$d restantes</string>
     <string name="qs_streak">Flamme</string>
     <string name="streak_warn_switch">Alerte du soir</string>
     <string name="streak_warn_help">Vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit, faute de session dans la journée. Vaut pour les deux quiz.</string>

@@ -136,14 +136,14 @@ class QuizActivity : AppCompatActivity() {
             sessionsLeft == 0 -> getString(R.string.quiz_sessions_done, deck.maxSessions(this))
             wait > 0 && due + new > 0 -> getString(
                 R.string.quiz_wait,
-                java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+                java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
+                sessionsLeft, deck.maxSessions(this)
             )
             due + new > 0 -> getString(R.string.quiz_today, due, new)
             kanjiMode && !KanjiSrs.unlocked(this) ->
                 getString(R.string.kanji_quiz_locked, KanjiSrs.UNLOCK_AT, KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
-        } + if (sessionsLeft > 0) "\n" + resources.getQuantityString(
-            R.plurals.quiz_sessions_left, sessionsLeft, sessionsLeft, deck.maxSessions(this)) else ""
+        } + if (sessionsLeft > 0 && wait == 0L) "\n" + getString(R.string.quiz_sessions_left, sessionsLeft, deck.maxSessions(this)) else ""
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
         deck.savedSession(this)?.let {
             start.isEnabled = true
