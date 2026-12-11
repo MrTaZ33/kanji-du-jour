@@ -71,8 +71,10 @@
     <string name="word_en">%1$s (en anglais)</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>
-    <string name="quiz_reverse_switch">Mélanger des séries à l\'envers</string>
-    <string name="quiz_reverse_help">Chaque série est tirée au hasard : classique, ou à l\'envers. À l\'envers, on te donne le son ou le sens, et tu retrouves le caractère parmi 4. Tu le découvres à la première carte.</string>
+    <string name="quiz_modes">Types de session</string>
+    <string name="quiz_mode_classic">Classique</string>
+    <string name="quiz_reverse_help">Chaque session prend au hasard un des types activés ; tu le découvres à la première carte. Classique : tu vois le caractère et tu dis sa lecture. À l\'envers : on te donne le son ou le sens, tu retrouves le caractère parmi 4. Tracé : tu entends le son, avec le romaji ou la lecture, et tu dessines le caractère de mémoire. Au moins un type reste activé.</string>
+    <string name="quiz_trace_listen">Écoute, puis trace</string>
     <string name="quiz_reverse_tag">À l\'envers</string>
     <string name="quiz_next">Suivant</string>
     <string name="quiz_resume">Reprendre la session</string>

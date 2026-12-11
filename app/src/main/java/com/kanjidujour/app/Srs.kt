@@ -57,9 +57,14 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun multiFontOn(ctx: Context) = prefs(ctx).getBoolean("multi_font", false)
     fun setMultiFontOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("multi_font", v).apply()
 
-    /** Sessions drawn at random between normal and reverse (pick the character among 4). */
-    fun reverseOn(ctx: Context) = prefs(ctx).getBoolean("reverse", false)
-    fun setReverseOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reverse", v).apply()
+    /**
+     * Session types allowed (QuizActivity.MODE_*): classic, reverse (pick among 4), tracing.
+     * Each session takes one of them at random. "reverse" is the key of the 2.20 switch.
+     */
+    fun modeOn(ctx: Context, m: Int) = prefs(ctx).getBoolean(MODE_KEYS[m], m == 0)
+    fun setModeOn(ctx: Context, m: Int, v: Boolean) = prefs(ctx).edit().putBoolean(MODE_KEYS[m], v).apply()
+    fun pickMode(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) }.ifEmpty { listOf(0) }.random()
+    private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace")
     /** The unfinished session (JSON, see QuizActivity), for today only: a new day starts afresh. */
     fun savedSession(ctx: Context): String? = prefs(ctx).takeIf { it.getLong("saved_day", -1) == today() }?.getString("saved_session", null)
     fun setSavedSession(ctx: Context, v: String?) =

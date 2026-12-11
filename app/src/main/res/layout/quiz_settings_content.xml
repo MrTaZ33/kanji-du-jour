@@ -213,21 +213,35 @@ android:layout_height="match_parent">
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
-        <!-- Reverse sessions mixed with normal ones, drawn at random -->
+        <!-- Session types: each session takes one of those switched on, at random -->
         <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
 
             <LinearLayout style="@style/SettingsCardBody">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/quiz_reverse_tag" />
+                    android:text="@string/quiz_modes" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_mode_classic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/quiz_mode_classic" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_reverse"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="48dp"
-                    android:text="@string/quiz_reverse_switch" />
+                    android:text="@string/quiz_reverse_tag" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_mode_trace"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/trace_title" />
 
                 <TextView
                     style="@style/Help"

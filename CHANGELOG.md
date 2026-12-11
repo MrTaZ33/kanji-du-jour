@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.23.0
+- Nouveau type de session « Tracé » pour le Hiragana quiz et le Kanji quiz : on entend le son, on voit le romaji (kana) ou la lecture et le sens (kanji), et on dessine le caractère de mémoire. Le tracé note la carte : vert = Bon, orange = Hésité, rouge = Raté.
+- Paramètres des quiz : carte « Types de session » avec Classique, À l'envers et Tracé, à activer au choix (au moins un). Chaque session prend un des types activés au hasard. Remplace l'interrupteur « Mélanger des séries à l'envers », dont le réglage est repris.
+
 ## 2.22.2
 - Tracé : l'écran s'ouvre sur le kanji du jour (onglet Kanji vus). « Suivant » tire ensuite au hasard dans l'onglet choisi.
 

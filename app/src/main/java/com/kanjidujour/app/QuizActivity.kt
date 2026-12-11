@@ -7,6 +7,7 @@ import android.view.Gravity
 import android.view.View
 import android.content.res.ColorStateList
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.GridLayout
 import android.widget.LinearLayout
@@ -24,13 +25,15 @@ import java.util.Locale
 import kotlin.concurrent.thread
 import org.json.JSONArray
 import org.json.JSONObject
-import kotlin.random.Random
 
 /** Daily flashcards with spaced repetition: kana, or with [EXTRA_KANJI] the kanji already seen. */
 class QuizActivity : AppCompatActivity() {
 
     companion object {
         const val EXTRA_KANJI = "kanji"
+        const val MODE_CLASSIC = 0
+        const val MODE_REVERSE = 1
+        const val MODE_TRACE = 2
     }
 
     private val kanjiMode by lazy { intent.getBooleanExtra(EXTRA_KANJI, false) }
@@ -42,8 +45,14 @@ class QuizActivity : AppCompatActivity() {
     private var firstTryGood = 0
     private val failedThisSession = mutableSetOf<String>()
     private var revealed = false
-    /** Session the other way round: the sound or meaning is shown, the character is picked among 4. */
-    private var reverse = false
+    /** Session type: [MODE_CLASSIC], [MODE_REVERSE] (pick the character among 4) or [MODE_TRACE] (draw it). */
+    private var mode = MODE_CLASSIC
+    private val trace by lazy {
+        TraceView(this).also { v ->
+            findViewById<FrameLayout>(R.id.q_trace).addView(v, 0, FrameLayout.LayoutParams(
+                FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
+        }
+    }
     private var choiceGrade = Grade.GOOD
     private val choiceButtons by lazy { listOf(R.id.q_c0, R.id.q_c1, R.id.q_c2, R.id.q_c3).map { findViewById<Button>(it) } }
     private val choiceTint by lazy { choiceButtons[0].backgroundTintList }
@@ -74,13 +83,14 @@ class QuizActivity : AppCompatActivity() {
             }
         }
 
-        // with the option on, each session is normal or reverse at random: the user finds out on the first card
+        // each session takes one of the types allowed in the settings, at random: the user finds out on the first card
         findViewById<Button>(R.id.q_start).setOnClickListener {
-            if (!resumeSession()) startSession(deck.reverseOn(this) && Random.nextBoolean())
+            if (!resumeSession()) startSession(deck.pickMode(this))
         }
+        findViewById<Button>(R.id.q_trace_clear).setOnClickListener { if (!trace.finished) trace.clear() }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
-        findViewById<Button>(R.id.q_show).setOnClickListener { if (reverse) grade(choiceGrade) else reveal() }
+        findViewById<Button>(R.id.q_show).setOnClickListener { if (mode == MODE_CLASSIC) reveal() else grade(choiceGrade) }
         findViewById<Button>(R.id.q_speak).setOnClickListener { speak() }
         findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
@@ -289,8 +299,8 @@ class QuizActivity : AppCompatActivity() {
     }
 
     // ------------------------------------------------------------------ session
-    private fun startSession(reverse: Boolean) {
-        this.reverse = reverse
+    private fun startSession(mode: Int) {
+        this.mode = mode
         if (deck.enabledCards(this).isEmpty()) {
             if (!kanjiMode) Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show()
             return
@@ -310,7 +320,7 @@ class QuizActivity : AppCompatActivity() {
     private fun saveSession() = deck.setSavedSession(this, JSONObject()
         .put("cards", JSONArray(session.map { it.id }))
         .put("total", total).put("answered", answered).put("good", firstTryGood)
-        .put("failed", JSONArray(failedThisSession.toList())).put("reverse", reverse).toString())
+        .put("failed", JSONArray(failedThisSession.toList())).put("mode", mode).toString())
 
     /** Picks up the unfinished session, if any; false when there is none. */
     private fun resumeSession(): Boolean {
@@ -324,7 +334,7 @@ class QuizActivity : AppCompatActivity() {
         firstTryGood = o.getInt("good")
         failedThisSession.clear()
         o.getJSONArray("failed").let { f -> (0 until f.length()).forEach { failedThisSession += f.getString(it) } }
-        reverse = o.getBoolean("reverse")
+        mode = o.optInt("mode", if (o.optBoolean("reverse")) MODE_REVERSE else MODE_CLASSIC)
         show(R.id.q_card)
         showCard()
         return true
@@ -357,7 +367,11 @@ class QuizActivity : AppCompatActivity() {
             else -> error("unknown card ${card.id}")
         }
         findViewById<TextView>(R.id.q_kind).text = kind + (if (isNew) " " + getString(R.string.quiz_kind_new) else "") +
-            if (reverse) " · " + getString(R.string.quiz_reverse_tag) else ""
+            when (mode) {
+                MODE_REVERSE -> " · " + getString(R.string.quiz_reverse_tag)
+                MODE_TRACE -> " · " + getString(R.string.trace_title)
+                else -> ""
+            }
         val multiFont = deck.multiFontOn(this)
         findViewById<TextView>(R.id.q_char).apply {
             text = card.char
@@ -370,7 +384,15 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = true; setText(R.string.quiz_show) }
         findViewById<View>(R.id.q_grades).visibility = View.GONE
         findViewById<View>(R.id.q_choices).visibility = View.GONE
-        if (reverse) showChoices(card, multiFont)
+        // the tracing area takes the room of the big character
+        findViewById<View>(R.id.q_tap).layoutParams = LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, if (mode == MODE_TRACE) LinearLayout.LayoutParams.WRAP_CONTENT else 0,
+            if (mode == MODE_TRACE) 0f else 1f)
+        findViewById<View>(R.id.q_trace).visibility = if (mode == MODE_TRACE) View.VISIBLE else View.GONE
+        when (mode) {
+            MODE_REVERSE -> showChoices(card, multiFont)
+            MODE_TRACE -> showTrace(card, multiFont)
+        }
         findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
         findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
             max = total
@@ -383,7 +405,59 @@ class QuizActivity : AppCompatActivity() {
      * and 4 characters to pick from. The pick grades the card: right is "good", wrong is "again".
      */
     private fun showChoices(card: Card, multiFont: Boolean) {
-        revealed = true  // no tap-to-reveal: the pick reveals
+        showPrompt(card)
+        findViewById<View>(R.id.q_choices).visibility = View.VISIBLE
+        val options = (distractors(card).take(3) + card).shuffled()
+        choiceButtons.forEachIndexed { i, b ->
+            val option = options.getOrNull(i)
+            b.visibility = if (option == null) View.INVISIBLE else View.VISIBLE
+            b.text = option?.char
+            b.typeface = if (multiFont) quizFonts.random() else serif
+            b.isEnabled = true
+            b.backgroundTintList = choiceTint
+            b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
+            b.setOnClickListener { pick(card, option ?: return@setOnClickListener, options) }
+        }
+    }
+
+    /**
+     * Tracing card: the sound (played at once), the romaji or the reading and meaning; the user draws the
+     * character from memory. The tracing grades the card: green "good", orange "hard", red "again".
+     */
+    private fun showTrace(card: Card, multiFont: Boolean) {
+        showPrompt(card)
+        if (card is KanaCard && !Settings.showRomaji(this)) findViewById<TextView>(R.id.q_char).apply {
+            setText(R.string.quiz_trace_listen)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+        }
+        findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
+        speak()
+        trace.showGuide = false
+        trace.onResult = null
+        trace.clear()
+        thread(name = "strokes") {
+            val s = Strokes.load(this, card.char)
+            runOnUiThread {
+                if (session.firstOrNull() !== card) return@runOnUiThread
+                // a kanji without stroke data falls back to the 4 choices
+                if (s == null) { findViewById<View>(R.id.q_trace).visibility = View.GONE; showChoices(card, multiFont); return@runOnUiThread }
+                trace.setStrokes(s)
+                trace.onResult = { v ->
+                    choiceGrade = listOf(Grade.GOOD, Grade.HARD, Grade.AGAIN)[v]
+                    trace.showGuide = true  // the model shows under the tracing
+                    findViewById<TextView>(R.id.q_other).apply {
+                        text = getString(listOf(R.string.trace_good, R.string.trace_medium, R.string.trace_bad)[v]) + "\n" + text
+                        visibility = View.VISIBLE
+                    }
+                    findViewById<Button>(R.id.q_show).isEnabled = true
+                }
+            }
+        }
+    }
+
+    /** Prompt of the reverse and tracing cards: the romaji (kana) or the meaning and reading (kanji); "Suivant" greyed out. */
+    private fun showPrompt(card: Card) {
+        revealed = true  // no tap-to-reveal: the pick or the tracing reveals
         val romaji = Settings.showRomaji(this)
         findViewById<TextView>(R.id.q_char).apply {
             typeface = serif
@@ -403,20 +477,8 @@ class QuizActivity : AppCompatActivity() {
             is KanaCard -> "${card.char}  ·  " + getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)
             else -> ""
         }
-        // "Suivant" stays in place, greyed out until a character is picked
+        // "Suivant" stays in place, greyed out until the answer
         findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = false; setText(R.string.quiz_next) }
-        findViewById<View>(R.id.q_choices).visibility = View.VISIBLE
-        val options = (distractors(card).take(3) + card).shuffled()
-        choiceButtons.forEachIndexed { i, b ->
-            val option = options.getOrNull(i)
-            b.visibility = if (option == null) View.INVISIBLE else View.VISIBLE
-            b.text = option?.char
-            b.typeface = if (multiFont) quizFonts.random() else serif
-            b.isEnabled = true
-            b.backgroundTintList = choiceTint
-            b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
-            b.setOnClickListener { pick(card, option ?: return@setOnClickListener, options) }
-        }
     }
 
     private fun pick(card: Card, option: Card, options: List<Card>) {

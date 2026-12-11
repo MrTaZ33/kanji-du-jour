@@ -31,6 +31,8 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     /** Category switches of each script: hiragana (false) and katakana (true). */
     private val groupSwitches = mapOf(false to mutableListOf<MaterialSwitch>(), true to mutableListOf())
     private var ignoreEvents = false
+    /** Session types, in QuizActivity.MODE_* order. */
+    private val modeSwitches by lazy { listOf(R.id.q_mode_classic, R.id.q_reverse, R.id.q_mode_trace).map { findViewById<MaterialSwitch>(it) } }
 
     private val askNotif = a.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) Toast.makeText(a, R.string.notif_denied, Toast.LENGTH_LONG).show()
@@ -96,8 +98,13 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
                 askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else set(on)
         }
-        findViewById<MaterialSwitch>(R.id.q_reverse).setOnCheckedChangeListener { _, on ->
-            if (!ignoreEvents) deck.setReverseOn(a, on)
+        modeSwitches.forEachIndexed { m, sw ->
+            sw.setOnCheckedChangeListener { _, on ->
+                if (ignoreEvents) return@setOnCheckedChangeListener
+                // at least one type stays on
+                if (!on && modeSwitches.none { it.isChecked }) { sw.isChecked = true; return@setOnCheckedChangeListener }
+                deck.setModeOn(a, m, on)
+            }
         }
         findViewById<MaterialSwitch>(R.id.q_multi_font).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) deck.setMultiFontOn(a, on)
@@ -133,7 +140,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(a)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(a)
         findViewById<MaterialSwitch>(R.id.q_multi_font).isChecked = deck.multiFontOn(a)
-        findViewById<MaterialSwitch>(R.id.q_reverse).isChecked = deck.reverseOn(a)
+        modeSwitches.forEachIndexed { m, sw -> sw.isChecked = deck.modeOn(a, m) }
         for ((kata, switches) in groupSwitches) {
             val scriptOn = if (kata) Srs.katakanaOn(a) else Srs.hiraganaOn(a)
             switches.forEachIndexed { g, sw -> sw.isChecked = Srs.groupOn(a, kata, g); sw.isEnabled = scriptOn }
