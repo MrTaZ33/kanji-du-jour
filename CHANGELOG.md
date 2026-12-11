@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.24.0
+- Carte kanji : une étiquette 音 (on, sino-japonaise) ou 訓 (kun, japonaise) devant la lecture principale.
+- Lecture principale : un kanji qui est aussi un mot courant tout seul affiche sa lecture kun, celle qu'on dit quand il est seul (人 ひと, 日 ひ, 山 やま, 水 みず…), pour 224 kanji. La lecture on reste dans le mot d'exemple et la ligne 音.
+
 ## 2.23.3
 - Session Tracé : c'est l'utilisateur qui note (Raté / Hésité / Bon) en comparant son dessin au modèle affiché par-dessus. L'appli donne son avis et met en avant le bouton conseillé. « J'ai fini » permet de valider avec un trait en moins.
 - Vérification du tracé (quiz et entraînement) beaucoup plus tolérante : seuils presque doublés ; un trait inversé, hors ordre ou oublié donne orange au lieu de rouge.

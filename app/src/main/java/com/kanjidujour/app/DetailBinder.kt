@@ -20,7 +20,9 @@ object DetailBinder {
             text = root.context.getString(R.string.stamp_fmt, k.level)
             contentDescription = root.context.getString(R.string.stamp_desc, k.level)
         }
-        t(R.id.d_kana).text = if (k.mainWord != k.k) "${k.mainWord} · ${k.mainKana}" else k.mainKana
+        // 音 or 訓 before the main reading: which kind of reading it is
+        val kind = if (k.mainKana in k.on) "音 " else "訓 "
+        t(R.id.d_kana).text = if (k.mainWord != k.k) "${k.mainWord} · $kind${k.mainKana}" else kind + k.mainKana
         val romaji = Settings.showRomaji(root.context)
         t(R.id.d_romaji).apply { text = k.mainRomaji; visibility = if (romaji) View.VISIBLE else View.GONE }
         t(R.id.d_meaning).text = k.meaningText
