@@ -4,6 +4,7 @@ import android.graphics.Typeface
 import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ForegroundColorSpan
+import android.text.style.RelativeSizeSpan
 import android.text.style.StyleSpan
 import android.view.View
 import android.view.ViewGroup
@@ -13,6 +14,32 @@ import com.google.android.material.color.MaterialColors
 
 /** Fills the views of layout/kanji_detail.xml. */
 object DetailBinder {
+    /**
+     * "見る · 訓 みる": a small 音 / 訓 tag, then the reading with the kanji's part in bold vermillion
+     * and the okurigana (the kana written after the kanji) muted, in the word and in its reading.
+     */
+    private fun mainReading(v: TextView, k: Kanji): CharSequence {
+        val accent = MaterialColors.getColor(v, androidx.appcompat.R.attr.colorPrimary)
+        val muted = MaterialColors.getColor(v, com.google.android.material.R.attr.colorOnSurfaceVariant)
+        val oku = k.mainWord.removePrefix(k.k).takeIf { k.mainWord.startsWith(k.k) && k.mainKana.endsWith(it) } ?: ""
+        return SpannableStringBuilder().apply {
+            fun add(text: String, vararg spans: Any) {
+                val start = length
+                append(text)
+                spans.forEach { setSpan(it, start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE) }
+            }
+            if (k.mainWord != k.k) {
+                add(k.k)
+                add(oku, ForegroundColorSpan(muted))
+                add(" · ")
+            }
+            add(if (k.mainKana in k.on) "音" else "訓", ForegroundColorSpan(accent), RelativeSizeSpan(0.6f), StyleSpan(Typeface.BOLD))
+            add(" ")
+            add(k.mainKana.dropLast(oku.length), ForegroundColorSpan(accent), StyleSpan(Typeface.BOLD))
+            add(oku, ForegroundColorSpan(muted))
+        }
+    }
+
     fun bind(root: View, k: Kanji) {
         fun t(id: Int) = root.findViewById<TextView>(id)
         t(R.id.d_kanji).text = k.k
@@ -20,9 +47,7 @@ object DetailBinder {
             text = root.context.getString(R.string.stamp_fmt, k.level)
             contentDescription = root.context.getString(R.string.stamp_desc, k.level)
         }
-        // 音 or 訓 before the main reading: which kind of reading it is
-        val kind = if (k.mainKana in k.on) "音 " else "訓 "
-        t(R.id.d_kana).text = if (k.mainWord != k.k) "${k.mainWord} · $kind${k.mainKana}" else kind + k.mainKana
+        t(R.id.d_kana).text = mainReading(t(R.id.d_kana), k)
         val romaji = Settings.showRomaji(root.context)
         t(R.id.d_romaji).apply { text = k.mainRomaji; visibility = if (romaji) View.VISIBLE else View.GONE }
         t(R.id.d_meaning).text = k.meaningText
@@ -33,12 +58,26 @@ object DetailBinder {
         }.joinToString(" · ")
         val readings = buildList {
             // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
-            fun line(label: String, list: List<String>) = label + list.joinToString("、") +
-                if (romaji) "  (" + list.joinToString(", ") { Kana.toRomaji(it) } + ")" else ""
+            // the kanji's own part in bold ink, the kana after the dot (okurigana) left muted
+            val ink = MaterialColors.getColor(root, com.google.android.material.R.attr.colorOnSurface)
+            fun line(label: String, list: List<String>) = SpannableStringBuilder(label).apply {
+                list.forEachIndexed { i, r ->
+                    if (i > 0) append("、")
+                    val shown = r.replace(".", "-")  // た.べる -> た-べる
+                    val own = r.substringBefore(".").trim('-')
+                    val start = length + shown.indexOf(own)
+                    append(shown)
+                    setSpan(StyleSpan(Typeface.BOLD), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    setSpan(ForegroundColorSpan(ink), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                if (romaji) append("  (" + list.joinToString(", ") { Kana.toRomaji(it.replace(".", "-")) } + ")")
+            }
             if (k.on.isNotEmpty()) add(line("音 on : ", k.on))
-            if (k.kun.isNotEmpty()) add(line("訓 kun : ", k.kun.map { it.replace(".", "-") }))
+            if (k.kun.isNotEmpty()) add(line("訓 kun : ", k.kun))
         }
-        t(R.id.d_readings).text = readings.joinToString("\n")
+        t(R.id.d_readings).text = SpannableStringBuilder().apply {
+            readings.forEachIndexed { i, l -> if (i > 0) append("\n"); append(l) }
+        }
         root.findViewById<View>(R.id.d_info_help).setOnClickListener { showPopup(it, ctx.getText(R.string.info_help)) }
         root.findViewById<View>(R.id.d_readings_info).setOnClickListener {
             showPopup(it, ctx.getText(R.string.readings_help))
