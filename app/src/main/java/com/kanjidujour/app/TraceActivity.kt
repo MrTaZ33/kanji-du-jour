@@ -36,6 +36,7 @@ class TraceActivity : AppCompatActivity() {
             setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("guide", on).apply(); trace.showGuide = on }
         }
         val sets = listOf(R.id.t_hira, R.id.t_kata, R.id.t_kanji)
+        prefs.edit().putInt("set", 2).apply()  // opens on the kanji of the day; "Suivant" then draws among the chosen set
         findViewById<MaterialButtonToggleGroup>(R.id.t_set).apply {
             check(sets[prefs.getInt("set", 0)])
             addOnButtonCheckedListener { _, id, checked ->
@@ -47,20 +48,21 @@ class TraceActivity : AppCompatActivity() {
         findViewById<Button>(R.id.t_clear).setOnClickListener { trace.clear(); showHint() }
         findViewById<Button>(R.id.t_next).setOnClickListener { next() }
         findViewById<Button>(R.id.t_order).setOnClickListener { strokes?.let { KanjiCard.showStrokes(this, char, it) } }
-        next()
+        next(today = true)
     }
 
     override fun onSupportNavigateUp(): Boolean { finish(); return true }
 
-    /** A random character of the chosen set, other than the current one, that has stroke data. */
-    private fun next() {
+    /** A random character of the chosen set, other than the current one, that has stroke data; or the kanji of the day. */
+    private fun next(today: Boolean = false) {
         val set = prefs.getInt("set", 0)
         val romaji = Settings.showRomaji(this)
-        val pool: List<Pair<String, String>> = when (set) {
-            2 -> KanjiSrs.seenKanji(this).ifEmpty { listOf(DailyKanji.today(this)) }
-                .map { it.k to it.mainKana + (if (romaji) " · ${it.mainRomaji}" else "") + "\n" + it.meaningText }
-            else -> Kana.all.filter { it.katakana == (set == 1) }
-                .map { it.char to (if (romaji) it.romaji else "") }
+        val pool: List<Pair<String, String>> = when {
+            today -> listOf(DailyKanji.today(this))
+            set == 2 -> KanjiSrs.seenKanji(this).ifEmpty { listOf(DailyKanji.today(this)) }
+            else -> emptyList()
+        }.map { it.k to it.mainKana + (if (romaji) " · ${it.mainRomaji}" else "") + "\n" + it.meaningText }.ifEmpty {
+            Kana.all.filter { it.katakana == (set == 1) }.map { it.char to (if (romaji) it.romaji else "") }
         }
         val pick = pool.filter { it.first != char }.ifEmpty { pool }.random()
         char = pick.first

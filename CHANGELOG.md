@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.22.2
+- Tracé : l'écran s'ouvre sur le kanji du jour (onglet Kanji vus). « Suivant » tire ensuite au hasard dans l'onglet choisi.
+
 ## 2.22.1
 - Tracé : les digrammes (きゃ, ぎょ…) sont aussi proposés, dans une zone plus large que haute. Les monographes diacritiques (が, ぱ…) l'étaient déjà.
 
