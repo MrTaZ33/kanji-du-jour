@@ -14,6 +14,7 @@ import androidx.core.content.ContextCompat
 import com.google.android.material.color.MaterialColors
 import kotlin.math.hypot
 import kotlin.math.max
+import kotlin.math.min
 
 /**
  * Square where the user traces a character with a finger, stroke after stroke.
@@ -80,9 +81,7 @@ class TraceView(ctx: Context) : View(ctx) {
             MotionEvent.ACTION_MOVE -> drawn.lastOrNull()?.add(p)
             MotionEvent.ACTION_UP -> {
                 drawn.lastOrNull()?.add(p)
-                if (drawn.size == s.paths.size) {
-                    verdicts = Trace.grade(s.paths, drawn).also { v -> onResult?.invoke(v.max()) }
-                }
+                if (drawn.size == s.paths.size) finish()
             }
             else -> return true
         }
@@ -106,31 +105,60 @@ class TraceView(ctx: Context) : View(ctx) {
         canvas.restore()
     }
 
+    /** Scores what is drawn so far (also with a stroke missing): colors the strokes and calls [onResult]. */
+    fun finish() {
+        val s = strokes ?: return
+        if (verdicts != null || drawn.isEmpty()) return
+        val (perStroke, overall) = Trace.grade(s.paths, drawn)
+        verdicts = perStroke
+        invalidate()
+        onResult?.invoke(overall)
+    }
+
     companion object {
         private const val BOX = 109f
     }
 }
 
-/** Scores a traced character against the KanjiVG model: 0 good, 1 almost, 2 wrong, per stroke. */
+/**
+ * Scores a traced character against the KanjiVG model, leniently: 0 good, 1 almost, 2 wrong.
+ * Each drawn stroke is paired with the closest model stroke; a stroke drawn the wrong way or out of order
+ * is "almost" at worst, one missing stroke too. Returns the verdict of each drawn stroke and the overall one.
+ */
 object Trace {
     private const val N = 32
-    // shortcut: thresholds in model units (box 109) checked on simulated tracings only (wobble ±7 green, ±13 orange); retune from real finger tracings
-    private const val GOOD = 7f
-    private const val ALMOST = 13f
+    // shortcut: thresholds in model units (box 109) checked on simulated tracings only (wobble ±13 green, ±22 mostly orange,
+    // another character red); retune from real finger tracings
+    private const val GOOD = 12f
+    private const val ALMOST = 22f
 
-    fun grade(model: List<Path>, drawn: List<List<PointF>>): List<Int> {
+    fun grade(model: List<Path>, drawn: List<List<PointF>>): Pair<List<Int>, Int> {
         val ref = model.map { resample(pathPoints(it)) }
         val user = fit(drawn.map { resample(it) }, ref)
-        return ref.indices.map { i ->
-            val forward = mean(user[i], ref[i])
-            val backward = mean(user[i].asReversed(), ref[i])
-            when {
-                backward < forward * 0.7f && forward > GOOD -> 2  // drawn the wrong way
-                forward <= GOOD -> 0
-                forward <= ALMOST -> 1
-                else -> 2
+        class Pairing(val i: Int, val j: Int, val d: Float, val reversed: Boolean)
+        val all = user.indices.flatMap { i ->
+            ref.indices.map { j ->
+                val f = mean(user[i], ref[j])
+                val b = mean(user[i].asReversed(), ref[j])
+                Pairing(i, j, min(f, b), b < f * 0.7f && f > GOOD)
             }
+        }.sortedBy { it.d }
+        // greedy: closest pairs first, each stroke used once
+        val match = mutableMapOf<Int, Pairing>()
+        val used = mutableSetOf<Int>()
+        for (p in all) if (p.i !in match && p.j !in used) { match[p.i] = p; used += p.j }
+        val perStroke = user.indices.map { i ->
+            val p = match[i] ?: return@map 2
+            val base = if (p.d <= GOOD) 0 else if (p.d <= ALMOST) 1 else 2
+            if (p.reversed || (user.size == ref.size && p.j != i)) max(base, 1) else base
         }
+        val missing = ref.size - used.size
+        val overall = when {
+            missing >= 2 -> 2
+            missing == 1 -> max(perStroke.max(), 1)
+            else -> perStroke.max()
+        }
+        return perStroke to overall
     }
 
     /** Moves and scales the whole tracing onto the model's box, so a character drawn a bit off-center or small still counts. */

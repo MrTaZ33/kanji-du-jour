@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.23.3
+- Session Tracé : c'est l'utilisateur qui note (Raté / Hésité / Bon) en comparant son dessin au modèle affiché par-dessus. L'appli donne son avis et met en avant le bouton conseillé. « J'ai fini » permet de valider avec un trait en moins.
+- Vérification du tracé (quiz et entraînement) beaucoup plus tolérante : seuils presque doublés ; un trait inversé, hors ordre ou oublié donne orange au lieu de rouge.
+
 ## 2.23.2
 - Écran du quiz : textes plus courts. « Sessions restantes : 3/5 » sous les cartes ; pendant la pause, une seule ligne « Prochaine session à 15:30 · 3/5 restantes ».
 

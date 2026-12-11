@@ -90,7 +90,13 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_trace_clear).setOnClickListener { if (!trace.finished) trace.clear() }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
-        findViewById<Button>(R.id.q_show).setOnClickListener { if (mode == MODE_CLASSIC) reveal() else grade(choiceGrade) }
+        findViewById<Button>(R.id.q_show).setOnClickListener {
+            when (mode) {
+                MODE_CLASSIC -> reveal()
+                MODE_TRACE -> trace.finish()
+                else -> grade(choiceGrade)
+            }
+        }
         findViewById<Button>(R.id.q_speak).setOnClickListener { speak() }
         findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
@@ -443,15 +449,17 @@ class QuizActivity : AppCompatActivity() {
                 // a kanji without stroke data falls back to the 4 choices
                 if (s == null) { findViewById<View>(R.id.q_trace).visibility = View.GONE; showChoices(card, multiFont); return@runOnUiThread }
                 trace.setStrokes(s)
+                // the user grades; the app's opinion only highlights a button
                 trace.onResult = { v ->
-                    choiceGrade = listOf(Grade.GOOD, Grade.HARD, Grade.AGAIN)[v]
                     trace.showGuide = true  // the model shows under the tracing
                     findViewById<TextView>(R.id.q_other).apply {
-                        text = getString(listOf(R.string.trace_good, R.string.trace_medium, R.string.trace_bad)[v]) + "\n" + text
+                        text = getString(R.string.quiz_trace_advice, getString(listOf(R.string.quiz_good_word, R.string.quiz_hard_word, R.string.quiz_again_word)[v])) + "\n" + text
                         visibility = View.VISIBLE
                     }
-                    findViewById<Button>(R.id.q_show).isEnabled = true
+                    findViewById<View>(R.id.q_show).visibility = View.GONE
+                    showGrades(card, suggested = listOf(Grade.GOOD, Grade.HARD, Grade.AGAIN)[v])
                 }
+                findViewById<Button>(R.id.q_show).apply { isEnabled = true; setText(R.string.quiz_trace_done) }
             }
         }
     }
@@ -527,7 +535,16 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
         findViewById<View>(R.id.q_show).visibility = View.GONE
+        showGrades(card)
+        speak()
+    }
+
+    /** Raté / Hésité / Bon with their delays; [suggested] (tracing) stands out, the others are dimmed. */
+    private fun showGrades(card: Card, suggested: Grade? = null) {
         findViewById<View>(R.id.q_grades).visibility = View.VISIBLE
+        mapOf(Grade.AGAIN to R.id.q_again, Grade.HARD to R.id.q_hard, Grade.GOOD to R.id.q_good).forEach { (g, id) ->
+            findViewById<View>(id).alpha = if (suggested == null || suggested == g) 1f else 0.45f
+        }
         val s = deck.state(this, card.id)
         fun label(g: Grade) = deck.preview(s, g).let {
             when {
@@ -545,7 +562,6 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_again).text = text(R.string.quiz_again, Grade.AGAIN)
         findViewById<Button>(R.id.q_hard).text = text(R.string.quiz_hard, Grade.HARD)
         findViewById<Button>(R.id.q_good).text = text(R.string.quiz_good, Grade.GOOD)
-        speak()
     }
 
     private fun speak() {

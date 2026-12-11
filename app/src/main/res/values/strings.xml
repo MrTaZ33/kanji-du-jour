@@ -73,7 +73,12 @@
     <string name="quiz_start">Commencer</string>
     <string name="quiz_modes">Types de session</string>
     <string name="quiz_mode_classic">Classique</string>
-    <string name="quiz_reverse_help">Chaque session prend au hasard un des types activés ; tu le découvres à la première carte. Classique : tu vois le caractère et tu dis sa lecture. À l\'envers : on te donne le son ou le sens, tu retrouves le caractère parmi 4. Tracé : tu entends le son, avec le romaji ou la lecture, et tu dessines le caractère de mémoire. Au moins un type reste activé.</string>
+    <string name="quiz_reverse_help">Chaque session prend au hasard un des types activés ; tu le découvres à la première carte. Classique : tu vois le caractère et tu dis sa lecture. À l\'envers : on te donne le son ou le sens, tu retrouves le caractère parmi 4. Tracé : tu entends le son, avec le romaji ou la lecture, tu dessines le caractère de mémoire, puis tu notes toi-même en le comparant au modèle ; l\'appli te donne son avis. Au moins un type reste activé.</string>
+    <string name="quiz_trace_done">J\'ai fini</string>
+    <string name="quiz_trace_advice">Avis de l\'appli : %1$s. À toi de noter.</string>
+    <string name="quiz_good_word">Bon</string>
+    <string name="quiz_hard_word">Hésité</string>
+    <string name="quiz_again_word">Raté</string>
     <string name="quiz_trace_listen">Écoute, puis trace</string>
     <string name="quiz_reverse_tag">À l\'envers</string>
     <string name="quiz_next">Suivant</string>
