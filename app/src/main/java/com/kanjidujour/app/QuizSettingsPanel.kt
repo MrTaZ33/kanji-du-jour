@@ -98,6 +98,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
                 askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else set(on)
         }
+        findViewById<View>(R.id.q_modes_info).setOnClickListener { DetailBinder.showPopup(it, a.getText(R.string.quiz_modes_help)) }
         modeSwitches.forEachIndexed { m, sw ->
             sw.setOnCheckedChangeListener { _, on ->
                 if (ignoreEvents) return@setOnCheckedChangeListener

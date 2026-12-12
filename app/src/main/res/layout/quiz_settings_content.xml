@@ -218,9 +218,30 @@ android:layout_height="match_parent">
 
             <LinearLayout style="@style/SettingsCardBody">
 
-                <TextView
-                    style="@style/SettingsCardTitle"
-                    android:text="@string/quiz_modes" />
+                <!-- Title, with the info button explaining each type -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        style="@style/SettingsCardTitle"
+                        android:layout_width="0dp"
+                        android:layout_weight="1"
+                        android:layout_marginBottom="0dp"
+                        android:text="@string/quiz_modes" />
+
+                    <Button
+                        android:id="@+id/q_modes_info"
+                        style="@style/Widget.Material3.Button.IconButton"
+                        android:layout_width="48dp"
+                        android:layout_height="48dp"
+                        android:contentDescription="@string/quiz_modes_info"
+                        app:icon="@drawable/ic_info"
+                        app:iconSize="20dp"
+                        app:iconTint="?attr/colorPrimary" />
+                </LinearLayout>
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_mode_classic"
@@ -237,23 +258,18 @@ android:layout_height="match_parent">
                     android:text="@string/quiz_reverse_tag" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
-                    android:id="@+id/q_mode_trace"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="48dp"
-                    android:text="@string/trace_title" />
-
-                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_mode_listen"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:minHeight="48dp"
                     android:text="@string/quiz_mode_listen" />
 
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_reverse_help" />
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_mode_trace"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/trace_title" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

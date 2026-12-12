@@ -379,9 +379,9 @@ class QuizActivity : AppCompatActivity() {
         }
         findViewById<TextView>(R.id.q_kind).text = kind + (if (isNew) " " + getString(R.string.quiz_kind_new) else "") +
             when (mode) {
-                MODE_REVERSE -> " · " + getString(R.string.quiz_reverse_tag)
+                MODE_REVERSE -> " · " + getString(R.string.quiz_reverse_short)
                 MODE_TRACE -> " · " + getString(R.string.trace_title)
-                MODE_LISTEN -> " · " + getString(R.string.quiz_mode_listen)
+                MODE_LISTEN -> " · " + getString(R.string.quiz_listen_short)
                 else -> ""
             }
         val multiFont = deck.multiFontOn(this)

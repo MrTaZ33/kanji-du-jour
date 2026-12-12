@@ -119,7 +119,7 @@ object DetailBinder {
     }
 
     /** Small popup sized to its content, below the button (above when there is no room). */
-    private fun showPopup(anchor: View, body: CharSequence) {
+    fun showPopup(anchor: View, body: CharSequence) {
         val ctx = anchor.context
         val dp = ctx.resources.displayMetrics.density
         val content = TextView(ctx).apply {
