@@ -20,6 +20,8 @@ class TraceActivity : AppCompatActivity() {
     private lateinit var trace: TraceView
     private var char = ""
     private var strokes: Strokes? = null
+    /** The kanji being traced, null for a kana. */
+    private var kanji: Kanji? = null
     private val prefs by lazy { getSharedPreferences("trace", Context.MODE_PRIVATE) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -47,6 +49,7 @@ class TraceActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.t_clear).setOnClickListener { trace.clear(); showHint() }
         findViewById<Button>(R.id.t_next).setOnClickListener { next() }
+        findViewById<Button>(R.id.t_card).setOnClickListener { kanji?.let { KanjiCard.showDialog(this, it) } }
         findViewById<Button>(R.id.t_order).setOnClickListener { strokes?.let { KanjiCard.showStrokes(this, char, it) } }
         next(today = true)
     }
@@ -67,6 +70,8 @@ class TraceActivity : AppCompatActivity() {
         val pick = pool.filter { it.first != char }.ifEmpty { pool }.random()
         char = pick.first
         strokes = null
+        kanji = if (today || set == 2) KanjiData.all(this).firstOrNull { it.k == char } else null
+        findViewById<View>(R.id.t_card).visibility = if (kanji != null) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.t_char).text = char
         findViewById<TextView>(R.id.t_info).text = pick.second
         thread(name = "strokes") {
