@@ -21,12 +21,8 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/qs_cards" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_groups" />
+                    android:text="@string/qs_cards"
+                    android:tag="@string/info_cards" />
 
                 <!-- Each script, then its categories just below it, indented -->
                 <com.google.android.material.materialswitch.MaterialSwitch
@@ -71,7 +67,8 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/qs_pace" />
+                    android:text="@string/qs_pace"
+                    android:tag="@string/info_pace" />
 
                 <TextView
                     style="@style/Help"
@@ -89,11 +86,6 @@ android:layout_height="match_parent">
                     <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
                     <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="4dp"
-                    android:text="@string/quiz_per_session_help" />
 
                 <TextView
                     style="@style/Help"
@@ -130,10 +122,6 @@ android:layout_height="match_parent">
                     <Button android:id="@+id/q_g240" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_4h" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
-                <TextView
-                    style="@style/Help"
-                    android:text="@string/quiz_gap_help" />
-
                 <LinearLayout
                     android:id="@+id/qs_random"
                     android:layout_width="match_parent"
@@ -150,11 +138,6 @@ android:layout_height="match_parent">
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:text="@string/quiz_random" />
-
-                    <TextView
-                        style="@style/Help"
-                        android:layout_marginTop="0dp"
-                        android:text="@string/quiz_random_help" />
                 </LinearLayout>
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
@@ -168,18 +151,14 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/qs_reminder" />
+                    android:text="@string/qs_reminder"
+                    android:tag="@string/info_reminder" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_reminder"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/quiz_reminder" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_reminder_help" />
 
                 <Button
                     android:id="@+id/q_reminder_time"
@@ -198,18 +177,14 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/qs_streak" />
+                    android:text="@string/qs_streak"
+                    android:tag="@string/info_streak" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_streak_warn"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/streak_warn_switch" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/streak_warn_help" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 
@@ -218,30 +193,10 @@ android:layout_height="match_parent">
 
             <LinearLayout style="@style/SettingsCardBody">
 
-                <!-- Title, with the info button explaining each type -->
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        style="@style/SettingsCardTitle"
-                        android:layout_width="0dp"
-                        android:layout_weight="1"
-                        android:layout_marginBottom="0dp"
-                        android:text="@string/quiz_modes" />
-
-                    <Button
-                        android:id="@+id/q_modes_info"
-                        style="@style/Widget.Material3.Button.IconButton"
-                        android:layout_width="48dp"
-                        android:layout_height="48dp"
-                        android:contentDescription="@string/quiz_modes_info"
-                        app:icon="@drawable/ic_info"
-                        app:iconSize="20dp"
-                        app:iconTint="?attr/colorPrimary" />
-                </LinearLayout>
+                <TextView
+                    style="@style/SettingsCardTitle"
+                    android:text="@string/quiz_modes"
+                    android:tag="@string/quiz_modes_help" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_mode_classic"
@@ -280,18 +235,14 @@ android:layout_height="match_parent">
 
                 <TextView
                     style="@style/SettingsCardTitle"
-                    android:text="@string/qs_display" />
+                    android:text="@string/qs_display"
+                    android:tag="@string/info_display" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_multi_font"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/quiz_multi_font" />
-
-                <TextView
-                    style="@style/Help"
-                    android:layout_marginTop="0dp"
-                    android:text="@string/quiz_multi_font_help" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

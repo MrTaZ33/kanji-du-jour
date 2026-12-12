@@ -64,6 +64,7 @@ class SettingsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setScreen(R.layout.activity_settings)
+        addInfoButtons(findViewById(R.id.root))
         levelGroup = findViewById(R.id.level_group)
         notifSwitch = findViewById(R.id.switch_notif)
         wallSwitch = findViewById(R.id.switch_wallpaper)

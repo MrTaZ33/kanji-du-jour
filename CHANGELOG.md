@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.27.0
+- Paramètres allégés : les textes d'explication sous les réglages sont remplacés par un bouton (i) à côté du titre de chaque bloc (romaji, police, niveaux, fond d'écran, notification, widgets, cartes, rythme, rappel, flamme, types de session, affichage). L'explication s'ouvre dans une bulle, réécrite en courts paragraphes avec le nom de chaque réglage en gras.
+
 ## 2.26.1
 - Types de session renommés pour être plus clairs : « À l'envers » devient « Retrouver par l'écrit », « Écoute » devient « Retrouver à l'oreille ».
 - Paramètres des quiz : le long texte sous les types de session est remplacé par un bouton (i) qui ouvre une explication, un paragraphe par type.

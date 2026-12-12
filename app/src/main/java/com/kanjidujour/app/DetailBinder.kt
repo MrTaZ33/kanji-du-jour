@@ -126,11 +126,12 @@ object DetailBinder {
             text = body
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodyLarge)
             setTextColor(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorOnSurface))
-            setBackgroundResource(R.drawable.bg_popup)
             setPadding((16 * dp).toInt(), (12 * dp).toInt(), (16 * dp).toInt(), (12 * dp).toInt())
             maxWidth = ctx.resources.displayMetrics.widthPixels - (48 * dp).toInt()
         }
-        PopupWindow(content, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true).apply {
+        // scrolls when a long explanation is taller than the room left on screen
+        val scroll = android.widget.ScrollView(ctx).apply { setBackgroundResource(R.drawable.bg_popup); addView(content) }
+        PopupWindow(scroll, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true).apply {
             elevation = 8 * dp
             showAsDropDown(anchor)
         }
