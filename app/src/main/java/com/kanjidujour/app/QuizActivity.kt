@@ -34,6 +34,7 @@ class QuizActivity : AppCompatActivity() {
         const val MODE_CLASSIC = 0
         const val MODE_REVERSE = 1
         const val MODE_TRACE = 2
+        const val MODE_LISTEN = 3
     }
 
     private val kanjiMode by lazy { intent.getBooleanExtra(EXTRA_KANJI, false) }
@@ -45,7 +46,10 @@ class QuizActivity : AppCompatActivity() {
     private var firstTryGood = 0
     private val failedThisSession = mutableSetOf<String>()
     private var revealed = false
-    /** Session type: [MODE_CLASSIC], [MODE_REVERSE] (pick the character among 4) or [MODE_TRACE] (draw it). */
+    /**
+     * Session type: [MODE_CLASSIC], [MODE_REVERSE] (pick the character among 4), [MODE_TRACE] (draw it)
+     * or [MODE_LISTEN] (hear it, pick it among 4).
+     */
     private var mode = MODE_CLASSIC
     private val trace by lazy {
         TraceView(this).also { v ->
@@ -377,6 +381,7 @@ class QuizActivity : AppCompatActivity() {
             when (mode) {
                 MODE_REVERSE -> " · " + getString(R.string.quiz_reverse_tag)
                 MODE_TRACE -> " · " + getString(R.string.trace_title)
+                MODE_LISTEN -> " · " + getString(R.string.quiz_mode_listen)
                 else -> ""
             }
         val multiFont = deck.multiFontOn(this)
@@ -399,6 +404,7 @@ class QuizActivity : AppCompatActivity() {
         when (mode) {
             MODE_REVERSE -> showChoices(card, multiFont)
             MODE_TRACE -> showTrace(card, multiFont)
+            MODE_LISTEN -> showListen(card, multiFont)
         }
         findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
         findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
@@ -464,6 +470,22 @@ class QuizActivity : AppCompatActivity() {
         }
     }
 
+    /**
+     * Listening card: only the sound (played at once, again with the button), then 4 characters to pick from.
+     * Without a Japanese voice on the phone, the card falls back to the reverse prompt.
+     */
+    private fun showListen(card: Card, multiFont: Boolean) {
+        showChoices(card, multiFont)
+        if (!ttsReady) return
+        findViewById<TextView>(R.id.q_char).apply {
+            setText(R.string.quiz_listen_prompt)
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 24f)
+        }
+        findViewById<View>(R.id.q_romaji).visibility = View.INVISIBLE  // the kanji's reading would give the sound away
+        findViewById<View>(R.id.q_speak).visibility = View.VISIBLE
+        speak()
+    }
+
     /** Prompt of the reverse and tracing cards: the romaji (kana) or the meaning and reading (kanji); "Suivant" greyed out. */
     private fun showPrompt(card: Card) {
         revealed = true  // no tap-to-reveal: the pick or the tracing reveals
@@ -503,6 +525,7 @@ class QuizActivity : AppCompatActivity() {
             b.setTextColor(0xFFFFFFFF.toInt())
         }
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
+        if (mode == MODE_LISTEN && (card is Kanji || Settings.showRomaji(this))) findViewById<View>(R.id.q_romaji).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
         findViewById<Button>(R.id.q_show).isEnabled = true
         findViewById<View>(R.id.q_choices).announceForAccessibility(
@@ -520,7 +543,7 @@ class QuizActivity : AppCompatActivity() {
                 .shuffled().sortedBy { if (it.group == card.group) 0 else 1 }
         }
         is Kanji -> (KanjiSrs.seenKanji(this).shuffled() + KanjiData.byLevel(this, card.level).shuffled())
-            .filter { it.k != card.k && it.meaningText != card.meaningText }.distinctBy { it.k }
+            .filter { it.k != card.k && it.meaningText != card.meaningText && it.mainKana != card.mainKana }.distinctBy { it.k }
         else -> emptyList()
     }
 

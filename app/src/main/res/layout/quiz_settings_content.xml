@@ -243,6 +243,13 @@ android:layout_height="match_parent">
                     android:minHeight="48dp"
                     android:text="@string/trace_title" />
 
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_mode_listen"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/quiz_mode_listen" />
+
                 <TextView
                     style="@style/Help"
                     android:layout_marginTop="0dp"

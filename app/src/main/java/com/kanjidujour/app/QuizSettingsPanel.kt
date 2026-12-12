@@ -32,7 +32,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     private val groupSwitches = mapOf(false to mutableListOf<MaterialSwitch>(), true to mutableListOf())
     private var ignoreEvents = false
     /** Session types, in QuizActivity.MODE_* order. */
-    private val modeSwitches by lazy { listOf(R.id.q_mode_classic, R.id.q_reverse, R.id.q_mode_trace).map { findViewById<MaterialSwitch>(it) } }
+    private val modeSwitches by lazy { listOf(R.id.q_mode_classic, R.id.q_reverse, R.id.q_mode_trace, R.id.q_mode_listen).map { findViewById<MaterialSwitch>(it) } }
 
     private val askNotif = a.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) Toast.makeText(a, R.string.notif_denied, Toast.LENGTH_LONG).show()

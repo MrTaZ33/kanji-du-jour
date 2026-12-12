@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.26.0
+- Nouveau type de session « Écoute » pour le Hiragana quiz et le Kanji quiz : on entend seulement le son et on retrouve le caractère parmi 4. À activer dans « Types de session ». Sans voix japonaise sur le téléphone, la carte passe en version « À l'envers ».
+- Quiz à l'envers et Écoute (kanji) : deux kanji qui se lisent pareil ne sont plus proposés ensemble.
+
 ## 2.25.0
 - Entraînement au tracé : pour un kanji, un bouton (i) à côté de sa lecture ouvre sa fiche complète, la même que sur l'accueil (lectures, exemples, son, ordre des traits).
 

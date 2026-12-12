@@ -64,7 +64,7 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun modeOn(ctx: Context, m: Int) = prefs(ctx).getBoolean(MODE_KEYS[m], m == 0)
     fun setModeOn(ctx: Context, m: Int, v: Boolean) = prefs(ctx).edit().putBoolean(MODE_KEYS[m], v).apply()
     fun pickMode(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) }.ifEmpty { listOf(0) }.random()
-    private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace")
+    private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace", "mode_listen")
     /** The unfinished session (JSON, see QuizActivity), for today only: a new day starts afresh. */
     fun savedSession(ctx: Context): String? = prefs(ctx).takeIf { it.getLong("saved_day", -1) == today() }?.getString("saved_session", null)
     fun setSavedSession(ctx: Context, v: String?) =
