@@ -179,16 +179,35 @@
                 android:textColor="?android:attr/textColorSecondary"
                 android:visibility="invisible" />
 
-            <Button
-                android:id="@+id/q_speak"
-                style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
-                android:layout_width="56dp"
-                android:layout_height="56dp"
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:contentDescription="@string/quiz_listen"
-                android:visibility="invisible"
-                app:icon="@drawable/ic_volume_up"
-                app:iconSize="28dp" />
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/q_speak"
+                    style="@style/Widget.Material3.Button.IconButton.Filled.Tonal"
+                    android:layout_width="56dp"
+                    android:layout_height="56dp"
+                    android:contentDescription="@string/quiz_listen"
+                    android:visibility="invisible"
+                    app:icon="@drawable/ic_volume_up"
+                    app:iconSize="28dp" />
+
+                <!-- Listening quiz only: same sound, slower -->
+                <Button
+                    android:id="@+id/q_speak_slow"
+                    style="@style/Widget.Material3.Button.TonalButton.Icon"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/quiz_listen_slow_desc"
+                    android:text="@string/quiz_listen_slow"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_volume_up" />
+            </LinearLayout>
         </LinearLayout>
 
         <!-- Tracing quiz: the TraceView goes here (QuizActivity), with a button to start the drawing over -->

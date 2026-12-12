@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.28.0
+- Quiz « Retrouver à l'oreille » : nouveau bouton « Ralenti » à côté du haut-parleur, qui rejoue le son plus lentement pour distinguer les sons proches (ne / me, shi / chi…).
+
 ## 2.27.0
 - Paramètres allégés : les textes d'explication sous les réglages sont remplacés par un bouton (i) à côté du titre de chaque bloc (romaji, police, niveaux, fond d'écran, notification, widgets, cartes, rythme, rappel, flamme, types de session, affichage). L'explication s'ouvre dans une bulle, réécrite en courts paragraphes avec le nom de chaque réglage en gras.
 

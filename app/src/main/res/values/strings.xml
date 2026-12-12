@@ -159,6 +159,8 @@
     <string name="quiz_reset_confirm">Toute la progression du quiz sera effacée.</string>
     <string name="quiz_show">Voir la réponse</string>
     <string name="quiz_listen">Écouter la prononciation</string>
+    <string name="quiz_listen_slow">Ralenti</string>
+    <string name="quiz_listen_slow_desc">Écouter plus lentement</string>
     <string name="quiz_again">Raté\n%1$s</string>
     <string name="quiz_hard">Hésité\n%1$s</string>
     <string name="quiz_good">Bon\n%1$s</string>
