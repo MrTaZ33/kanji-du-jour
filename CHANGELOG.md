@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.32.2
+- Grilles des quiz : le caractère garde la même couleur d'encre dans toutes les cases, et les couleurs de fond sont ajustées pour bien le lire. En thème sombre, les fonds jaune et vert deviennent foncés, au lieu de mettre un texte clair sur un fond clair.
+
 ## 2.32.1
 - Quiz kana : les grilles sont rangées comme un tableau des kana, une colonne par voyelle (a i u e o ; a u o pour les digrammes) et une ligne par consonne. Les cases vides de や et わ sont conservées.
 

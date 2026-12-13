@@ -287,7 +287,7 @@ class QuizActivity : AppCompatActivity() {
                 includeFontPadding = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (card.char.length > 1) 14f else 18f) + if (table != null) 4f else 0f)
                 setBackgroundColor(colors[lvl])
-                setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
+                setTextColor(ContextCompat.getColor(context, R.color.ink))  // one ink color; the cell colors keep the contrast
                 contentDescription = "${describe(card)}, ${levelNames[lvl]}"
                 foreground = ContextCompat.getDrawable(context, ripple)
                 setOnClickListener { showCardDetail(card) }
