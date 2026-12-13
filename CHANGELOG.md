@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.32.0
+- Leçons : bouton « Leçon suivante » à côté de « S'exercer » en bas de la leçon, et à la fin des exercices. Il n'apparaît que si l'étape suivante du parcours est ouverte. Aussi dans la leçon des voyelles longues et à la fin du jeu « Court ou long ? ».
+
 ## 2.31.0
 - Quiz : « Sessions par jour » propose ∞, sans limite. Le compteur de sessions restantes disparaît alors.
 - Quiz : pause de 10 minutes entre deux sessions, avant 30 minutes. Les durées s'écrivent « 10 M », « 30 M ».

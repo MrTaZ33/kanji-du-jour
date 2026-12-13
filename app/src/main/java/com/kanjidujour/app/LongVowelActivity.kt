@@ -158,11 +158,11 @@ class LongVowelActivity : AppCompatActivity() {
             para(getText(R.string.long_app))
             section(getString(R.string.long_drill_title))
             para(getString(R.string.long_drill_intro, ROUNDS))
-            addView(MaterialButton(context).apply {
+            addWithNext(this, "long", MaterialButton(context).apply {
                 setText(R.string.long_drill_start)
                 minimumHeight = dp(56)
                 setOnClickListener { startDrill() }
-            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(12) })
+            })
         }
     }
 
@@ -264,6 +264,7 @@ class LongVowelActivity : AppCompatActivity() {
                 minimumHeight = dp(56)
                 setOnClickListener { showLesson() }
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+            addWithNext(this, "long", null)
         }
     }
 

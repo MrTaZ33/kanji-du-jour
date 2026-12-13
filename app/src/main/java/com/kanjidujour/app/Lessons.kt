@@ -203,3 +203,26 @@ class GroupsActivity : AppCompatActivity() {
 
     override fun onSupportNavigateUp(): Boolean { finish(); return true }
 }
+
+/**
+ * Adds [primary] to [list] with, beside it, a "Leçon suivante" button when the path step after [key] is open
+ * (the button opens it and closes this screen). Without [primary], the button takes the whole width.
+ */
+fun AppCompatActivity.addWithNext(list: LinearLayout, key: String, primary: View?) {
+    val dp = resources.displayMetrics.density
+    val next = Path.steps(this).let { s -> s.getOrNull(s.indexOfFirst { it.key == key } + 1) }?.takeIf { with(Path) { it.isOpen() } }
+    val row = LinearLayout(this)
+    fun add(v: View, first: Boolean) = row.addView(v, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+        .apply { if (!first) marginStart = (8 * dp).toInt() })
+    primary?.let { add(it, true) }
+    next?.let { step ->
+        add(com.google.android.material.button.MaterialButton(this, null, com.google.android.material.R.attr.materialButtonOutlinedStyle).apply {
+            setText(R.string.path_next_lesson)
+            contentDescription = getString(R.string.path_next_lesson_desc, step.title)
+            minimumHeight = (56 * dp).toInt()
+            setOnClickListener { step.open(this@addWithNext); finish() }
+        }, primary == null)
+    }
+    if (row.childCount > 0) list.addView(row, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+        .apply { topMargin = (12 * dp).toInt() })
+}

@@ -305,5 +305,9 @@
         <item quantity="one">Réviser la grammaire : %d exercice</item>
         <item quantity="other">Réviser la grammaire : %d exercices</item>
     </plurals>
+    <string name="path_next_lesson">Leçon suivante</string>
+    <string name="path_next_lesson_desc">Leçon suivante : %1$s</string>
+    <string name="grammar_start_short">S\'exercer</string>
+    <string name="grammar_back_short">Retour</string>
     <string name="radicals_practice">S\'entraîner avec « Retrouver la clé »</string>
 </resources>

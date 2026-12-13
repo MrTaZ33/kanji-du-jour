@@ -144,13 +144,16 @@ class GrammarActivity : AppCompatActivity() {
         findViewById<ScrollView>(R.id.page_scroll)?.scrollTo(0, 0)
     }
 
-    private fun LinearLayout.button(text: String, outlined: Boolean = false, onClick: () -> Unit) =
-        MaterialButton(context, null, if (outlined) com.google.android.material.R.attr.materialButtonOutlinedStyle
+    private fun makeButton(text: String, outlined: Boolean = false, onClick: () -> Unit) =
+        MaterialButton(this, null, if (outlined) com.google.android.material.R.attr.materialButtonOutlinedStyle
             else com.google.android.material.R.attr.materialButtonStyle).apply {
             this.text = text
             minimumHeight = dp(56)
             setOnClickListener { onClick() }
-        }.also { addView(it, LinearLayout.LayoutParams(full).apply { topMargin = dp(12) }) }
+        }
+
+    private fun LinearLayout.button(text: String, outlined: Boolean = false, onClick: () -> Unit) =
+        makeButton(text, outlined, onClick).also { addView(it, LinearLayout.LayoutParams(full).apply { topMargin = dp(12) }) }
 
     /** A sentence block: Japanese (tap to hear), reading, romaji when on, French. */
     private fun LinearLayout.sentence(o: JSONObject) {
@@ -194,12 +197,12 @@ class GrammarActivity : AppCompatActivity() {
             l.examples.forEach { sentence(it) }
             section(getString(R.string.grammar_practice))
             para(getString(R.string.grammar_practice_intro, PER_LESSON))
-            button(getString(R.string.grammar_start)) {
+            addWithNext(this, "grammar_$lessonIndex", makeButton(getString(R.string.grammar_start_short)) {
                 // a mix of each kind; the rest comes back in the reviews
                 val kinds = l.cards.groupBy { it.type }.values.map { it.shuffled() }
                 val pick = (0 until PER_LESSON).mapNotNull { i -> kinds[i % kinds.size].getOrNull(i / kinds.size) }
                 start(pick.shuffled())
-            }
+            })
         }
     }
 
@@ -381,7 +384,8 @@ class GrammarActivity : AppCompatActivity() {
             para(getString(R.string.grammar_end, firstTry, total), topDp = 24)
                 .setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineSmall)
             para(getString(if (total == 0) R.string.grammar_nothing else if (lessonIndex >= 0) R.string.grammar_end_lesson else R.string.grammar_end_review))
-            button(getString(R.string.grammar_back)) { finish() }
+            if (lessonIndex >= 0) addWithNext(this, "grammar_$lessonIndex", makeButton(getString(R.string.grammar_back_short)) { finish() })
+            else button(getString(R.string.grammar_back)) { finish() }
         }
     }
 }
