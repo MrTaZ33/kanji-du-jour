@@ -32,7 +32,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     private val groupSwitches = mapOf(false to mutableListOf<MaterialSwitch>(), true to mutableListOf())
     private var ignoreEvents = false
     /** Session types, in QuizActivity.MODE_* order. */
-    private val modeSwitches by lazy { listOf(R.id.q_mode_classic, R.id.q_reverse, R.id.q_mode_trace, R.id.q_mode_listen).map { findViewById<MaterialSwitch>(it) } }
+    private val modeSwitches by lazy { listOf(R.id.q_mode_classic, R.id.q_reverse, R.id.q_mode_trace, R.id.q_mode_listen, R.id.q_mode_radical).map { findViewById<MaterialSwitch>(it) } }
 
     private val askNotif = a.registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
         if (!granted) Toast.makeText(a, R.string.notif_denied, Toast.LENGTH_LONG).show()
@@ -51,6 +51,8 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         listOf(R.id.qs_cards, R.id.qs_reminder, R.id.qs_random).forEach {
             findViewById<View>(it).visibility = if (kanji) View.GONE else View.VISIBLE
         }
+        // the kana have no radical: kanji quiz only
+        findViewById<View>(R.id.q_mode_radical).visibility = if (kanji) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.qs_how_text).setText(if (kanji) R.string.kanji_quiz_how else R.string.quiz_how)
         findViewById<ScrollView>(R.id.settings_quiz).scrollTo(0, 0)
         refresh()

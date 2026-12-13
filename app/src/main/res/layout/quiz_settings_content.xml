@@ -220,6 +220,13 @@ android:layout_height="match_parent">
                     android:text="@string/quiz_mode_listen" />
 
                 <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_mode_radical"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/quiz_mode_radical" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
                     android:id="@+id/q_mode_trace"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

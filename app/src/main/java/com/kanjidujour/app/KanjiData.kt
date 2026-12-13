@@ -20,6 +20,8 @@ data class Kanji(
     val more: List<List<String>>,  // other common words: [word, kana, romaji, translation]
     val radical: String,
     val radicalFr: String,
+    val radicalForm: String,       // the radical as drawn in this kanji: 氵 for 水 in 海
+    val families: List<String>,    // reading families "青|せい": sound part and the on reading it gives
     val grade: Int,                // 1-6 primary school, 8 secondary, 9-10 names; 0 unknown
     val freq: Int,                 // rank in newspapers, 9999 when unknown
 ) : Card {
@@ -63,6 +65,8 @@ object KanjiData {
                 more = o.optJSONArray("more")?.let { a -> List(a.length()) { a.getJSONArray(it).strings() } }.orEmpty(),
                 radical = o.optString("rad"),
                 radicalFr = o.optString("radFr"),
+                radicalForm = o.optString("radV").ifEmpty { o.optString("rad") },
+                families = o.optJSONArray("fam")?.strings().orEmpty(),
                 grade = o.optInt("grade"),
                 freq = o.optInt("freq", 9999),
             )

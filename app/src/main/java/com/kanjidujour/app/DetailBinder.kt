@@ -52,10 +52,28 @@ object DetailBinder {
         t(R.id.d_romaji).apply { text = k.mainRomaji; visibility = if (romaji) View.VISIBLE else View.GONE }
         t(R.id.d_meaning).text = k.meaningText
         val ctx = root.context
-        t(R.id.d_info).text = buildList {
-            add(ctx.getString(R.string.info_fmt, k.strokes))
-            if (k.radical.isNotEmpty()) add(ctx.getString(R.string.radical_fmt, k.radical, k.radicalFr))
-        }.joinToString(" · ")
+        // "4 traits · clé 氵 eau · famille 青 せい": the radical and the family open their kanji
+        val activity = generateSequence(ctx) { (it as? android.content.ContextWrapper)?.baseContext }
+            .filterIsInstance<androidx.appcompat.app.AppCompatActivity>().firstOrNull()
+        t(R.id.d_info).apply {
+            text = SpannableStringBuilder(ctx.getString(R.string.info_fmt, k.strokes)).apply {
+                fun link(label: String, open: (androidx.appcompat.app.AppCompatActivity) -> Unit) {
+                    append(" · ")
+                    val start = length
+                    append(label)
+                    if (activity != null) setSpan(object : android.text.style.ClickableSpan() {
+                        override fun onClick(widget: View) = open(activity)
+                    }, start, length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                }
+                if (k.radical.isNotEmpty()) link(ctx.getString(R.string.radical_fmt, k.radicalForm, k.radicalFr)) {
+                    Groups.showRadical(it, Groups.radicalOf(it, k))
+                }
+                Groups.familiesOf(ctx, k).firstOrNull()?.let { g ->
+                    link(ctx.getString(R.string.family_fmt, g.form, g.label)) { Groups.showFamily(it, g) }
+                }
+            }
+            movementMethod = android.text.method.LinkMovementMethod.getInstance()
+        }
         val readings = buildList {
             // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
             // the kanji's own part in bold ink, the kana after the dot (okurigana) left muted
@@ -69,6 +87,7 @@ object DetailBinder {
                     append(shown)
                     setSpan(StyleSpan(Typeface.BOLD), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
                     setSpan(ForegroundColorSpan(ink), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                    LongVowelActivity.underlineLong(this, start, own)  // こ_う_: the vowel is long
                 }
                 if (romaji) append("  (" + list.joinToString(", ") { Kana.toRomaji(it.replace(".", "-")) } + ")")
             }

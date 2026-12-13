@@ -12,6 +12,7 @@ Application Android qui affiche un kanji par jour : sa lecture principale en hir
 - Kanji quiz : flashcards avec répétition espacée sur les kanji déjà vus en kanji du jour.
 - Ordre des traits : le kanji du jour se dessine trait par trait.
 - Historique des kanji déjà vus, avec le détail de chacun.
+- Leçons : voyelles longues (avec le jeu « Court ou long ? »), clés des kanji, familles de lecture, et six leçons de grammaire N5 avec exercices en révision espacée.
 
 ## Compiler
 
@@ -26,4 +27,5 @@ Pour signer la version release, il faut `keystore.properties` et `kanjidujour.jk
 
 - KANJIDIC2 et JMdict © EDRDG, licence CC BY-SA 4.0. Ils fournissent les sens en français, les lectures, les mots courants et leurs traductions.
 - Niveaux JLPT : https://github.com/davidluzgouveia/kanji-data
-- Ordre des traits : KanjiVG © Ulrich Apel, licence CC BY-SA 3.0, https://kanjivg.tagaini.net
+- Ordre des traits, formes des clés et familles de lecture : KanjiVG © Ulrich Apel, licence CC BY-SA 3.0, https://kanjivg.tagaini.net
+- Phrases des leçons de grammaire : Tatoeba, licence CC BY 2.0 FR, https://tatoeba.org. Seules les phrases écrites par des locuteurs natifs japonais sont retenues.

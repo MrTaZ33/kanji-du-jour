@@ -8,6 +8,15 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.29.0
+- Nouvel écran « Leçons », à côté du bouton « Tracé » sur l'accueil.
+- Voyelles longues : la règle avec des exemples à écouter, puis le jeu « Court ou long ? » sur 13 paires de vrais mots (おばさん / おばあさん…). Dans les lectures des fiches kanji, le kana qui allonge la voyelle est souligné.
+- Les clés : les 40 clés les plus fréquentes, avec leurs formes (水, 氵) et leurs kanji.
+- Familles de lecture : 139 groupes de kanji qui partagent une partie et sa lecture (青 → せい : 晴 清 精 静…), tirés de KanjiVG.
+- Sur la fiche kanji, la clé et la famille se touchent pour voir les autres kanji du groupe.
+- Kanji quiz : nouveau type de session « Retrouver la clé », à activer dans les paramètres.
+- Grammaire N5 : six leçons (は et です, か, の, を et -ます, に, négatif et passé). Chaque leçon donne la règle, des exemples à écouter et 8 exercices : remettre une phrase dans l'ordre, retrouver la particule, choisir la forme du verbe. Les exercices reviennent ensuite dans « Réviser la grammaire », en révision espacée. Les phrases viennent de Tatoeba et ont été écrites par des locuteurs natifs.
+
 ## 2.28.0
 - Quiz « Retrouver à l'oreille » : nouveau bouton « Ralenti » à côté du haut-parleur, qui rejoue le son plus lentement pour distinguer les sons proches (ne / me, shi / chi…).
 

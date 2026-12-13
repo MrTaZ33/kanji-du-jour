@@ -29,7 +29,7 @@
     <string name="channel_desc">Affiche le kanji du jour sur l\'écran verrouillé</string>
     <string name="ok">OK</string>
     <string name="cancel">Annuler</string>
-    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia), ordre des traits : KanjiVG (Ulrich Apel, licence CC BY-SA 3.0), polices : Noto Serif JP, Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku (licence SIL Open Font License 1.1).</string>
+    <string name="credits">Données : KANJIDIC2 et JMdict (EDRDG, licence CC BY-SA 4.0), niveaux JLPT : kanji-data (davidluzgouveia), ordre des traits, clés et familles de lecture : KanjiVG (Ulrich Apel, licence CC BY-SA 3.0), phrases de grammaire : Tatoeba (tatoeba.org, licence CC BY 2.0 FR), polices : Noto Serif JP, Zen Maru Gothic, Klee One, Yomogi et Yuji Syuku (licence SIL Open Font License 1.1).</string>
     <string name="wp_preview">Aperçu du fond d\'écran verrouillé</string>
     <string name="wp_pick">Choisir mon image</string>
     <string name="wp_remove">Fond uni</string>
@@ -63,7 +63,7 @@
     <string name="readings_info">Comprendre les lectures</string>
     <string name="readings_help"><b>音 on</b> : lecture d\'origine chinoise, écrite en katakana. On la trouve surtout dans les mots de plusieurs kanji.\n\n<b>訓 kun</b> : lecture japonaise, écrite en hiragana. On la trouve surtout quand le kanji est seul ou suivi de kana. Le tiret sépare le kanji des kana qui le suivent : た-べる s\'écrit 食べる.\n\nEn gras, la partie que lit le kanji ; en clair, les kana écrits après lui (okurigana). En haut de la carte, 音 ou 訓 indique le type de la lecture principale.</string>
     <string name="info_help_desc">Comprendre le niveau, les traits et la clé</string>
-    <string name="info_help"><b>Tampon rouge</b> : niveau JLPT du kanji, l\'examen officiel de japonais, de N5 (débutant) à N1 (avancé).\n\n<b>Traits</b> : nombre de traits pour écrire le kanji.\n\n<b>Clé</b> : l\'élément qui sert à classer le kanji dans un dictionnaire. Elle donne souvent un indice sur le sens.</string>
+    <string name="info_help"><b>Tampon rouge</b> : niveau JLPT du kanji, l\'examen officiel de japonais, de N5 (débutant) à N1 (avancé).\n\n<b>Traits</b> : nombre de traits pour écrire le kanji.\n\n<b>Clé</b> : l\'élément qui sert à classer le kanji dans un dictionnaire. Elle donne souvent un indice sur le sens. Touche-la pour voir les autres kanji qui l\'ont.\n\n<b>Famille</b> : la partie du kanji qui donne sa lecture, partagée avec d\'autres kanji qui se lisent pareil. Touche-la pour les voir.</string>
     <string name="word_en">%1$s (en anglais)</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>
@@ -84,7 +84,7 @@
     <string name="info_reminder">Une notification te rappelle de faire ton quiz à l\'heure choisie. Elle n\'apparaît pas si tu as déjà fini les cartes du jour.</string>
     <string name="info_streak">La flamme compte les jours d\'affilée avec au moins une session finie.\n\n<b>Alerte du soir</b> : vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit. Vaut pour les deux quiz.</string>
     <string name="info_display"><b>Polices variées</b> : chaque carte s\'affiche dans une police tirée au hasard (arrondie, crayon, feutre ou pinceau). Ton œil s\'habitue aux différentes formes d\'un même caractère.\n\nDésactivé, le quiz garde la police japonaise choisie dans l\'onglet Kanji du jour.</string>
-    <string name="quiz_modes_help"><b>Classique</b> : tu vois le caractère et tu dis sa lecture.\n\n<b>Retrouver par l\'écrit</b> : on te donne le romaji (kana), ou le sens et la lecture (kanji). Tu retrouves le caractère parmi 4.\n\n<b>Retrouver à l\'oreille</b> : tu entends seulement le son. Tu retrouves le caractère parmi 4. Il faut une voix japonaise sur le téléphone.\n\n<b>Tracé</b> : tu entends le son, avec le romaji ou la lecture, et tu dessines le caractère de mémoire. Tu notes toi-même, avec l\'avis de l\'appli.\n\nChaque session prend au hasard un des types activés : tu le découvres à la première carte. Au moins un type reste activé.</string>
+    <string name="quiz_modes_help"><b>Classique</b> : tu vois le caractère et tu dis sa lecture.\n\n<b>Retrouver par l\'écrit</b> : on te donne le romaji (kana), ou le sens et la lecture (kanji). Tu retrouves le caractère parmi 4.\n\n<b>Retrouver à l\'oreille</b> : tu entends seulement le son. Tu retrouves le caractère parmi 4. Il faut une voix japonaise sur le téléphone.\n\n<b>Retrouver la clé</b> (kanji seulement) : tu vois le kanji et tu retrouves sa clé parmi 4.\n\n<b>Tracé</b> : tu entends le son, avec le romaji ou la lecture, et tu dessines le caractère de mémoire. Tu notes toi-même, avec l\'avis de l\'appli.\n\nChaque session prend au hasard un des types activés : tu le découvres à la première carte. Au moins un type reste activé.</string>
     <string name="quiz_listen_prompt">Écoute, puis choisis</string>
     <string name="quiz_trace_done">J\'ai fini</string>
     <string name="quiz_trace_advice">Avis de l\'appli : %1$s. À toi de noter.</string>
@@ -199,4 +199,87 @@
         <item>connu</item>
         <item>maîtrisé</item>
     </string-array>
+
+    <!-- Lessons -->
+    <string name="lessons_title">Leçons</string>
+    <string name="trace_short">Tracé</string>
+    <string name="lesson_done">Leçon faite</string>
+    <string name="lessons_pronunciation">Prononciation</string>
+    <string name="lessons_kanji">Comprendre les kanji</string>
+    <string name="lessons_grammar">Grammaire</string>
+    <string name="family_fmt">famille %1$s %2$s</string>
+    <string name="quiz_mode_radical">Retrouver la clé</string>
+    <string name="quiz_radical_short">Clé</string>
+    <string name="quiz_radical_answer">Clé : %1$s, « %2$s »</string>
+
+    <string name="radicals_title">Les clés</string>
+    <string name="radicals_sub">Les %1$d éléments qui donnent le thème d\'un kanji</string>
+    <string name="radicals_list">Les clés les plus fréquentes</string>
+    <string name="radicals_lesson"><b>Une clé</b> est l\'élément qui classe un kanji dans le dictionnaire. Elle donne souvent son thème : 氵, c\'est l\'eau, et on la trouve dans 海 (mer), 池 (étang), 泳 (nager).\n\nUne clé change de forme selon sa place. 水 (eau) devient 氵 à gauche, 手 (main) devient 扌, 人 (personne) devient 亻.\n\nConnaître une vingtaine de clés suffit pour deviner le thème de beaucoup de kanji, et les retenir plus vite. Touche une clé pour voir tous ses kanji.</string>
+    <string name="radical_title">Clé %1$s · %2$s</string>
+    <string name="radical_intro">Les kanji qui ont la clé « %1$s ». Touche un kanji pour ouvrir sa fiche.</string>
+
+    <string name="families_title">Familles de lecture</string>
+    <string name="families_sub">La partie d\'un kanji qui donne son son</string>
+    <string name="families_list">Les familles, des plus grandes aux plus petites</string>
+    <string name="families_lesson">Beaucoup de kanji ont <b>une partie pour le sens</b>, la clé, et <b>une partie pour le son</b>.\n\n晴 (beau temps), 清 (pur), 精 (esprit) et 静 (calme) ont des sens différents, mais tous contiennent 青 et se lisent <b>せい</b> en lecture on, comme 青.\n\nQuand tu vois une partie connue dans un nouveau kanji, essaie sa lecture : ça marche souvent, mais pas toujours. Ne sont listées ici que les familles d\'au moins 3 kanji qui partagent vraiment la même lecture.</string>
+    <string name="family_title">%1$s → %2$s</string>
+    <string name="family_intro">Les kanji qui contiennent %1$s et se lisent %2$s.</string>
+    <plurals name="group_count">
+        <item quantity="one">%d kanji</item>
+        <item quantity="other">%d kanji</item>
+    </plurals>
+    <plurals name="group_seen">
+        <item quantity="one">Tu en as déjà vu %1$d sur %2$d, sur fond vert.</item>
+        <item quantity="other">Tu en as déjà vu %1$d sur %2$d, sur fond vert.</item>
+    </plurals>
+
+    <string name="long_title">Voyelles longues</string>
+    <string name="long_sub">おばさん ou おばあさん ? Entendre et écrire la différence</string>
+    <string name="long_intro">En japonais, une voyelle peut être <b>courte ou longue</b>. La longue dure deux fois plus longtemps, et ça change le sens du mot.</string>
+    <string name="long_hira_title">En hiragana</string>
+    <string name="long_hira">On allonge une voyelle en ajoutant un kana de voyelle :\n\n<b>a</b> + あ : おかあさん\n<b>i</b> + い : おにいさん\n<b>u</b> + う : くうき\n<b>e</b> + え : おねえさん\n<b>o</b> + お : おおきい</string>
+    <string name="long_trap_title">Le piège : えい et おう</string>
+    <string name="long_trap">Le plus souvent, <b>e</b> s\'allonge avec い et <b>o</b> avec う. On écrit えい et おう, mais on prononce « éé » et « oo ».\n\nC\'est le cas de presque toutes les lectures on des kanji : せい, こう, とう.\n\nAttention aux verbes comme 思う (おもう) : le う final appartient à la terminaison du verbe, ce n\'est pas une voyelle longue.</string>
+    <string name="long_kata_title">En katakana</string>
+    <string name="long_kata">En katakana, on allonge avec un trait : <b>ー</b>. Il suit le sens de l\'écriture : horizontal à l\'horizontale, vertical à la verticale.</string>
+    <string name="long_app_title">Dans l\'appli</string>
+    <string name="long_app">Dans les lectures des fiches kanji, le kana qui allonge la voyelle est <u>souligné</u> : きょ<u>う</u>, せんせ<u>い</u>.\n\nLe romaji de l\'appli écrit la voyelle longue comme en kana : きょう donne <b>kyou</b>. Ailleurs, tu le verras aussi écrit kyō.</string>
+    <string name="long_drill_title">Court ou long ?</string>
+    <string name="long_drill_intro">La voix dit un mot, et tu choisis entre la version courte et la version longue. %1$d mots, tous réels.</string>
+    <string name="long_drill_start">Commencer</string>
+    <string name="long_no_voice">Ce jeu a besoin d\'une voix japonaise sur le téléphone. Installe-la dans les réglages Android, rubrique Synthèse vocale.</string>
+    <string name="long_round">Mot %1$d sur %2$d</string>
+    <string name="long_question">Court ou long ?</string>
+    <string name="long_right">Bonne réponse.</string>
+    <string name="long_wrong">Ce n\'était pas celui-là.</string>
+    <string name="long_score">%1$d sur %2$d</string>
+    <string name="long_score_good">Ton oreille fait bien la différence.</string>
+    <string name="long_score_more">Réécoute les paires avec le bouton « Ralenti » : la voyelle longue dure deux fois plus longtemps.</string>
+    <string name="long_again">Rejouer</string>
+    <string name="long_back">Revenir à la leçon</string>
+
+    <string name="grammar_examples">Exemples</string>
+    <string name="grammar_practice">Exercices</string>
+    <string name="grammar_practice_intro">%1$d exercices : remettre une phrase dans l\'ordre, retrouver la particule ou la bonne forme du verbe. Ils reviendront ensuite dans les révisions.</string>
+    <string name="grammar_start">Commencer les exercices</string>
+    <string name="grammar_count">Exercice %1$d sur %2$d</string>
+    <string name="grammar_order">Remets les morceaux dans l\'ordre</string>
+    <string name="grammar_particle">Quelle particule manque ?</string>
+    <string name="grammar_form">Choisis la bonne forme</string>
+    <string name="grammar_form_target">Au %1$s :</string>
+    <string name="grammar_undo">Retirer le dernier morceau</string>
+    <string name="grammar_right">Bonne réponse.</string>
+    <string name="grammar_wrong">Pas tout à fait. La phrase :</string>
+    <string name="grammar_end">%1$d sur %2$d du premier coup</string>
+    <string name="grammar_end_lesson">Leçon terminée. Ses exercices reviendront dans « Réviser la grammaire ».</string>
+    <string name="grammar_end_review">Révision terminée. Les exercices ratés reviendront demain.</string>
+    <string name="grammar_nothing">Rien à réviser pour l\'instant. Reviens demain, ou fais une nouvelle leçon.</string>
+    <string name="grammar_back">Retour aux leçons</string>
+    <string name="grammar_review">Réviser la grammaire</string>
+    <string name="grammar_review_sub">Les exercices des leçons faites, en révision espacée</string>
+    <plurals name="grammar_due">
+        <item quantity="one">%d exercice à revoir</item>
+        <item quantity="other">%d exercices à revoir</item>
+    </plurals>
 </resources>

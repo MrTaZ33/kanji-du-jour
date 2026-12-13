@@ -38,6 +38,24 @@
             android:parentActivityName=".MainActivity" />
 
         <activity
+            android:name=".LessonsActivity"
+            android:label="@string/lessons_title"
+            android:parentActivityName=".MainActivity" />
+
+        <activity
+            android:name=".GroupsActivity"
+            android:parentActivityName=".LessonsActivity" />
+
+        <activity
+            android:name=".LongVowelActivity"
+            android:label="@string/long_title"
+            android:parentActivityName=".LessonsActivity" />
+
+        <activity
+            android:name=".GrammarActivity"
+            android:parentActivityName=".LessonsActivity" />
+
+        <activity
             android:name=".HistoryActivity"
             android:label="@string/history"
             android:parentActivityName=".MainActivity" />

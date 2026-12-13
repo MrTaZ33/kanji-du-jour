@@ -35,6 +35,7 @@ class QuizActivity : AppCompatActivity() {
         const val MODE_REVERSE = 1
         const val MODE_TRACE = 2
         const val MODE_LISTEN = 3
+        const val MODE_RADICAL = 4
     }
 
     private val kanjiMode by lazy { intent.getBooleanExtra(EXTRA_KANJI, false) }
@@ -383,6 +384,7 @@ class QuizActivity : AppCompatActivity() {
                 MODE_REVERSE -> " · " + getString(R.string.quiz_reverse_short)
                 MODE_TRACE -> " · " + getString(R.string.trace_title)
                 MODE_LISTEN -> " · " + getString(R.string.quiz_listen_short)
+                MODE_RADICAL -> " · " + getString(R.string.quiz_radical_short)
                 else -> ""
             }
         val multiFont = deck.multiFontOn(this)
@@ -407,6 +409,7 @@ class QuizActivity : AppCompatActivity() {
             MODE_REVERSE -> showChoices(card, multiFont)
             MODE_TRACE -> showTrace(card, multiFont)
             MODE_LISTEN -> showListen(card, multiFont)
+            MODE_RADICAL -> showChoices(card, multiFont)
         }
         findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
         findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
@@ -420,14 +423,15 @@ class QuizActivity : AppCompatActivity() {
      * and 4 characters to pick from. The pick grades the card: right is "good", wrong is "again".
      */
     private fun showChoices(card: Card, multiFont: Boolean) {
-        showPrompt(card)
+        val radical = mode == MODE_RADICAL && card is Kanji
+        if (radical) showRadicalPrompt(card as Kanji, multiFont) else showPrompt(card)
         findViewById<View>(R.id.q_choices).visibility = View.VISIBLE
-        val options = (distractors(card).take(3) + card).shuffled()
+        val options = ((if (radical) radicalDistractors(card as Kanji) else distractors(card)).take(3) + card).shuffled()
         choiceButtons.forEachIndexed { i, b ->
             val option = options.getOrNull(i)
             b.visibility = if (option == null) View.INVISIBLE else View.VISIBLE
-            b.text = option?.char
-            b.typeface = if (multiFont) quizFonts.random() else serif
+            b.text = if (radical) (option as? Kanji)?.radicalForm else option?.char
+            b.typeface = if (multiFont && !radical) quizFonts.random() else serif
             b.isEnabled = true
             b.backgroundTintList = choiceTint
             b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
@@ -487,6 +491,25 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_speak).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak_slow).visibility = View.VISIBLE
         speak()
+    }
+
+    /** "Retrouver la clé" card: the kanji, its reading and meaning; the 4 choices are radicals. */
+    private fun showRadicalPrompt(card: Kanji, multiFont: Boolean) {
+        showPrompt(card)
+        findViewById<TextView>(R.id.q_char).apply {
+            text = card.k
+            typeface = if (multiFont) quizFonts.random() else serif
+            setTextSize(TypedValue.COMPLEX_UNIT_SP, 120f)
+        }
+        findViewById<TextView>(R.id.q_romaji).text = card.mainKana + "  ·  " + card.meanings.first()
+        findViewById<TextView>(R.id.q_other).text = getString(R.string.quiz_radical_answer, card.radicalForm, card.radicalFr)
+    }
+
+    /** Other radicals, the common ones first: kanji with a different radical, one per radical. */
+    private fun radicalDistractors(card: Kanji): List<Kanji> {
+        val common = Groups.radicals(this).map { it.kanji.first().radicalForm }.toSet()
+        return KanjiData.all(this).filter { it.radicalForm != card.radicalForm && it.radical != card.radical }
+            .shuffled().sortedBy { if (it.radicalForm in common) 0 else 1 }.distinctBy { it.radicalForm }
     }
 
     /** Prompt of the reverse and tracing cards: the romaji (kana) or the meaning and reading (kanji); "Suivant" greyed out. */

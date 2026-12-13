@@ -1,0 +1,2589 @@
+{
+"forms": [
+"présent",
+"négatif",
+"passé",
+"passé négatif"
+],
+"lessons": [
+{
+"mark": "は",
+"title": "A は B です",
+"sub": "Dire ce qu'est une chose",
+"rule": "<b>A は B です</b> veut dire « A est B ».\n\n<b>は</b> marque le thème, c'est-à-dire ce dont on parle. Il s'écrit は mais se prononce « wa ».\n\n<b>です</b> termine la phrase poliment, comme « est » ou « c'est ».\n\nLe japonais n'a ni article ni pluriel : 学生です peut vouloir dire « je suis étudiant » ou « ce sont des étudiants ».",
+"examples": [
+{
+"src": 229736,
+"jp": "あれはテーブルです。",
+"kana": "あれはテーブルです。",
+"fr": "C'est une table."
+},
+{
+"src": 9041985,
+"jp": "トムはまだ先生です。",
+"kana": "トムはまだせんせいです。",
+"fr": "Tom est toujours enseignant."
+},
+{
+"src": 10668572,
+"jp": "トムはエンジニアです。",
+"kana": "トムはエンジニアです。",
+"fr": "Tom est ingénieur."
+}
+],
+"cards": [
+{
+"src": 229736,
+"jp": "あれはテーブルです。",
+"kana": "あれはテーブルです。",
+"fr": "C'est une table.",
+"id": "g1o229736",
+"t": "order",
+"tiles": [
+"あれは",
+"テーブルです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 229736,
+"jp": "あれはテーブルです。",
+"kana": "あれはテーブルです。",
+"fr": "C'est une table.",
+"id": "g1p229736",
+"t": "particle",
+"before": "あれ",
+"after": "テーブルです。",
+"ans": "は",
+"opts": [
+"へ",
+"の",
+"と"
+]
+},
+{
+"src": 9041985,
+"jp": "トムはまだ先生です。",
+"kana": "トムはまだせんせいです。",
+"fr": "Tom est toujours enseignant.",
+"id": "g1o9041985",
+"t": "order",
+"tiles": [
+"トムは",
+"まだ",
+"先生です"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 9041985,
+"jp": "トムはまだ先生です。",
+"kana": "トムはまだせんせいです。",
+"fr": "Tom est toujours enseignant.",
+"id": "g1p9041985",
+"t": "particle",
+"before": "トム",
+"after": "まだ先生です。",
+"ans": "は",
+"opts": [
+"を",
+"の",
+"へ"
+]
+},
+{
+"src": 10668572,
+"jp": "トムはエンジニアです。",
+"kana": "トムはエンジニアです。",
+"fr": "Tom est ingénieur.",
+"id": "g1o10668572",
+"t": "order",
+"tiles": [
+"トムは",
+"エンジニアです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 10668572,
+"jp": "トムはエンジニアです。",
+"kana": "トムはエンジニアです。",
+"fr": "Tom est ingénieur.",
+"id": "g1p10668572",
+"t": "particle",
+"before": "トム",
+"after": "エンジニアです。",
+"ans": "は",
+"opts": [
+"と",
+"を",
+"に"
+]
+},
+{
+"src": 11839626,
+"jp": "これはオリジナルです。",
+"kana": "これはオリジナルです。",
+"fr": "Ceci est l'original.",
+"id": "g1o11839626",
+"t": "order",
+"tiles": [
+"これは",
+"オリジナルです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 11839626,
+"jp": "これはオリジナルです。",
+"kana": "これはオリジナルです。",
+"fr": "Ceci est l'original.",
+"id": "g1p11839626",
+"t": "particle",
+"before": "これ",
+"after": "オリジナルです。",
+"ans": "は",
+"opts": [
+"を",
+"の",
+"で"
+]
+},
+{
+"src": 2850571,
+"jp": "日本は今午前3時です。",
+"kana": "にっぽんはいまごぜんさんじです。",
+"fr": "Au Japon, il est maintenant trois heures du matin.",
+"id": "g1o2850571",
+"t": "order",
+"tiles": [
+"日本は",
+"今",
+"午前",
+"3時です"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2,
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 2850571,
+"jp": "日本は今午前3時です。",
+"kana": "にっぽんはいまごぜんさんじです。",
+"fr": "Au Japon, il est maintenant trois heures du matin.",
+"id": "g1p2850571",
+"t": "particle",
+"before": "日本",
+"after": "今午前3時です。",
+"ans": "は",
+"opts": [
+"に",
+"で",
+"を"
+]
+},
+{
+"src": 772444,
+"jp": "日本人はアジア人です。",
+"kana": "にほんじんはアジアじんです。",
+"fr": "Les Japonais sont des Asiatiques.",
+"id": "g1o772444",
+"t": "order",
+"tiles": [
+"日本人は",
+"アジア人です"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 772444,
+"jp": "日本人はアジア人です。",
+"kana": "にほんじんはアジアじんです。",
+"fr": "Les Japonais sont des Asiatiques.",
+"id": "g1p772444",
+"t": "particle",
+"before": "日本人",
+"after": "アジア人です。",
+"ans": "は",
+"opts": [
+"へ",
+"に",
+"を"
+]
+},
+{
+"src": 84669,
+"jp": "父はビジネスマンです。",
+"kana": "ちちはビジネスマンです。",
+"fr": "Mon père est un homme d'affaires.",
+"id": "g1o84669",
+"t": "order",
+"tiles": [
+"父は",
+"ビジネスマンです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 84669,
+"jp": "父はビジネスマンです。",
+"kana": "ちちはビジネスマンです。",
+"fr": "Mon père est un homme d'affaires.",
+"id": "g1p84669",
+"t": "particle",
+"before": "父",
+"after": "ビジネスマンです。",
+"ans": "は",
+"opts": [
+"と",
+"に",
+"で"
+]
+},
+{
+"src": 229481,
+"jp": "アンは小さな女の子です。",
+"kana": "アンはちいさなおんなのこです。",
+"fr": "Anne est une petite fille.",
+"id": "g1o229481",
+"t": "order",
+"tiles": [
+"アンは",
+"小さな",
+"女の子です"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 229481,
+"jp": "アンは小さな女の子です。",
+"kana": "アンはちいさなおんなのこです。",
+"fr": "Anne est une petite fille.",
+"id": "g1p229481",
+"t": "particle",
+"before": "アン",
+"after": "小さな女の子です。",
+"ans": "は",
+"opts": [
+"の",
+"に",
+"で"
+]
+},
+{
+"src": 234469,
+"jp": "あしたは一日中ひまです。",
+"kana": "あしたはいちにちじゅうひまです。",
+"fr": "Je suis libre toute la journée de demain.",
+"id": "g1o234469",
+"t": "order",
+"tiles": [
+"あしたは",
+"一日中",
+"ひまです"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 234469,
+"jp": "あしたは一日中ひまです。",
+"kana": "あしたはいちにちじゅうひまです。",
+"fr": "Je suis libre toute la journée de demain.",
+"id": "g1p234469",
+"t": "particle",
+"before": "あした",
+"after": "一日中ひまです。",
+"ans": "は",
+"opts": [
+"に",
+"を",
+"と"
+]
+},
+{
+"src": 3220797,
+"jp": "あなたはエンジニアです。",
+"kana": "あなたはエンジニアです。",
+"fr": "Tu es ingénieur.",
+"id": "g1o3220797",
+"t": "order",
+"tiles": [
+"あなたは",
+"エンジニアです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 3220797,
+"jp": "あなたはエンジニアです。",
+"kana": "あなたはエンジニアです。",
+"fr": "Tu es ingénieur.",
+"id": "g1p3220797",
+"t": "particle",
+"before": "あなた",
+"after": "エンジニアです。",
+"ans": "は",
+"opts": [
+"へ",
+"と",
+"で"
+]
+},
+{
+"src": 11021627,
+"jp": "今日はバレンタインデーです。",
+"kana": "きょうはバレンタインデーです。",
+"fr": "C'est la Saint-Valentin aujourd'hui.",
+"id": "g1o11021627",
+"t": "order",
+"tiles": [
+"今日は",
+"バレンタインデーです"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 11021627,
+"jp": "今日はバレンタインデーです。",
+"kana": "きょうはバレンタインデーです。",
+"fr": "C'est la Saint-Valentin aujourd'hui.",
+"id": "g1p11021627",
+"t": "particle",
+"before": "今日",
+"after": "バレンタインデーです。",
+"ans": "は",
+"opts": [
+"に",
+"と",
+"を"
+]
+},
+{
+"src": 225467,
+"jp": "クリスマスは１２月２５日です。",
+"kana": "クリスマスはじゅうにがつにじゅうごにちです。",
+"fr": "Noël est le 25 décembre.",
+"id": "g1o225467",
+"t": "order",
+"tiles": [
+"クリスマスは",
+"１２月２５日です"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 225467,
+"jp": "クリスマスは１２月２５日です。",
+"kana": "クリスマスはじゅうにがつにじゅうごにちです。",
+"fr": "Noël est le 25 décembre.",
+"id": "g1p225467",
+"t": "particle",
+"before": "クリスマス",
+"after": "１２月２５日です。",
+"ans": "は",
+"opts": [
+"を",
+"に",
+"へ"
+]
+}
+]
+},
+{
+"mark": "か",
+"title": "Poser une question",
+"sub": "か à la fin de la phrase",
+"rule": "Pour poser une question, on ajoute <b>か</b> à la fin de la phrase : 学生です devient 学生ですか, « êtes-vous étudiant ? ».\n\nL'ordre des mots ne change pas. La phrase se termine par 。 ou par ？ : on voit les deux.\n\nLes mots interrogatifs prennent la place de la réponse : これは<b>何</b>ですか, « qu'est-ce que c'est ? ».",
+"examples": [
+{
+"src": 172923,
+"jp": "今、何時ですか。",
+"kana": "いま、なんじですか。",
+"fr": "Il est quelle heure là ?"
+},
+{
+"src": 205604,
+"jp": "それは何ですか。",
+"kana": "それはなんですか。",
+"fr": "Qu'est-ce que c'est ?"
+},
+{
+"src": 2412106,
+"jp": "いま何時ですか？",
+"kana": "いまなんじですか？",
+"fr": "Quelle heure est-il ?"
+}
+],
+"cards": [
+{
+"src": 172923,
+"jp": "今、何時ですか。",
+"kana": "いま、なんじですか。",
+"fr": "Il est quelle heure là ?",
+"id": "g2o172923",
+"t": "order",
+"tiles": [
+"今、",
+"何時ですか"
+],
+"groups": [
+[
+0,
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 172923,
+"jp": "今、何時ですか。",
+"kana": "いま、なんじですか。",
+"fr": "Il est quelle heure là ?",
+"id": "g2p172923",
+"t": "particle",
+"before": "今、何時です",
+"after": "。",
+"ans": "か",
+"opts": [
+"を",
+"も",
+"に"
+]
+},
+{
+"src": 205604,
+"jp": "それは何ですか。",
+"kana": "それはなんですか。",
+"fr": "Qu'est-ce que c'est ?",
+"id": "g2o205604",
+"t": "order",
+"tiles": [
+"それは",
+"何ですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 205604,
+"jp": "それは何ですか。",
+"kana": "それはなんですか。",
+"fr": "Qu'est-ce que c'est ?",
+"id": "g2p205604",
+"t": "particle",
+"before": "それは何です",
+"after": "。",
+"ans": "か",
+"opts": [
+"に",
+"を",
+"へ"
+]
+},
+{
+"src": 2412106,
+"jp": "いま何時ですか？",
+"kana": "いまなんじですか？",
+"fr": "Quelle heure est-il ?",
+"id": "g2o2412106",
+"t": "order",
+"tiles": [
+"いま",
+"何時ですか"
+],
+"groups": [
+[
+0,
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 2412106,
+"jp": "いま何時ですか？",
+"kana": "いまなんじですか？",
+"fr": "Quelle heure est-il ?",
+"id": "g2p2412106",
+"t": "particle",
+"before": "いま何時です",
+"after": "？",
+"ans": "か",
+"opts": [
+"と",
+"も",
+"を"
+]
+},
+{
+"src": 80778,
+"jp": "名前は何ですか。",
+"kana": "なまえはなんですか。",
+"fr": "Quel est ton nom ?",
+"id": "g2o80778",
+"t": "order",
+"tiles": [
+"名前は",
+"何ですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 80778,
+"jp": "名前は何ですか。",
+"kana": "なまえはなんですか。",
+"fr": "Quel est ton nom ?",
+"id": "g2p80778",
+"t": "particle",
+"before": "名前は何です",
+"after": "。",
+"ans": "か",
+"opts": [
+"を",
+"と",
+"も"
+]
+},
+{
+"src": 12461960,
+"jp": "レジはどこですか？",
+"kana": "レジはどこですか？",
+"fr": "Où est la caisse ?",
+"id": "g2o12461960",
+"t": "order",
+"tiles": [
+"レジは",
+"どこですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 12461960,
+"jp": "レジはどこですか？",
+"kana": "レジはどこですか？",
+"fr": "Où est la caisse ?",
+"id": "g2p12461960",
+"t": "particle",
+"before": "レジはどこです",
+"after": "？",
+"ans": "か",
+"opts": [
+"で",
+"に",
+"は"
+]
+},
+{
+"src": 125116,
+"jp": "天気はどうですか。",
+"kana": "てんきはどうですか。",
+"fr": "Quel temps fait-il ?",
+"id": "g2o125116",
+"t": "order",
+"tiles": [
+"天気は",
+"どうですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 125116,
+"jp": "天気はどうですか。",
+"kana": "てんきはどうですか。",
+"fr": "Quel temps fait-il ?",
+"id": "g2p125116",
+"t": "particle",
+"before": "天気はどうです",
+"after": "。",
+"ans": "か",
+"opts": [
+"に",
+"で",
+"を"
+]
+},
+{
+"src": 171684,
+"jp": "今日は何日ですか。",
+"kana": "きょうはなんにちですか。",
+"fr": "Quelle est la date aujourd'hui ?",
+"id": "g2o171684",
+"t": "order",
+"tiles": [
+"今日は",
+"何日ですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 171684,
+"jp": "今日は何日ですか。",
+"kana": "きょうはなんにちですか。",
+"fr": "Quelle est la date aujourd'hui ?",
+"id": "g2p171684",
+"t": "particle",
+"before": "今日は何日です",
+"after": "。",
+"ans": "か",
+"opts": [
+"を",
+"に",
+"は"
+]
+},
+{
+"src": 199382,
+"jp": "どんな天気ですか。",
+"kana": "どんなてんきですか。",
+"fr": "Quel temps fait-il ?",
+"id": "g2o199382",
+"t": "order",
+"tiles": [
+"どんな",
+"天気ですか"
+],
+"groups": [
+[
+0,
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 199382,
+"jp": "どんな天気ですか。",
+"kana": "どんなてんきですか。",
+"fr": "Quel temps fait-il ?",
+"id": "g2p199382",
+"t": "particle",
+"before": "どんな天気です",
+"after": "。",
+"ans": "か",
+"opts": [
+"に",
+"も",
+"へ"
+]
+},
+{
+"src": 2852684,
+"jp": "これいくらですか？",
+"kana": "これいくらですか？",
+"fr": "C’est combien ?",
+"id": "g2o2852684",
+"t": "order",
+"tiles": [
+"これ",
+"いくらですか"
+],
+"groups": [
+[
+0,
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 2852684,
+"jp": "これいくらですか？",
+"kana": "これいくらですか？",
+"fr": "C’est combien ?",
+"id": "g2p2852684",
+"t": "particle",
+"before": "これいくらです",
+"after": "？",
+"ans": "か",
+"opts": [
+"へ",
+"は",
+"も"
+]
+},
+{
+"src": 4751207,
+"jp": "学校はどうですか？",
+"kana": "がっこうはどうですか？",
+"fr": "Comment ça se passe, à l'école ?",
+"id": "g2o4751207",
+"t": "order",
+"tiles": [
+"学校は",
+"どうですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 4751207,
+"jp": "学校はどうですか？",
+"kana": "がっこうはどうですか？",
+"fr": "Comment ça se passe, à l'école ?",
+"id": "g2p4751207",
+"t": "particle",
+"before": "学校はどうです",
+"after": "？",
+"ans": "か",
+"opts": [
+"と",
+"も",
+"に"
+]
+},
+{
+"src": 201726,
+"jp": "トイレはどこですか。",
+"kana": "トイレはどこですか。",
+"fr": "Où sont les toilettes ?",
+"id": "g2o201726",
+"t": "order",
+"tiles": [
+"トイレは",
+"どこですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 201726,
+"jp": "トイレはどこですか。",
+"kana": "トイレはどこですか。",
+"fr": "Où sont les toilettes ?",
+"id": "g2p201726",
+"t": "particle",
+"before": "トイレはどこです",
+"after": "。",
+"ans": "か",
+"opts": [
+"は",
+"に",
+"と"
+]
+},
+{
+"src": 5348327,
+"jp": "ホテルはどこですか。",
+"kana": "ホテルはどこですか。",
+"fr": "Où est l'hôtel ?",
+"id": "g2o5348327",
+"t": "order",
+"tiles": [
+"ホテルは",
+"どこですか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 5348327,
+"jp": "ホテルはどこですか。",
+"kana": "ホテルはどこですか。",
+"fr": "Où est l'hôtel ?",
+"id": "g2p5348327",
+"t": "particle",
+"before": "ホテルはどこです",
+"after": "。",
+"ans": "か",
+"opts": [
+"も",
+"に",
+"で"
+]
+}
+]
+},
+{
+"mark": "の",
+"title": "A の B",
+"sub": "Relier deux noms",
+"rule": "<b>A の B</b> veut dire « le B de A » : A précise B. 私の本, « mon livre » ; 日本の車, « une voiture japonaise ».\n\nL'ordre est l'inverse du français : le nom principal vient en dernier.\n\nSeul à la fin, の remplace un nom déjà connu : 私のです, « c'est le mien ».",
+"examples": [
+{
+"src": 171857,
+"jp": "今日の天気はどうですか。",
+"kana": "きょうのてんきはどうですか。",
+"fr": "Quel temps fait-il aujourd'hui ?"
+},
+{
+"src": 218661,
+"jp": "これはあなたの本ですか？",
+"kana": "これはあなたのほんですか？",
+"fr": "Est-ce que c'est ton livre ?"
+},
+{
+"src": 8584105,
+"jp": "トムのお母さんはカナダ人です。",
+"kana": "トムのおかあさんはカナダじんです。",
+"fr": "La mère de Tom est canadienne."
+}
+],
+"cards": [
+{
+"src": 171857,
+"jp": "今日の天気はどうですか。",
+"kana": "きょうのてんきはどうですか。",
+"fr": "Quel temps fait-il aujourd'hui ?",
+"id": "g3o171857",
+"t": "order",
+"tiles": [
+"今日の",
+"天気は",
+"どうですか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 171857,
+"jp": "今日の天気はどうですか。",
+"kana": "きょうのてんきはどうですか。",
+"fr": "Quel temps fait-il aujourd'hui ?",
+"id": "g3p171857",
+"t": "particle",
+"before": "今日",
+"after": "天気はどうですか。",
+"ans": "の",
+"opts": [
+"も",
+"で",
+"に"
+]
+},
+{
+"src": 218661,
+"jp": "これはあなたの本ですか？",
+"kana": "これはあなたのほんですか？",
+"fr": "Est-ce que c'est ton livre ?",
+"id": "g3o218661",
+"t": "order",
+"tiles": [
+"これは",
+"あなたの",
+"本ですか"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+]
+],
+"punct": "？"
+},
+{
+"src": 218661,
+"jp": "これはあなたの本ですか？",
+"kana": "これはあなたのほんですか？",
+"fr": "Est-ce que c'est ton livre ?",
+"id": "g3p218661",
+"t": "particle",
+"before": "これはあなた",
+"after": "本ですか？",
+"ans": "の",
+"opts": [
+"と",
+"も",
+"へ"
+]
+},
+{
+"src": 8584105,
+"jp": "トムのお母さんはカナダ人です。",
+"kana": "トムのおかあさんはカナダじんです。",
+"fr": "La mère de Tom est canadienne.",
+"id": "g3o8584105",
+"t": "order",
+"tiles": [
+"トムの",
+"お母さんは",
+"カナダ人です"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 8584105,
+"jp": "トムのお母さんはカナダ人です。",
+"kana": "トムのおかあさんはカナダじんです。",
+"fr": "La mère de Tom est canadienne.",
+"id": "g3p8584105",
+"t": "particle",
+"before": "トム",
+"after": "お母さんはカナダ人です。",
+"ans": "の",
+"opts": [
+"で",
+"も",
+"へ"
+]
+},
+{
+"src": 146274,
+"jp": "上りのエスカレーターはどこですか？",
+"kana": "のぼりのエスカレーターはどこですか？",
+"fr": "Où est l'escalator ?",
+"id": "g3o146274",
+"t": "order",
+"tiles": [
+"上りの",
+"エスカレーターは",
+"どこですか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "？"
+},
+{
+"src": 146274,
+"jp": "上りのエスカレーターはどこですか？",
+"kana": "のぼりのエスカレーターはどこですか？",
+"fr": "Où est l'escalator ?",
+"id": "g3p146274",
+"t": "particle",
+"before": "上り",
+"after": "エスカレーターはどこですか？",
+"ans": "の",
+"opts": [
+"は",
+"へ",
+"に"
+]
+},
+{
+"src": 198724,
+"jp": "ニューヨークのお天気はどうですか。",
+"kana": "ニューヨークのおてんきはどうですか。",
+"fr": "Quel temps fait-il à New York ?",
+"id": "g3o198724",
+"t": "order",
+"tiles": [
+"ニューヨークの",
+"お天気は",
+"どうですか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 198724,
+"jp": "ニューヨークのお天気はどうですか。",
+"kana": "ニューヨークのおてんきはどうですか。",
+"fr": "Quel temps fait-il à New York ?",
+"id": "g3p198724",
+"t": "particle",
+"before": "ニューヨーク",
+"after": "お天気はどうですか。",
+"ans": "の",
+"opts": [
+"と",
+"は",
+"で"
+]
+},
+{
+"src": 4975924,
+"jp": "そのレストランの名前はなんですか？",
+"kana": "そのレストランのなまえはなんですか？",
+"fr": "Quel est le nom du restaurant ?",
+"id": "g3o4975924",
+"t": "order",
+"tiles": [
+"その",
+"レストランの",
+"名前は",
+"なんですか"
+],
+"groups": [
+[
+0,
+1,
+2
+],
+[
+3
+]
+],
+"punct": "？"
+},
+{
+"src": 4975924,
+"jp": "そのレストランの名前はなんですか？",
+"kana": "そのレストランのなまえはなんですか？",
+"fr": "Quel est le nom du restaurant ?",
+"id": "g3p4975924",
+"t": "particle",
+"before": "そのレストラン",
+"after": "名前はなんですか？",
+"ans": "の",
+"opts": [
+"と",
+"に",
+"が"
+]
+},
+{
+"src": 8635739,
+"jp": "これらのおもちゃはとても人気です。",
+"kana": "これらのおもちゃはとてもにんきです。",
+"fr": "Ces jouets sont très populaires.",
+"id": "g3o8635739",
+"t": "order",
+"tiles": [
+"これらの",
+"おもちゃは",
+"とても",
+"人気です"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+],
+[
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 8635739,
+"jp": "これらのおもちゃはとても人気です。",
+"kana": "これらのおもちゃはとてもにんきです。",
+"fr": "Ces jouets sont très populaires.",
+"id": "g3p8635739",
+"t": "particle",
+"before": "これら",
+"after": "おもちゃはとても人気です。",
+"ans": "の",
+"opts": [
+"は",
+"が",
+"も"
+]
+}
+]
+},
+{
+"mark": "を",
+"title": "を et le verbe en -ます",
+"sub": "Ce sur quoi porte l'action",
+"rule": "<b>を</b> marque ce sur quoi porte l'action : 水を飲みます, « je bois de l'eau ». Il se prononce « o ».\n\nLe verbe vient toujours à la fin de la phrase. Sa forme polie se termine par <b>-ます</b> : 飲みます, 食べます, 見ます.\n\nLe sujet disparaît souvent quand on le devine : 水を飲みます suffit pour « je bois de l'eau ».",
+"examples": [
+{
+"src": 8555401,
+"jp": "日本語を話します。",
+"kana": "にほんごをはなします。",
+"fr": "Je parle le japonais."
+},
+{
+"src": 11594632,
+"jp": "毎日パンを食べます。",
+"kana": "まいにちパンをたべます。",
+"fr": "Je mange du pain tous les jours."
+},
+{
+"src": 228861,
+"jp": "いつテニスをしますか。",
+"kana": "いつテニスをしますか。",
+"fr": "Quand jouez-vous au tennis ?"
+}
+],
+"cards": [
+{
+"src": 8555401,
+"jp": "日本語を話します。",
+"kana": "にほんごをはなします。",
+"fr": "Je parle le japonais.",
+"id": "g4o8555401",
+"t": "order",
+"tiles": [
+"日本語を",
+"話します"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 8555401,
+"jp": "日本語を話します。",
+"kana": "にほんごをはなします。",
+"fr": "Je parle le japonais.",
+"id": "g4p8555401",
+"t": "particle",
+"before": "日本語",
+"after": "話します。",
+"ans": "を",
+"opts": [
+"が",
+"へ",
+"に"
+]
+},
+{
+"src": 11594632,
+"jp": "毎日パンを食べます。",
+"kana": "まいにちパンをたべます。",
+"fr": "Je mange du pain tous les jours.",
+"id": "g4o11594632",
+"t": "order",
+"tiles": [
+"毎日",
+"パンを",
+"食べます"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 11594632,
+"jp": "毎日パンを食べます。",
+"kana": "まいにちパンをたべます。",
+"fr": "Je mange du pain tous les jours.",
+"id": "g4p11594632",
+"t": "particle",
+"before": "毎日パン",
+"after": "食べます。",
+"ans": "を",
+"opts": [
+"に",
+"の",
+"で"
+]
+},
+{
+"src": 228861,
+"jp": "いつテニスをしますか。",
+"kana": "いつテニスをしますか。",
+"fr": "Quand jouez-vous au tennis ?",
+"id": "g4o228861",
+"t": "order",
+"tiles": [
+"いつ",
+"テニスを",
+"しますか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 228861,
+"jp": "いつテニスをしますか。",
+"kana": "いつテニスをしますか。",
+"fr": "Quand jouez-vous au tennis ?",
+"id": "g4p228861",
+"t": "particle",
+"before": "いつテニス",
+"after": "しますか。",
+"ans": "を",
+"opts": [
+"で",
+"と",
+"も"
+]
+},
+{
+"src": 8654620,
+"jp": "リスはドングリを食べます。",
+"kana": "リスはドングリをたべます。",
+"fr": "Les écureuils mangent des glands.",
+"id": "g4o8654620",
+"t": "order",
+"tiles": [
+"リスは",
+"ドングリを",
+"食べます"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 8654620,
+"jp": "リスはドングリを食べます。",
+"kana": "リスはドングリをたべます。",
+"fr": "Les écureuils mangent des glands.",
+"id": "g4p8654620",
+"t": "particle",
+"before": "リスはドングリ",
+"after": "食べます。",
+"ans": "を",
+"opts": [
+"で",
+"と",
+"が"
+]
+},
+{
+"src": 232681,
+"jp": "あなたはサッカーをしますか。",
+"kana": "あなたはサッカーをしますか。",
+"fr": "Joues-tu au foot ?",
+"id": "g4o232681",
+"t": "order",
+"tiles": [
+"あなたは",
+"サッカーを",
+"しますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 232681,
+"jp": "あなたはサッカーをしますか。",
+"kana": "あなたはサッカーをしますか。",
+"fr": "Joues-tu au foot ?",
+"id": "g4p232681",
+"t": "particle",
+"before": "あなたはサッカー",
+"after": "しますか。",
+"ans": "を",
+"opts": [
+"の",
+"と",
+"で"
+]
+},
+{
+"src": 2744671,
+"jp": "トムはフランス語をすらすら話します。",
+"kana": "トムはフランスごをすらすらはなします。",
+"fr": "Tom parle couramment français.",
+"id": "g4o2744671",
+"t": "order",
+"tiles": [
+"トムは",
+"フランス語を",
+"すらすら",
+"話します"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2,
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 2744671,
+"jp": "トムはフランス語をすらすら話します。",
+"kana": "トムはフランスごをすらすらはなします。",
+"fr": "Tom parle couramment français.",
+"id": "g4p2744671",
+"t": "particle",
+"before": "トムはフランス語",
+"after": "すらすら話します。",
+"ans": "を",
+"opts": [
+"も",
+"の",
+"は"
+]
+}
+]
+},
+{
+"mark": "に",
+"title": "に : où l'on va, quand",
+"sub": "Destination et moment",
+"rule": "<b>に</b> indique la destination : 学校に行きます, « je vais à l'école ». On voit aussi <b>へ</b>, prononcé « e », dans le même sens.\n\nに marque aussi un moment précis : 三時に, « à trois heures » ; 日曜日に, « dimanche ». Pas de に avec les moments relatifs comme 今日 (aujourd'hui) ou 毎日 (chaque jour).\n\nAvec <b>あります</b> (pour les objets) et <b>います</b> (pour les êtres vivants), に indique où se trouve quelque chose : パリはフランスにあります, « Paris est en France ».",
+"examples": [
+{
+"src": 5319,
+"jp": "どこにいますか？",
+"kana": "どこにいますか？",
+"fr": "Où es-tu ?"
+},
+{
+"src": 5320,
+"jp": "どこに行きますか？",
+"kana": "どこにいきますか？",
+"fr": "Où vas-tu ?"
+},
+{
+"src": 82855,
+"jp": "母は毎日うちにいます。",
+"kana": "はははまいにちうちにいます。",
+"fr": "Ma mère est tous les jours à la maison."
+}
+],
+"cards": [
+{
+"src": 5319,
+"jp": "どこにいますか？",
+"kana": "どこにいますか？",
+"fr": "Où es-tu ?",
+"id": "g5o5319",
+"t": "order",
+"tiles": [
+"どこに",
+"いますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 5319,
+"jp": "どこにいますか？",
+"kana": "どこにいますか？",
+"fr": "Où es-tu ?",
+"id": "g5p5319",
+"t": "particle",
+"before": "どこ",
+"after": "いますか？",
+"ans": "に",
+"opts": [
+"と",
+"は",
+"も"
+]
+},
+{
+"src": 5320,
+"jp": "どこに行きますか？",
+"kana": "どこにいきますか？",
+"fr": "Où vas-tu ?",
+"id": "g5o5320",
+"t": "order",
+"tiles": [
+"どこに",
+"行きますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "？"
+},
+{
+"src": 5320,
+"jp": "どこに行きますか？",
+"kana": "どこにいきますか？",
+"fr": "Où vas-tu ?",
+"id": "g5p5320",
+"t": "particle",
+"before": "どこ",
+"after": "行きますか？",
+"ans": "に",
+"opts": [
+"の",
+"で",
+"と"
+]
+},
+{
+"src": 82855,
+"jp": "母は毎日うちにいます。",
+"kana": "はははまいにちうちにいます。",
+"fr": "Ma mère est tous les jours à la maison.",
+"id": "g5o82855",
+"t": "order",
+"tiles": [
+"母は",
+"毎日",
+"うちに",
+"います"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+],
+[
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 82855,
+"jp": "母は毎日うちにいます。",
+"kana": "はははまいにちうちにいます。",
+"fr": "Ma mère est tous les jours à la maison.",
+"id": "g5p82855",
+"t": "particle",
+"before": "母は毎日うち",
+"after": "います。",
+"ans": "に",
+"opts": [
+"と",
+"を",
+"が"
+]
+},
+{
+"src": 197840,
+"jp": "パリはどこにありますか。",
+"kana": "パリはどこにありますか。",
+"fr": "Où est Paris ?",
+"id": "g5o197840",
+"t": "order",
+"tiles": [
+"パリは",
+"どこに",
+"ありますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 197840,
+"jp": "パリはどこにありますか。",
+"kana": "パリはどこにありますか。",
+"fr": "Où est Paris ?",
+"id": "g5p197840",
+"t": "particle",
+"before": "パリはどこ",
+"after": "ありますか。",
+"ans": "に",
+"opts": [
+"の",
+"と",
+"で"
+]
+},
+{
+"src": 10513258,
+"jp": "パリはフランスにあります。",
+"kana": "パリはフランスにあります。",
+"fr": "Paris est en France.",
+"id": "g5o10513258",
+"t": "order",
+"tiles": [
+"パリは",
+"フランスに",
+"あります"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 10513258,
+"jp": "パリはフランスにあります。",
+"kana": "パリはフランスにあります。",
+"fr": "Paris est en France.",
+"id": "g5p10513258",
+"t": "particle",
+"before": "パリはフランス",
+"after": "あります。",
+"ans": "に",
+"opts": [
+"は",
+"の",
+"と"
+]
+},
+{
+"src": 10587977,
+"jp": "トイレはどこにありますか。",
+"kana": "トイレはどこにありますか。",
+"fr": "Où sont les toilettes ?",
+"id": "g5o10587977",
+"t": "order",
+"tiles": [
+"トイレは",
+"どこに",
+"ありますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 10587977,
+"jp": "トイレはどこにありますか。",
+"kana": "トイレはどこにありますか。",
+"fr": "Où sont les toilettes ?",
+"id": "g5p10587977",
+"t": "particle",
+"before": "トイレはどこ",
+"after": "ありますか。",
+"ans": "に",
+"opts": [
+"の",
+"を",
+"は"
+]
+},
+{
+"src": 122411,
+"jp": "日本は東アジアにあります。",
+"kana": "にほんはひがしアジアにあります。",
+"fr": "Le Japon est en Asie orientale.",
+"id": "g5o122411",
+"t": "order",
+"tiles": [
+"日本は",
+"東アジアに",
+"あります"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 122411,
+"jp": "日本は東アジアにあります。",
+"kana": "にほんはひがしアジアにあります。",
+"fr": "Le Japon est en Asie orientale.",
+"id": "g5p122411",
+"t": "particle",
+"before": "日本は東アジア",
+"after": "あります。",
+"ans": "に",
+"opts": [
+"と",
+"を",
+"の"
+]
+},
+{
+"src": 172471,
+"jp": "今月いっぱいここにいます。",
+"kana": "こんげついっぱいここにいます。",
+"fr": "Je serai là tout le mois.",
+"id": "g5o172471",
+"t": "order",
+"tiles": [
+"今月",
+"いっぱい",
+"ここに",
+"います"
+],
+"groups": [
+[
+0,
+1,
+2
+],
+[
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 172471,
+"jp": "今月いっぱいここにいます。",
+"kana": "こんげついっぱいここにいます。",
+"fr": "Je serai là tout le mois.",
+"id": "g5p172471",
+"t": "particle",
+"before": "今月いっぱいここ",
+"after": "います。",
+"ans": "に",
+"opts": [
+"と",
+"を",
+"も"
+]
+},
+{
+"src": 201727,
+"jp": "トイレはあちらにあります。",
+"kana": "トイレはあちらにあります。",
+"fr": "Les toilettes sont là-bas.",
+"id": "g5o201727",
+"t": "order",
+"tiles": [
+"トイレは",
+"あちらに",
+"あります"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 201727,
+"jp": "トイレはあちらにあります。",
+"kana": "トイレはあちらにあります。",
+"fr": "Les toilettes sont là-bas.",
+"id": "g5p201727",
+"t": "particle",
+"before": "トイレはあちら",
+"after": "あります。",
+"ans": "に",
+"opts": [
+"は",
+"で",
+"と"
+]
+},
+{
+"src": 878467,
+"jp": "レストランはどこにありますか？",
+"kana": "レストランはどこにありますか？",
+"fr": "Où y a-t-il un restaurant ?",
+"id": "g5o878467",
+"t": "order",
+"tiles": [
+"レストランは",
+"どこに",
+"ありますか"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "？"
+},
+{
+"src": 878467,
+"jp": "レストランはどこにありますか？",
+"kana": "レストランはどこにありますか？",
+"fr": "Où y a-t-il un restaurant ?",
+"id": "g5p878467",
+"t": "particle",
+"before": "レストランはどこ",
+"after": "ありますか？",
+"ans": "に",
+"opts": [
+"が",
+"は",
+"を"
+]
+},
+{
+"src": 233591,
+"jp": "あなたのお父さんはどこにいますか。",
+"kana": "あなたのおとうさんはどこにいますか。",
+"fr": "Où est ton père ?",
+"id": "g5o233591",
+"t": "order",
+"tiles": [
+"あなたの",
+"お父さんは",
+"どこに",
+"いますか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2
+],
+[
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 233591,
+"jp": "あなたのお父さんはどこにいますか。",
+"kana": "あなたのおとうさんはどこにいますか。",
+"fr": "Où est ton père ?",
+"id": "g5p233591",
+"t": "particle",
+"before": "あなたのお父さんはどこ",
+"after": "いますか。",
+"ans": "に",
+"opts": [
+"も",
+"で",
+"の"
+]
+},
+{
+"src": 8571001,
+"jp": "トムはメアリーのすぐ後ろにいます。",
+"kana": "トムはメアリーのすぐうしろにいます。",
+"fr": "Tom est juste derrière Mary.",
+"id": "g5o8571001",
+"t": "order",
+"tiles": [
+"トムは",
+"メアリーの",
+"すぐ",
+"後ろに",
+"います"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2,
+3
+],
+[
+4
+]
+],
+"punct": "。"
+},
+{
+"src": 8571001,
+"jp": "トムはメアリーのすぐ後ろにいます。",
+"kana": "トムはメアリーのすぐうしろにいます。",
+"fr": "Tom est juste derrière Mary.",
+"id": "g5p8571001",
+"t": "particle",
+"before": "トムはメアリーのすぐ後ろ",
+"after": "います。",
+"ans": "に",
+"opts": [
+"が",
+"と",
+"も"
+]
+}
+]
+},
+{
+"mark": "ません",
+"title": "Négatif et passé",
+"sub": "-ません, -ました, -ませんでした",
+"rule": "Le verbe en -ます change de fin :\n\n<b>-ます</b> : présent ou futur. 行きます, « je vais, j'irai ».\n<b>-ません</b> : négatif. 行きません, « je ne vais pas ».\n<b>-ました</b> : passé. 行きました, « je suis allé ».\n<b>-ませんでした</b> : passé négatif. 行きませんでした, « je ne suis pas allé ».\n\nLe japonais n'a que deux temps : le passé, et un présent qui sert aussi de futur.",
+"examples": [
+{
+"src": 197293,
+"jp": "ビルは日本にいました。",
+"kana": "ビルはにっぽんにいました。",
+"fr": "Bill était au Japon."
+},
+{
+"src": 4141464,
+"jp": "スーパーに行きました。",
+"kana": "スーパーにいきました。",
+"fr": "Je suis allé au supermarché."
+},
+{
+"src": 10899809,
+"jp": "三年前この国へ来ました。",
+"kana": "さんねんまえこのくにへきました。",
+"fr": "Je suis venu dans ce pays il y a trois ans."
+}
+],
+"cards": [
+{
+"src": 197293,
+"jp": "ビルは日本にいました。",
+"kana": "ビルはにっぽんにいました。",
+"fr": "Bill était au Japon.",
+"id": "g6o197293",
+"t": "order",
+"tiles": [
+"ビルは",
+"日本に",
+"いました"
+],
+"groups": [
+[
+0
+],
+[
+1
+],
+[
+2
+]
+],
+"punct": "。"
+},
+{
+"src": 4141464,
+"jp": "スーパーに行きました。",
+"kana": "スーパーにいきました。",
+"fr": "Je suis allé au supermarché.",
+"id": "g6o4141464",
+"t": "order",
+"tiles": [
+"スーパーに",
+"行きました"
+],
+"groups": [
+[
+0
+],
+[
+1
+]
+],
+"punct": "。"
+},
+{
+"src": 10899809,
+"jp": "三年前この国へ来ました。",
+"kana": "さんねんまえこのくにへきました。",
+"fr": "Je suis venu dans ce pays il y a trois ans.",
+"id": "g6o10899809",
+"t": "order",
+"tiles": [
+"三年前",
+"この",
+"国へ",
+"来ました"
+],
+"groups": [
+[
+0,
+1,
+2
+],
+[
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 177824,
+"jp": "この本はもう読みましたか。",
+"kana": "このほんはもうよみましたか。",
+"fr": "As-tu déjà lu ce livre ?",
+"id": "g6o177824",
+"t": "order",
+"tiles": [
+"この",
+"本は",
+"もう",
+"読みましたか"
+],
+"groups": [
+[
+0,
+1
+],
+[
+2,
+3
+]
+],
+"punct": "。"
+},
+{
+"src": 865768,
+"jp": "あなたは今日、何をしましたか？",
+"kana": "あなたはきょう、なにをしましたか？",
+"fr": "Qu'as-tu fait aujourd'hui ?",
+"id": "g6o865768",
+"t": "order",
+"tiles": [
+"あなたは",
+"今日、",
+"何を",
+"しましたか"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+],
+[
+3
+]
+],
+"punct": "？"
+},
+{
+"src": 2232977,
+"jp": "フランス語はさっぱりできません。",
+"kana": "フランスごはさっぱりできません。",
+"fr": "Je ne parle pas français du tout.",
+"id": "g6o2232977",
+"t": "order",
+"tiles": [
+"フランス語は",
+"さっぱり",
+"できません"
+],
+"groups": [
+[
+0
+],
+[
+1,
+2
+]
+],
+"punct": "。"
+},
+{
+"id": "g6f行く1",
+"t": "form",
+"verb": "行く",
+"fr": "aller",
+"forms": [
+[
+"行きます",
+"いきます"
+],
+[
+"行きません",
+"いきません"
+],
+[
+"行きました",
+"いきました"
+],
+[
+"行きませんでした",
+"いきませんでした"
+]
+],
+"target": 1,
+"kana": "いく"
+},
+{
+"id": "g6f来る1",
+"t": "form",
+"verb": "来る",
+"fr": "venir",
+"forms": [
+[
+"来ます",
+"きます"
+],
+[
+"来ません",
+"きません"
+],
+[
+"来ました",
+"きました"
+],
+[
+"来ませんでした",
+"きませんでした"
+]
+],
+"target": 1,
+"kana": "くる"
+},
+{
+"id": "g6f見る3",
+"t": "form",
+"verb": "見る",
+"fr": "voir, regarder",
+"forms": [
+[
+"見ます",
+"みます"
+],
+[
+"見ません",
+"みません"
+],
+[
+"見ました",
+"みました"
+],
+[
+"見ませんでした",
+"みませんでした"
+]
+],
+"target": 3,
+"kana": "みる"
+},
+{
+"id": "g6f食べる1",
+"t": "form",
+"verb": "食べる",
+"fr": "manger",
+"forms": [
+[
+"食べます",
+"たべます"
+],
+[
+"食べません",
+"たべません"
+],
+[
+"食べました",
+"たべました"
+],
+[
+"食べませんでした",
+"たべませんでした"
+]
+],
+"target": 1,
+"kana": "たべる"
+},
+{
+"id": "g6f書く2",
+"t": "form",
+"verb": "書く",
+"fr": "écrire",
+"forms": [
+[
+"書きます",
+"かきます"
+],
+[
+"書きません",
+"かきません"
+],
+[
+"書きました",
+"かきました"
+],
+[
+"書きませんでした",
+"かきませんでした"
+]
+],
+"target": 2,
+"kana": "かく"
+},
+{
+"id": "g6f読む2",
+"t": "form",
+"verb": "読む",
+"fr": "lire",
+"forms": [
+[
+"読みます",
+"よみます"
+],
+[
+"読みません",
+"よみません"
+],
+[
+"読みました",
+"よみました"
+],
+[
+"読みませんでした",
+"よみませんでした"
+]
+],
+"target": 2,
+"kana": "よむ"
+},
+{
+"id": "g6f聞く1",
+"t": "form",
+"verb": "聞く",
+"fr": "écouter, demander",
+"forms": [
+[
+"聞きます",
+"ききます"
+],
+[
+"聞きません",
+"ききません"
+],
+[
+"聞きました",
+"ききました"
+],
+[
+"聞きませんでした",
+"ききませんでした"
+]
+],
+"target": 1,
+"kana": "きく"
+},
+{
+"id": "g6f話す1",
+"t": "form",
+"verb": "話す",
+"fr": "parler",
+"forms": [
+[
+"話します",
+"はなします"
+],
+[
+"話しません",
+"はなしません"
+],
+[
+"話しました",
+"はなしました"
+],
+[
+"話しませんでした",
+"はなしませんでした"
+]
+],
+"target": 1,
+"kana": "はなす"
+},
+{
+"id": "g6f休む3",
+"t": "form",
+"verb": "休む",
+"fr": "se reposer",
+"forms": [
+[
+"休みます",
+"やすみます"
+],
+[
+"休みません",
+"やすみません"
+],
+[
+"休みました",
+"やすみました"
+],
+[
+"休みませんでした",
+"やすみませんでした"
+]
+],
+"target": 3,
+"kana": "やすむ"
+},
+{
+"id": "g6f出る3",
+"t": "form",
+"verb": "出る",
+"fr": "sortir",
+"forms": [
+[
+"出ます",
+"でます"
+],
+[
+"出ません",
+"でません"
+],
+[
+"出ました",
+"でました"
+],
+[
+"出ませんでした",
+"でませんでした"
+]
+],
+"target": 3,
+"kana": "でる"
+},
+{
+"id": "g6f入る1",
+"t": "form",
+"verb": "入る",
+"fr": "entrer",
+"forms": [
+[
+"入ります",
+"はいります"
+],
+[
+"入りません",
+"はいりません"
+],
+[
+"入りました",
+"はいりました"
+],
+[
+"入りませんでした",
+"はいりませんでした"
+]
+],
+"target": 1,
+"kana": "はいる"
+},
+{
+"id": "g6fする3",
+"t": "form",
+"verb": "する",
+"fr": "faire",
+"forms": [
+[
+"します",
+"します"
+],
+[
+"しません",
+"しません"
+],
+[
+"しました",
+"しました"
+],
+[
+"しませんでした",
+"しませんでした"
+]
+],
+"target": 3,
+"kana": "する"
+},
+{
+"id": "g6fある2",
+"t": "form",
+"verb": "ある",
+"fr": "y avoir (objet)",
+"forms": [
+[
+"あります",
+"あります"
+],
+[
+"ありません",
+"ありません"
+],
+[
+"ありました",
+"ありました"
+],
+[
+"ありませんでした",
+"ありませんでした"
+]
+],
+"target": 2,
+"kana": "ある"
+},
+{
+"id": "g6fいる1",
+"t": "form",
+"verb": "いる",
+"fr": "y avoir (être vivant)",
+"forms": [
+[
+"います",
+"います"
+],
+[
+"いません",
+"いません"
+],
+[
+"いました",
+"いました"
+],
+[
+"いませんでした",
+"いませんでした"
+]
+],
+"target": 1,
+"kana": "いる"
+}
+]
+}
+]
+}
