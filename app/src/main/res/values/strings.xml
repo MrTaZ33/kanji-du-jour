@@ -125,6 +125,7 @@
     <string name="quiz_progress_fmt">%1$d %% · %2$d/%3$d</string>
     <string name="quiz_progress_desc">%1$s : %2$d %% connus, %3$d sur %4$d</string>
     <string name="quiz_progress_stamp">Tout est connu</string>
+    <string name="quiz_stamp_help"><b>合格</b> (gōkaku) : « réussi, admis ». C\'est le tampon rouge des résultats d\'examen au Japon.\n\nIl reste pâle tant que tout le groupe n\'est pas connu. Il devient rouge quand tous ses caractères sont connus, c\'est-à-dire réussis en révision à au moins une semaine d\'intervalle.</string>
     <string name="quiz_progress_stamp_todo">Tampon 合格 pas encore obtenu</string>
     <string name="quiz_progress_help">Le pourcentage compte les caractères connus : réussis à une révision espacée d\'au moins une semaine. Le tampon 合格, pâle au début, devient rouge quand tout le groupe est connu.</string>
     <string name="quiz_progress_help_kanji">Le pourcentage compte les kanji connus de tout le niveau : réussis à une révision espacée d\'au moins une semaine. La grille montre les kanji déjà vus. Le tampon 合格, pâle au début, devient rouge quand tout le niveau est connu.</string>

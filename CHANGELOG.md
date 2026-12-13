@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.32.4
+- Tampon 合格 des quiz : un appui affiche sa signification (« réussi, admis ») et quand il devient rouge.
+
 ## 2.32.3
 - Tampon N5 de la fiche kanji : le fond rouge plein revient (depuis la 2.30, le texte blanc était sur un simple contour).
 - Tampons unifiés : 合格 dans les quiz et tampons des leçons utilisent le même rouge que le tampon N5. 合格 s'affiche maintenant toujours, pâle, puis en rouge quand tout le groupe est connu.
