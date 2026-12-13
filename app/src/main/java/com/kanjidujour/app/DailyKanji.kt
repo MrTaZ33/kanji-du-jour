@@ -22,6 +22,7 @@ object DailyKanji {
     private const val KEY_TODAY = "today"
     private const val KEY_HISTORY = "history"
     private const val MAX_HISTORY = 2000
+    private const val KEY_REPAIRED = "history_repaired"
 
     private fun prefs(ctx: Context) = ctx.getSharedPreferences(PREFS, Context.MODE_PRIVATE)
 
@@ -36,6 +37,7 @@ object DailyKanji {
     /** Today's kanji, picking a new one if the day changed. */
     @Synchronized
     fun today(ctx: Context): Kanji {
+        repairHistory(ctx)
         val p = prefs(ctx)
         val todayStr = LocalDate.now().toString()
         val stored = p.getString(KEY_TODAY, null)?.let { KanjiData.find(ctx, it) }
@@ -72,6 +74,30 @@ object DailyKanji {
             .putString(KEY_HISTORY, encode(history.take(MAX_HISTORY)))
             .apply()
         return k
+    }
+
+    /**
+     * Before 2.13, changing the levels picked a new kanji of the day and replaced the day's history entry:
+     * the kanji shown first that day (一 for some users) counted in the level's position but was lost from
+     * the history, so from the "kanji vus" and the kanji quiz. Once: each kanji before a level's position
+     * missing from the history is put back, just before the next kanji of its level, dated the day before it.
+     */
+    private fun repairHistory(ctx: Context) {
+        val p = prefs(ctx)
+        if (p.getBoolean(KEY_REPAIRED, false)) return
+        val history = history(ctx).toMutableList()  // newest first
+        for (lvl in 1..5) {
+            val list = KanjiData.byLevel(ctx, lvl)
+            for (i in (0 until minOf(position(ctx, lvl), list.size)).reversed()) {
+                if (history.any { it.kanji == list[i].k }) continue
+                val next = list.getOrNull(i + 1)?.let { n -> history.indexOfFirst { it.kanji == n.k } } ?: -1
+                val at = if (next >= 0) next + 1 else history.size
+                val anchor = history.getOrNull(if (next >= 0) next else history.lastIndex)
+                val date = anchor?.let { LocalDate.parse(it.date).minusDays(1).toString() } ?: LocalDate.now().toString()
+                history.add(at, HistoryEntry(date, list[i].k))
+            }
+        }
+        p.edit().putString(KEY_HISTORY, encode(history.take(MAX_HISTORY))).putBoolean(KEY_REPAIRED, true).apply()
     }
 
     fun history(ctx: Context): List<HistoryEntry> {
