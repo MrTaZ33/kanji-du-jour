@@ -82,8 +82,8 @@ object Groups {
     fun showRadical(activity: AppCompatActivity, g: Group) = show(activity,
         activity.getString(R.string.radical_title, g.form, g.label), activity.getString(R.string.radical_intro, g.label), g)
 
-    fun showFamily(activity: AppCompatActivity, g: Group) = show(activity,
-        activity.getString(R.string.family_title, g.form, g.label), activity.getString(R.string.family_intro, g.form, g.label), g)
+    fun showFamily(activity: AppCompatActivity, g: Group) = Path.markFamilyOpened(activity, g).also { show(activity,
+        activity.getString(R.string.family_title, g.form, g.label), activity.getString(R.string.family_intro, g.form, g.label), g) }
 }
 
 /** Builds the pages of activity_page.xml. */
@@ -102,20 +102,38 @@ fun LinearLayout.para(html: CharSequence, topDp: Int = 8) = TextView(context).ap
     setPadding(0, (topDp * resources.displayMetrics.density).toInt(), 0, 0)
 }.also { addView(it) }
 
-/** A tappable card row (layout/item_lesson.xml). */
-fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, done: Boolean = false, onClick: () -> Unit): View =
+/**
+ * A tappable card row (layout/item_lesson.xml). [stamp]: 0 none, 1 read (outline), 2 done (vermillion),
+ * 3 mastered (green check). A [locked] row is faded, with a padlock.
+ */
+fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp: Int = 0, locked: Boolean = false, onClick: () -> Unit): View =
     View.inflate(context, R.layout.item_lesson, null).apply {
         findViewById<TextView>(R.id.l_mark).text = mark
         findViewById<TextView>(R.id.l_title).text = title
         findViewById<TextView>(R.id.l_sub).apply { text = sub; visibility = if (sub.isEmpty()) View.GONE else View.VISIBLE }
-        findViewById<View>(R.id.l_done).visibility = if (done) View.VISIBLE else View.GONE
+        findViewById<android.widget.ImageView>(R.id.l_stamp).apply {
+            visibility = if (stamp > 0 || locked) View.VISIBLE else View.GONE
+            when {
+                locked -> { setImageResource(R.drawable.ic_lock); background = null
+                    imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)) }
+                stamp == 1 -> { setImageDrawable(null); setBackgroundResource(R.drawable.stamp_read) }
+                stamp == 2 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_done) }
+                stamp == 3 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_mastered) }
+            }
+            contentDescription = when {
+                locked -> context.getString(R.string.path_locked)
+                stamp == 0 -> null
+                else -> context.getString(listOf(R.string.stamp_read, R.string.stamp_done, R.string.stamp_mastered)[stamp - 1])
+            }
+        }
+        alpha = if (locked) 0.6f else 1f
         setOnClickListener { onClick() }
     }.also {
         addView(it, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
             .apply { bottomMargin = (8 * resources.displayMetrics.density).toInt() })
     }
 
-/** The "Leçons" home: pronunciation, kanji parts, grammar. */
+/** The "Leçons" home: the path of steps, then the grammar review. */
 class LessonsActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -127,19 +145,18 @@ class LessonsActivity : AppCompatActivity() {
         super.onResume()
         page().apply {
             removeAllViews()
-            section(getString(R.string.lessons_pronunciation))
-            row("ー", getString(R.string.long_title), getString(R.string.long_sub), LongVowelActivity.done(context)) {
-                startActivity(Intent(context, LongVowelActivity::class.java))
+            para(getText(R.string.path_intro), topDp = 16)
+            section(getString(R.string.path_title))
+            with(Path) {
+                steps(context).forEachIndexed { i, s ->
+                    val open = s.isOpen()
+                    row(s.mark, "${i + 1}. ${s.title}", if (open) s.sub else s.lock.orEmpty(), s.stamp, locked = !open) {
+                        if (open) s.open(this@LessonsActivity)
+                        else DetailBinder.showPopup(findViewById(R.id.page), s.lock.orEmpty())
+                    }
+                }
             }
-            section(getString(R.string.lessons_kanji))
-            row("氵", getString(R.string.radicals_title), getString(R.string.radicals_sub, Groups.RADICALS_SHOWN)) {
-                startActivity(Intent(context, GroupsActivity::class.java))
-            }
-            row("青", getString(R.string.families_title), getString(R.string.families_sub)) {
-                startActivity(Intent(context, GroupsActivity::class.java).putExtra(GroupsActivity.EXTRA_FAMILIES, true))
-            }
-            section(getString(R.string.lessons_grammar))
-            GrammarActivity.addRows(this@LessonsActivity, this)
+            GrammarActivity.addReviewRow(this@LessonsActivity, this)
         }
     }
 
@@ -155,8 +172,19 @@ class GroupsActivity : AppCompatActivity() {
         setScreen(R.layout.activity_page)
         val families = intent.getBooleanExtra(EXTRA_FAMILIES, false)
         supportActionBar?.setTitle(if (families) R.string.families_title else R.string.radicals_title)
+        Path.markRead(this, if (families) "families" else "radicals")
         page().apply {
             para(getText(if (families) R.string.families_lesson else R.string.radicals_lesson), topDp = 16)
+            if (!families && KanjiSrs.unlocked(context)) addView(com.google.android.material.button.MaterialButton(context).apply {
+                setText(R.string.radicals_practice)
+                minimumHeight = (56 * resources.displayMetrics.density).toInt()
+                setOnClickListener {
+                    // switches the "Retrouver la clé" session type on, then opens the kanji quiz
+                    KanjiSrs.setModeOn(context, QuizActivity.MODE_RADICAL, true)
+                    startActivity(Intent(context, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, true))
+                }
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                .apply { topMargin = (12 * resources.displayMetrics.density).toInt() })
             section(getString(if (families) R.string.families_list else R.string.radicals_list))
             val groups = if (families) Groups.families(context) else Groups.radicals(context)
             groups.forEach { g ->

@@ -192,34 +192,78 @@ class QuizActivity : AppCompatActivity() {
     private fun buildGrids() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
+        container.addView(TextView(this).apply {
+            setText(if (kanjiMode) R.string.quiz_progress_help_kanji else R.string.quiz_progress_help)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+            setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+        })
         if (kanjiMode) {
             KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
-                container.addView(TextView(this).apply {
-                    text = getString(R.string.quiz_grid_level, lvl, cards.size)
-                    setTextAppearanceCompat(this)
-                    setPadding(0, dp(14), 0, dp(6))
-                })
+                // progress over the whole level, grid of the kanji already met
+                addProgress(container, getString(R.string.quiz_grid_level_title, lvl), KanjiData.byLevel(this, lvl).map { it.id }, big = true)
                 addGrid(container, cards) { "${it.k}, ${it.mainKana}" }
             }
             return
         }
         for (kata in listOf(false, true)) {
             if (kata && !Srs.katakanaOn(this) || !kata && !Srs.hiraganaOn(this)) continue
-            container.addView(TextView(this).apply {
-                text = getString(if (kata) R.string.quiz_kind_kata else R.string.quiz_kind_hira)
-                setTextAppearanceCompat(this)
-                setPadding(0, dp(14), 0, dp(6))
-            })
-            Kana.all.filter { it.katakana == kata }.groupBy { it.group }.forEach { (group, cards) ->
+            val script = Kana.all.filter { it.katakana == kata }
+            addProgress(container, getString(if (kata) R.string.quiz_kind_kata else R.string.quiz_kind_hira), script.map { it.id }, big = true)
+            script.groupBy { it.group }.forEach { (group, cards) ->
                 if (!Srs.groupOn(this, kata, group)) return@forEach
-                container.addView(TextView(this).apply {
-                    text = Kana.GROUP_NAMES[group]
-                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
-                    setPadding(0, dp(8), 0, dp(2))
-                })
+                addProgress(container, Kana.GROUP_NAMES[group], cards.map { it.id }, big = false)
                 addGrid(container, cards) { "${it.char}, ${it.romaji}" }
             }
         }
+    }
+
+    /**
+     * Title with its progress: "Hiragana · 52 %  (37/71)", a bar split by learning level (the grid's colors),
+     * and a 合格 stamp once every card is known (reviewed after a week or more).
+     */
+    private fun addProgress(container: LinearLayout, title: String, ids: List<String>, big: Boolean) {
+        val levels = ids.map { deck.level(this, it) }
+        val known = levels.count { it >= 2 }
+        val pct = if (ids.isEmpty()) 0 else known * 100 / ids.size
+        container.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(if (big) 16 else 8), 0, dp(4))
+            addView(TextView(context).apply {
+                text = title
+                if (big) setTextAppearanceCompat(this) else setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            if (known == ids.size && ids.isNotEmpty()) addView(TextView(context).apply {
+                text = "合格"
+                setTextColor(ContextCompat.getColor(context, R.color.vermillion))
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
+                setTypeface(serif, android.graphics.Typeface.BOLD)
+                setBackgroundResource(R.drawable.bg_stamp)
+                setPadding(dp(6), dp(2), dp(6), dp(2))
+                contentDescription = getString(R.string.quiz_progress_stamp)
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
+            addView(TextView(context).apply {
+                text = getString(R.string.quiz_progress_fmt, pct, known, ids.size)
+                setTextAppearance(if (big) com.google.android.material.R.style.TextAppearance_Material3_TitleSmall
+                    else com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
+                contentDescription = getString(R.string.quiz_progress_desc, title, pct, known, ids.size)
+            })
+        })
+        // mastered, known, learning, then the cards not seen yet
+        val bar = LinearLayout(this).apply {
+            setBackgroundResource(R.drawable.bg_progress)
+            clipToOutline = true
+            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+            listOf(3 to R.color.kana_mastered, 2 to R.color.kana_known, 1 to R.color.kana_learning).forEach { (lvl, color) ->
+                val n = levels.count { it == lvl }
+                if (n > 0) addView(View(context).apply { setBackgroundColor(ContextCompat.getColor(context, color)) },
+                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, n.toFloat()))
+            }
+            levels.count { it == 0 }.takeIf { it > 0 }?.let {
+                addView(View(context), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, it.toFloat()))
+            }
+        }
+        container.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(if (big) 8 else 5))
+            .apply { bottomMargin = dp(6) })
     }
 
     /** One colored cell per card, by learning level. Cells share the width; a tap shows the card. */
@@ -540,6 +584,7 @@ class QuizActivity : AppCompatActivity() {
 
     private fun pick(card: Card, option: Card, options: List<Card>) {
         choiceGrade = if (option.id == card.id) Grade.GOOD else Grade.AGAIN
+        if (mode == MODE_RADICAL && choiceGrade == Grade.GOOD) Path.addRadicalRight(this)
         choiceButtons.forEachIndexed { i, b ->
             b.isEnabled = false
             val color = when (options.getOrNull(i)?.id) {

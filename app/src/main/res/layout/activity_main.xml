@@ -162,5 +162,15 @@
                 android:text="@string/lessons_title"
                 app:icon="@drawable/ic_book" />
         </LinearLayout>
+
+        <!-- The most useful thing to do next in the lessons (Path.next), hidden when there is none -->
+        <Button
+            android:id="@+id/btn_next"
+            style="@style/Widget.Material3.Button.TextButton.Icon"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:visibility="gone"
+            app:icon="@drawable/ic_book" />
     </LinearLayout>
 </LinearLayout>

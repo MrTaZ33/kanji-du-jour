@@ -110,7 +110,13 @@ class MainActivity : AppCompatActivity() {
             val kanjiTodo = KanjiSrs.todayCount(this)
             val kanjiSeen = KanjiSrs.seenCount(this)
             val kanjiUnlockAt = KanjiSrs.UNLOCK_AT
+            val next = Path.next(this)
             runOnUiThread {
+                findViewById<Button>(R.id.btn_next).apply {
+                    visibility = if (next == null) View.GONE else View.VISIBLE
+                    text = next?.first
+                    setOnClickListener { next?.second?.invoke() }
+                }
                 card.bind(k)
                 fitCard()
                 findViewById<TextView>(R.id.progress).text = getString(R.string.progress_fmt, lvl, pos, total)

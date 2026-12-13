@@ -121,7 +121,12 @@
     <string name="quiz_reminder_time">Heure du rappel : %1$s</string>
     <string name="quiz_reminder_pick">Heure du rappel</string>
     <string name="quiz_reminder_text">%1$d carte(s) à réviser aujourd\'hui.</string>
-    <string name="quiz_grid_level">N%1$d · %2$d kanji</string>
+    <string name="quiz_grid_level_title">Niveau N%1$d</string>
+    <string name="quiz_progress_fmt">%1$d %% · %2$d/%3$d</string>
+    <string name="quiz_progress_desc">%1$s : %2$d %% connus, %3$d sur %4$d</string>
+    <string name="quiz_progress_stamp">Tout est connu</string>
+    <string name="quiz_progress_help">Le pourcentage compte les caractères connus : réussis à une révision espacée d\'au moins une semaine. Le tampon 合格 apparaît quand tout un groupe est connu.</string>
+    <string name="quiz_progress_help_kanji">Le pourcentage compte les kanji connus de tout le niveau : réussis à une révision espacée d\'au moins une semaine. La grille montre les kanji déjà vus. Le tampon 合格 apparaît quand tout le niveau est connu.</string>
     <string name="quiz_card_hira">Hiragana : %1$s</string>
     <string name="quiz_card_kata">Katakana : %1$s</string>
     <string name="quiz_card_due_today">à revoir aujourd\'hui</string>
@@ -203,10 +208,6 @@
     <!-- Lessons -->
     <string name="lessons_title">Leçons</string>
     <string name="trace_short">Tracé</string>
-    <string name="lesson_done">Leçon faite</string>
-    <string name="lessons_pronunciation">Prononciation</string>
-    <string name="lessons_kanji">Comprendre les kanji</string>
-    <string name="lessons_grammar">Grammaire</string>
     <string name="family_fmt">famille %1$s %2$s</string>
     <string name="quiz_mode_radical">Retrouver la clé</string>
     <string name="quiz_radical_short">Clé</string>
@@ -282,4 +283,24 @@
         <item quantity="one">%d exercice à revoir</item>
         <item quantity="other">%d exercices à revoir</item>
     </plurals>
+
+    <!-- Lessons path -->
+    <string name="path_title">Parcours</string>
+    <string name="path_intro">Les étapes s\'ouvrent au fil de ta progression dans les quiz, au moment où elles deviennent utiles. Chaque étape a un tampon :\n\n<b>contour rouge</b> : leçon lue\n<b>rouge plein</b> : exercices faits\n<b>vert</b> : maîtrisée</string>
+    <string name="path_locked">Étape fermée</string>
+    <string name="stamp_read">Leçon lue</string>
+    <string name="stamp_done">Exercices faits</string>
+    <string name="stamp_mastered">Maîtrisée</string>
+    <string name="path_lock_kana">S\'ouvre quand tu auras vu %1$d hiragana de base dans le quiz kana (encore %2$d).</string>
+    <string name="path_lock_kanji">S\'ouvre à %1$d kanji vus (encore %2$d).</string>
+    <string name="path_lock_grammar">S\'ouvre après la leçon « %1$s ».</string>
+    <string name="path_lock_grammar_held">S\'ouvre quand les exercices de la leçon précédente seront bien retenus : encore %1$d à réussir une deuxième fois dans « Réviser la grammaire ».</string>
+    <string name="path_next_new">Nouvelle leçon : %1$s</string>
+    <string name="path_next_continue">À terminer : %1$s</string>
+    <string name="path_next_family">Tu as vu %1$s : découvre la famille %2$s</string>
+    <plurals name="path_next_review">
+        <item quantity="one">Réviser la grammaire : %d exercice</item>
+        <item quantity="other">Réviser la grammaire : %d exercices</item>
+    </plurals>
+    <string name="radicals_practice">S\'entraîner avec « Retrouver la clé »</string>
 </resources>

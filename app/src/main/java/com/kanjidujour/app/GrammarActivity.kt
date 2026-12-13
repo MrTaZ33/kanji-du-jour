@@ -90,13 +90,8 @@ class GrammarActivity : AppCompatActivity() {
         const val EXTRA_REVIEW = "review"
         private const val PER_LESSON = 8
 
-        /** The rows of the lessons screen: one per lesson, then the review. */
-        fun addRows(a: AppCompatActivity, list: LinearLayout) {
-            Grammar.lessons(a).forEachIndexed { n, l ->
-                list.row(l.mark, "${n + 1}. ${l.title}", l.sub, Grammar.done(a, n)) {
-                    a.startActivity(Intent(a, GrammarActivity::class.java).putExtra(EXTRA_LESSON, n))
-                }
-            }
+        /** The grammar review row of the lessons screen, once a lesson is done. */
+        fun addReviewRow(a: AppCompatActivity, list: LinearLayout) {
             val due = GrammarSrs.dueCards(a).size
             if (Grammar.lessons(a).indices.any { Grammar.done(a, it) }) list.row("復", a.getString(R.string.grammar_review),
                 if (due > 0) a.resources.getQuantityString(R.plurals.grammar_due, due, due) else a.getString(R.string.grammar_review_sub)) {
@@ -192,6 +187,7 @@ class GrammarActivity : AppCompatActivity() {
     private fun showLesson() {
         val l = Grammar.lessons(this)[lessonIndex]
         supportActionBar?.title = l.title
+        Path.markRead(this, "grammar_$lessonIndex")
         clear().apply {
             para(l.rule, topDp = 16)
             section(getString(R.string.grammar_examples))

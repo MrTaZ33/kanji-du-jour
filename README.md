@@ -12,7 +12,8 @@ Application Android qui affiche un kanji par jour : sa lecture principale en hir
 - Kanji quiz : flashcards avec répétition espacée sur les kanji déjà vus en kanji du jour.
 - Ordre des traits : le kanji du jour se dessine trait par trait.
 - Historique des kanji déjà vus, avec le détail de chacun.
-- Leçons : voyelles longues (avec le jeu « Court ou long ? »), clés des kanji, familles de lecture, et six leçons de grammaire N5 avec exercices en révision espacée.
+- Progression : pourcentage de caractères connus par script, catégorie et niveau JLPT, avec un tampon 合格 quand tout est connu.
+- Leçons en parcours, qui s'ouvrent au fil de la progression : voyelles longues (avec le jeu « Court ou long ? »), clés des kanji, familles de lecture, et six leçons de grammaire N5 avec exercices en révision espacée.
 
 ## Compiler
 

@@ -45,14 +45,14 @@
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
+        <!-- Stamp of the step (read, done, mastered) or padlock -->
         <ImageView
-            android:id="@+id/l_done"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:id="@+id/l_stamp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:layout_marginStart="8dp"
-            android:contentDescription="@string/lesson_done"
-            android:src="@drawable/ic_check"
+            android:padding="4dp"
             android:visibility="gone"
-            app:tint="@color/trace_good" />
+            app:tint="@android:color/white" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

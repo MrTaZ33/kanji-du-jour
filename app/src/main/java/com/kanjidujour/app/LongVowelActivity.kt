@@ -88,6 +88,7 @@ class LongVowelActivity : AppCompatActivity() {
             ttsReady = status == TextToSpeech.SUCCESS &&
                 (tts?.setLanguage(Locale.JAPANESE) ?: TextToSpeech.LANG_NOT_SUPPORTED) >= TextToSpeech.LANG_AVAILABLE
         }
+        Path.markRead(this, "long")
         showLesson()
     }
 
@@ -248,7 +249,7 @@ class LongVowelActivity : AppCompatActivity() {
     }
 
     private fun showScore() {
-        getSharedPreferences("lessons", Context.MODE_PRIVATE).edit().putBoolean("long_done", true).apply()
+        Path.setLongScore(this, score)
         page().apply {
             removeAllViews()
             para(getString(R.string.long_score, score, ROUNDS), topDp = 24).setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_HeadlineSmall)

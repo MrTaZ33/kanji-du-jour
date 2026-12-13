@@ -8,6 +8,13 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.30.0
+- Leçons en parcours : les étapes s'ouvrent au fil de ta progression. Voyelles longues et première leçon de grammaire après 30 hiragana de base vus, clés à 15 kanji vus, familles à 40. Une leçon de grammaire s'ouvre quand 6 exercices de la précédente ont été réussis deux fois en révision. Une étape fermée indique ce qui manque. Une étape déjà ouverte ne se referme jamais.
+- Tampon sur chaque étape : contour rouge quand la leçon est lue, rouge plein quand les exercices sont faits, vert quand elle est maîtrisée.
+- Accueil : une ligne « prochaine étape » propose la chose la plus utile (révisions de grammaire, nouvelle leçon, ou la famille de lecture du kanji du jour quand tu en as déjà vu deux membres).
+- Les clés : bouton pour s'entraîner directement avec « Retrouver la clé ».
+- Quiz kana et Kanji quiz : chaque script, chaque catégorie (monographes, diacritiques, digrammes…) et chaque niveau JLPT affiche son pourcentage de caractères connus, une barre par niveau d'apprentissage et un tampon 合格 quand tout est connu.
+
 ## 2.29.0
 - Nouvel écran « Leçons », à côté du bouton « Tracé » sur l'accueil.
 - Voyelles longues : la règle avec des exemples à écouter, puis le jeu « Court ou long ? » sur 13 paires de vrais mots (おばさん / おばあさん…). Dans les lectures des fiches kanji, le kana qui allonge la voyelle est souligné.
