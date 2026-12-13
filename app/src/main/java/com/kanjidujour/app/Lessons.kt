@@ -117,7 +117,8 @@ fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp
                 locked -> { setImageResource(R.drawable.ic_lock); background = null
                     imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)) }
                 stamp == 1 -> { setImageDrawable(null); setBackgroundResource(R.drawable.stamp_read) }
-                stamp == 2 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_done) }
+                stamp == 2 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_done)
+                    imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary)) }
                 stamp == 3 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_mastered) }
             }
             contentDescription = when {

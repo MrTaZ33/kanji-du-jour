@@ -234,14 +234,18 @@ class QuizActivity : AppCompatActivity() {
                 text = title
                 if (big) setTextAppearanceCompat(this) else setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
-            if (known == ids.size && ids.isNotEmpty()) addView(TextView(context).apply {
+            // the same red seal as the JLPT level of the kanji card; faded until everything is known
+            val all = known == ids.size && ids.isNotEmpty()
+            addView(TextView(context).apply {
                 text = "合格"
-                setTextColor(ContextCompat.getColor(context, R.color.vermillion))
+                setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary))
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                 setTypeface(serif, android.graphics.Typeface.BOLD)
                 setBackgroundResource(R.drawable.bg_stamp)
                 setPadding(dp(6), dp(2), dp(6), dp(2))
-                contentDescription = getString(R.string.quiz_progress_stamp)
+                rotation = -6f
+                alpha = if (all) 1f else 0.2f
+                contentDescription = getString(if (all) R.string.quiz_progress_stamp else R.string.quiz_progress_stamp_todo)
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
             addView(TextView(context).apply {
                 text = getString(R.string.quiz_progress_fmt, pct, known, ids.size)

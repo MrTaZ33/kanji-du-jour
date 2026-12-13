@@ -125,8 +125,9 @@
     <string name="quiz_progress_fmt">%1$d %% · %2$d/%3$d</string>
     <string name="quiz_progress_desc">%1$s : %2$d %% connus, %3$d sur %4$d</string>
     <string name="quiz_progress_stamp">Tout est connu</string>
-    <string name="quiz_progress_help">Le pourcentage compte les caractères connus : réussis à une révision espacée d\'au moins une semaine. Le tampon 合格 apparaît quand tout un groupe est connu.</string>
-    <string name="quiz_progress_help_kanji">Le pourcentage compte les kanji connus de tout le niveau : réussis à une révision espacée d\'au moins une semaine. La grille montre les kanji déjà vus. Le tampon 合格 apparaît quand tout le niveau est connu.</string>
+    <string name="quiz_progress_stamp_todo">Tampon 合格 pas encore obtenu</string>
+    <string name="quiz_progress_help">Le pourcentage compte les caractères connus : réussis à une révision espacée d\'au moins une semaine. Le tampon 合格, pâle au début, devient rouge quand tout le groupe est connu.</string>
+    <string name="quiz_progress_help_kanji">Le pourcentage compte les kanji connus de tout le niveau : réussis à une révision espacée d\'au moins une semaine. La grille montre les kanji déjà vus. Le tampon 合格, pâle au début, devient rouge quand tout le niveau est connu.</string>
     <string name="quiz_card_hira">Hiragana : %1$s</string>
     <string name="quiz_card_kata">Katakana : %1$s</string>
     <string name="quiz_card_due_today">à revoir aujourd\'hui</string>
