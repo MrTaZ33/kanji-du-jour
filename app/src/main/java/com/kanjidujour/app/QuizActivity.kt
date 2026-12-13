@@ -214,7 +214,7 @@ class QuizActivity : AppCompatActivity() {
             script.groupBy { it.group }.forEach { (group, cards) ->
                 if (!Srs.groupOn(this, kata, group)) return@forEach
                 addProgress(container, Kana.GROUP_NAMES[group], cards.map { it.id }, big = false)
-                addGrid(container, cards) { "${it.char}, ${it.romaji}" }
+                addGrid(container, cards, Kana.tablePositions(cards)) { "${it.char}, ${it.romaji}" }
             }
         }
     }
@@ -268,27 +268,31 @@ class QuizActivity : AppCompatActivity() {
             .apply { bottomMargin = dp(6) })
     }
 
-    /** One colored cell per card, by learning level. Cells share the width; a tap shows the card. */
-    private fun <C : Card> addGrid(container: LinearLayout, cards: List<C>, describe: (C) -> String) {
+    /**
+     * One colored cell per card, by learning level. Cells share the width; a tap shows the card.
+     * [table]: column count and (row, column) of each card (kana alphabet table); else 8 columns in order.
+     */
+    private fun <C : Card> addGrid(container: LinearLayout, cards: List<C>, table: Pair<Int, List<Pair<Int, Int>>>? = null, describe: (C) -> String) {
         val ripple = TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId
         val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
             .map { ContextCompat.getColor(this, it) }
-        val grid = GridLayout(this).apply { columnCount = 8 }
-        cards.forEach { card ->
+        val grid = GridLayout(this).apply { columnCount = table?.first ?: 8 }
+        cards.forEachIndexed { i, card ->
+            val at = table?.second?.get(i)
             val lvl = deck.level(this, card.id)
             grid.addView(TextView(this).apply {
                 text = card.char
                 typeface = serif
                 gravity = Gravity.CENTER
                 includeFontPadding = false
-                setTextSize(TypedValue.COMPLEX_UNIT_SP, if (card.char.length > 1) 14f else 18f)
+                setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (card.char.length > 1) 14f else 18f) + if (table != null) 4f else 0f)
                 setBackgroundColor(colors[lvl])
                 setTextColor(if (lvl == 3) 0xFFFFFFFF.toInt() else ContextCompat.getColor(context, R.color.ink))
                 contentDescription = "${describe(card)}, ${levelNames[lvl]}"
                 foreground = ContextCompat.getDrawable(context, ripple)
                 setOnClickListener { showCardDetail(card) }
                 layoutParams = GridLayout.LayoutParams(
-                    GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f)
+                    GridLayout.spec(at?.first ?: GridLayout.UNDEFINED), GridLayout.spec(at?.second ?: GridLayout.UNDEFINED, 1f)
                 ).apply { width = 0; height = dp(44); setMargins(dp(2), dp(2), dp(2), dp(2)) }
             })
         }

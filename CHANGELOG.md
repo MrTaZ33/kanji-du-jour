@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.32.1
+- Quiz kana : les grilles sont rangées comme un tableau des kana, une colonne par voyelle (a i u e o ; a u o pour les digrammes) et une ligne par consonne. Les cases vides de や et わ sont conservées.
+
 ## 2.32.0
 - Leçons : bouton « Leçon suivante » à côté de « S'exercer » en bas de la leçon, et à la fin des exercices. Il n'apparaît que si l'étape suivante du parcours est ouverte. Aussi dans la leçon des voyelles longues et à la fin du jeu « Court ou long ? ».
 

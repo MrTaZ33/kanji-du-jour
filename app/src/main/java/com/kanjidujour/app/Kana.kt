@@ -42,6 +42,22 @@ object Kana {
 
     val GROUP_NAMES = listOf("Monographes", "Monographes diacritiques", "Digrammes", "Digrammes diacritiques")
 
+    /**
+     * Alphabet table of one category: (row, column) of each kana. One column per vowel (a i u e o,
+     * digraphs a u o), a new row at each consonant; や and わ rows keep their gaps, ん sits in the first column.
+     */
+    fun tablePositions(cards: List<KanaCard>): Pair<Int, List<Pair<Int, Int>>> {
+        val vowels = if (cards.any { it.group >= 2 }) "auo" else "aiueo"
+        var row = -1
+        var last = Int.MAX_VALUE
+        return vowels.length to cards.map { c ->
+            val col = vowels.indexOf(c.romaji.substringBefore(" ").last()).coerceAtLeast(0)
+            if (col <= last) row++
+            last = col
+            row to col
+        }
+    }
+
     fun toKatakana(s: String) = s.map { if (it in 'ぁ'..'ゖ') it + 0x60 else it }.joinToString("")
     fun toHiragana(s: String) = s.map { if (it in 'ァ'..'ヶ') it - 0x60 else it }.joinToString("")
 
