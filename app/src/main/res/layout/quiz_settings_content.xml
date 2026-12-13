@@ -102,6 +102,7 @@ android:layout_height="match_parent">
                     <Button android:id="@+id/q_s2" style="@style/LevelButton" android:text="2" />
                     <Button android:id="@+id/q_s3" style="@style/LevelButton" android:text="3" />
                     <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
+                    <Button android:id="@+id/q_s_inf" style="@style/LevelButton" android:contentDescription="@string/quiz_sessions_unlimited" android:text="∞" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
                 <TextView
@@ -116,6 +117,7 @@ android:layout_height="match_parent">
                     app:singleSelection="true">
 
                     <Button android:id="@+id/q_g0" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_none" />
+                    <Button android:id="@+id/q_g10" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_10" />
                     <Button android:id="@+id/q_g30" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_30" />
                     <Button android:id="@+id/q_g60" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_1h" />
                     <Button android:id="@+id/q_g120" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_2h" />

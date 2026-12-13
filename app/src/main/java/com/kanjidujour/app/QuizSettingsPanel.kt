@@ -24,8 +24,8 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
     private fun <T : View> findViewById(id: Int): T = a.findViewById(id)
     private val deck: Deck<out Card> get() = if (kanjiMode) KanjiSrs else Srs
     private val newButtons = mapOf(5 to R.id.q_new5, 10 to R.id.q_new10, 20 to R.id.q_new20)
-    private val sessionButtons = mapOf(1 to R.id.q_s1, 2 to R.id.q_s2, 3 to R.id.q_s3, 5 to R.id.q_s5)
-    private val gapButtons = mapOf(0 to R.id.q_g0, 30 to R.id.q_g30, 60 to R.id.q_g60, 120 to R.id.q_g120, 240 to R.id.q_g240)
+    private val sessionButtons = mapOf(1 to R.id.q_s1, 2 to R.id.q_s2, 3 to R.id.q_s3, 5 to R.id.q_s5, Deck.UNLIMITED to R.id.q_s_inf)
+    private val gapButtons = mapOf(0 to R.id.q_g0, 10 to R.id.q_g10, 30 to R.id.q_g30, 60 to R.id.q_g60, 120 to R.id.q_g120, 240 to R.id.q_g240)
     /** What to switch on once the notification permission is answered. */
     private var afterPermission: (Boolean) -> Unit = {}
     /** Category switches of each script: hiragana (false) and katakana (true). */

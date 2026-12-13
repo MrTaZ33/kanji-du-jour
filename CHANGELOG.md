@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.31.0
+- Quiz : « Sessions par jour » propose ∞, sans limite. Le compteur de sessions restantes disparaît alors.
+- Quiz : pause de 10 minutes entre deux sessions, avant 30 minutes. Les durées s'écrivent « 10 M », « 30 M ».
+
 ## 2.30.0
 - Leçons en parcours : les étapes s'ouvrent au fil de ta progression. Voyelles longues et première leçon de grammaire après 30 hiragana de base vus, clés à 15 kanji vus, familles à 40. Une leçon de grammaire s'ouvre quand 6 exercices de la précédente ont été réussis deux fois en révision. Une étape fermée indique ce qui manque. Une étape déjà ouverte ne se referme jamais.
 - Tampon sur chaque étape : contour rouge quand la leçon est lue, rouge plein quand les exercices sont faits, vert quand elle est maîtrisée.

@@ -146,6 +146,8 @@ class QuizActivity : AppCompatActivity() {
         val wait = deck.waitMillis(this)
         findViewById<TextView>(R.id.q_today).text = when {
             sessionsLeft == 0 -> getString(R.string.quiz_sessions_done, deck.maxSessions(this))
+            wait > 0 && due + new > 0 && deck.unlimited(this) -> getString(R.string.quiz_wait_unlimited,
+                java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")))
             wait > 0 && due + new > 0 -> getString(
                 R.string.quiz_wait,
                 java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm")),
@@ -155,7 +157,7 @@ class QuizActivity : AppCompatActivity() {
             kanjiMode && !KanjiSrs.unlocked(this) ->
                 getString(R.string.kanji_quiz_locked, KanjiSrs.UNLOCK_AT, KanjiSrs.seenCount(this))
             else -> getString(R.string.quiz_nothing)
-        } + if (sessionsLeft > 0 && wait == 0L) "\n" + getString(R.string.quiz_sessions_left, sessionsLeft, deck.maxSessions(this)) else ""
+        } + if (sessionsLeft > 0 && wait == 0L && !deck.unlimited(this)) "\n" + getString(R.string.quiz_sessions_left, sessionsLeft, deck.maxSessions(this)) else ""
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
         deck.savedSession(this)?.let {
             start.isEnabled = true

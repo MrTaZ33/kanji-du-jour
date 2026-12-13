@@ -32,6 +32,11 @@ interface Card {
  *  - Bon    : interval grows (1 d, 4 d, then × ease ≈ 2.5).
  */
 abstract class Deck<C : Card>(private val prefsName: String, private val file: String) {
+    companion object {
+        /** "Sessions par jour" set to ∞: sessionsLeft stays huge, the counts are not shown. */
+        const val UNLIMITED = Int.MAX_VALUE
+    }
+
     protected fun prefs(ctx: Context) = ctx.getSharedPreferences(prefsName, Context.MODE_PRIVATE)
     private fun today(): Long = LocalDate.now().toEpochDay()
 
@@ -42,6 +47,7 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun newPerDay(ctx: Context) = prefs(ctx).getInt("new_per_day", 10)
     fun setNewPerDay(ctx: Context, v: Int) = prefs(ctx).edit().putInt("new_per_day", v).apply()
     fun maxSessions(ctx: Context) = prefs(ctx).getInt("max_sessions", 1)
+    fun unlimited(ctx: Context) = maxSessions(ctx) == UNLIMITED
     fun setMaxSessions(ctx: Context, v: Int) = prefs(ctx).edit().putInt("max_sessions", v).apply()
     /** Minimum pause between two sessions, in minutes; 0 = none. */
     fun sessionGap(ctx: Context) = prefs(ctx).getInt("session_gap", 0)
