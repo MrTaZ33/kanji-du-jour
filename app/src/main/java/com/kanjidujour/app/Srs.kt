@@ -84,6 +84,8 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
         if (m >= 0 && modeOn(ctx, m)) return m
         return pickMode(ctx).also { prefs(ctx).edit().putInt("next_mode", it).apply() }
     }
+    /** Session types this deck offers (QuizActivity.MODE_*): all but the radical one. */
+    open val modes: List<Int> = listOf(0, 1, 2, 3)
     /** Session types to show progress for: switched on, or already practised. */
     fun modesShown(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) || states(ctx, it).isNotEmpty() }
     private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace", "mode_listen", "mode_radical")
@@ -285,6 +287,7 @@ object Srs : Deck<KanaCard>("quiz", "kana_srs.json") {
  */
 object KanjiSrs : Deck<Kanji>("kanji_quiz", "kanji_srs.json") {
     const val UNLOCK_AT = 15
+    override val modes = listOf(0, 1, 2, 3, 4)
     fun seenCount(ctx: Context) = DailyKanji.history(ctx).map { it.kanji }.distinct().size
     fun unlocked(ctx: Context) = seenCount(ctx) >= UNLOCK_AT
 

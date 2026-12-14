@@ -231,9 +231,8 @@ class QuizActivity : AppCompatActivity() {
      * The selected tile (outlined in the accent color) sets what the grids, bars and seals below show.
      */
     private fun addModePicker(container: LinearLayout) {
-        val modes = deck.modesShown(this)
+        val modes = deck.modes
         if (gridMode !in modes) gridMode = null
-        if (modes.size < 2) { gridMode = modes.singleOrNull(); return }
         val ids = deck.enabledCards(this).map { it.id }
         container.addView(TextView(this).apply {
             setText(R.string.quiz_mode_pick)
@@ -246,6 +245,8 @@ class QuizActivity : AppCompatActivity() {
             val pct = if (ids.isEmpty()) 0 else levels.count { it >= 2 } * 100 / ids.size
             val name = if (m == null) getString(R.string.quiz_mode_all) else modeNames[m]
             val selected = m == gridMode
+            // a type switched off in the settings stays visible, faded: its progress is kept
+            val off = m != null && !deck.modeOn(this, m)
             val accent = MaterialColors.getColor(container, androidx.appcompat.R.attr.colorPrimary)
             grid.addView(com.google.android.material.card.MaterialCardView(this).apply {
                 isCheckable = true
@@ -255,7 +256,8 @@ class QuizActivity : AppCompatActivity() {
                 setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
                 strokeWidth = dp(if (selected) 2 else 1)
                 strokeColor = if (selected) accent else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOutlineVariant)
-                contentDescription = getString(R.string.quiz_mode_pct, name, pct)
+                contentDescription = getString(R.string.quiz_mode_pct, name, pct) + if (off) ", " + getString(R.string.quiz_mode_off) else ""
+                if (off && !selected) alpha = 0.6f
                 setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
                 addView(LinearLayout(context).apply {
                     orientation = LinearLayout.VERTICAL
@@ -264,6 +266,11 @@ class QuizActivity : AppCompatActivity() {
                     addView(TextView(context).apply {
                         text = name
                         setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+                        setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+                    })
+                    if (off) addView(TextView(context).apply {
+                        setText(R.string.quiz_mode_off)
+                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelSmall)
                         setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
                     })
                     addView(TextView(context).apply {

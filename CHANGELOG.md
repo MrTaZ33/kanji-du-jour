@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.36.2
+- Kanji quiz et Hiragana quiz : les tuiles « Progression par type de session » s'affichent toujours, avec tous les types du quiz (Clé en plus pour les kanji). Un type désactivé dans les réglages reste visible, pâli, avec sa progression gardée.
+
 ## 2.36.1
 - Liste des caractères : la rangée de filtres devient « Progression par type de session », une tuile par type (nom, pourcentage, barre par niveau), deux par ligne. La tuile choisie, cerclée de vermillon, règle les pourcentages des catégories, les barres, les tampons et les couleurs des cases.
 
