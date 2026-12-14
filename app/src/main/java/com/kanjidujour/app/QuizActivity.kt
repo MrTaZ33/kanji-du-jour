@@ -343,10 +343,10 @@ class QuizActivity : AppCompatActivity() {
             .apply { bottomMargin = dp(6) })
     }
 
-    /** Session types switched on in the settings: the ones "Ensemble" adds up. */
+    /** Session types switched on in the settings: the ones "Total" adds up. */
     private fun activeModes() = deck.modes.filter { deck.modeOn(this, it) }.ifEmpty { listOf(0) }
 
-    /** One level per card in type [m]; for "Ensemble" (null), one per card and active type, so the share is cumulated. */
+    /** One level per card in type [m]; for "Total" (null), one per card and active type, so the share is cumulated. */
     private fun levelsOf(ids: List<String>, m: Int?): List<Int> =
         if (m != null) ids.map { deck.level(this, it, m) }
         else activeModes().let { ms -> ids.flatMap { id -> ms.map { deck.level(this, id, it) } } }
@@ -377,7 +377,7 @@ class QuizActivity : AppCompatActivity() {
         val grid = GridLayout(this).apply { columnCount = table?.first ?: 8 }
         cards.forEachIndexed { i, card ->
             val at = table?.second?.get(i)
-            // Ensemble: the mean level over the active types, rounded down
+            // Total: the mean level over the active types, rounded down
             val lvl = gridMode?.let { deck.level(this, card.id, it) } ?: activeModes().let { ms -> ms.sumOf { deck.level(this, card.id, it) } / ms.size }
             grid.addView(TextView(this).apply {
                 text = card.char
