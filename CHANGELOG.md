@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.32.6
+- Fiche kanji, bouton son : « 音 on » prononce maintenant toutes les lectures on, plus seulement la première. « 訓 kun » les prononçait déjà toutes ; une lecture en double n'est plus dite deux fois.
+
 ## 2.32.5
 - Historique réparé : avant la 2.13, changer les niveaux JLPT remplaçait le kanji du jour, et le premier kanji montré ce jour-là (souvent 一) disparaissait de l'historique alors qu'il comptait dans la progression du niveau. Au premier lancement, l'appli remet les kanji manquants dans l'historique, donc dans les kanji vus et le Kanji quiz.
 

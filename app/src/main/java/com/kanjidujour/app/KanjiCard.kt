@@ -34,9 +34,9 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
             val k = kanji ?: return@setOnClickListener
             // the 、 between readings makes the voice pause; ひと.つ is said ひとつ, ひと- is said ひと
             fun say(list: List<String>) =
-                tts?.speak(list.joinToString("、") { it.replace(".", "").trim('-') }, TextToSpeech.QUEUE_FLUSH, null, "kanji")
-            // on: one reading only, the one of the word shown next to the kanji (when that word is read on)
-            val on = k.on.take(1).let { if (k.mainKana in k.on) listOf(k.mainKana) else it }
+                tts?.speak(list.map { it.replace(".", "").trim('-') }.distinct().joinToString("、"), TextToSpeech.QUEUE_FLUSH, null, "kanji")
+            // every on reading, the one of the word shown next to the kanji first
+            val on = k.on.sortedBy { if (it == k.mainKana) 0 else 1 }
             val choices = listOf("音 on : " to on, "訓 kun : " to k.kun).filter { it.second.isNotEmpty() }
             if (choices.size < 2) { say(choices.firstOrNull()?.second ?: listOf(k.mainKana)); return@setOnClickListener }
             PopupMenu(activity, v).apply {
