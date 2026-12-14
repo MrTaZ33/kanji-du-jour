@@ -104,7 +104,7 @@ fun LinearLayout.para(html: CharSequence, topDp: Int = 8) = TextView(context).ap
 
 /**
  * A tappable card row (layout/item_lesson.xml). [stamp]: 0 none, 1 read (outline), 2 done (vermillion),
- * 3 mastered (green check). A [locked] row is faded, with a padlock.
+ * 3 mastered (green check). A [locked] row has a padlock.
  */
 fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp: Int = 0, locked: Boolean = false, onClick: () -> Unit): View =
     View.inflate(context, R.layout.item_lesson, null).apply {
@@ -127,11 +127,9 @@ fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp
                 else -> context.getString(listOf(R.string.stamp_read, R.string.stamp_done, R.string.stamp_mastered)[stamp - 1])
             }
         }
-        alpha = if (locked) 0.6f else 1f
         setOnClickListener { onClick() }
     }.also {
-        addView(it, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
-            .apply { bottomMargin = (8 * resources.displayMetrics.density).toInt() })
+        addView(it, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
 /** The "Leçons" home: the path of steps, then the grammar review. */
@@ -146,6 +144,17 @@ class LessonsActivity : AppCompatActivity() {
         super.onResume()
         page().apply {
             removeAllViews()
+            // the most useful next step, in the accent color, before the path (as on the home screen)
+            Path.next(this@LessonsActivity)?.let { (label, open) ->
+                addView(com.google.android.material.button.MaterialButton(context).apply {
+                    text = label
+                    setIconResource(R.drawable.ic_book)
+                    minimumHeight = (64 * resources.displayMetrics.density).toInt()
+                    cornerRadius = (20 * resources.displayMetrics.density).toInt()
+                    setOnClickListener { open() }
+                }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { topMargin = (8 * resources.displayMetrics.density).toInt() })
+            }
             para(getText(R.string.path_intro), topDp = 16)
             section(getString(R.string.path_title))
             with(Path) {

@@ -12,8 +12,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 - Refonte visuelle, style papier et encre : boutons aux coins de 12 dp, cartes de 20 dp, titres en Noto Serif JP, barres de progression en vert.
 - Accueil : le kanji s'inscrit dans un carré 田字格 (croix en pointillés). Les boutons « Ordre des traits » et « Écouter » passent sous le sens. Les lignes « Mots », « Lectures » et « Kanji » ont chacune leur étiquette.
 - Quiz : l'en-tête est plus compact (flamme à gauche, compteurs à droite) et les tuiles « Progression par type de session » tiennent sur une rangée qu'on fait défiler. Le tableau des kana s'affiche sans faire défiler l'écran. L'aide et la légende des couleurs passent dans un bouton ⓘ ; la légende reste aussi sous le tableau.
-- Quiz : la carte montre le caractère dans un carré 田字格, et les cases du tableau ont des coins arrondis.
+- Quiz : la carte montre le caractère dans un carré 田字格, et les cases du tableau ont des coins arrondis. La barre de la session est verte. Après un choix, la bonne réponse se teinte de vert clair avec une coche, la mauvaise de rouge clair avec une croix ; le texte reste à l'encre.
 - Tracé et leçons : le caractère est lui aussi dans un carré 田字格.
+- Leçons : les étapes forment une liste séparée par des traits, sans cartes. Une étape fermée n'est plus grisée : le cadenas et la ligne « S'ouvre… » suffisent. La prochaine étape conseillée s'affiche en haut, en bouton vermillon, comme sur l'accueil.
 - Réglages : les cartes laissent place à des sections séparées par un trait fin. Le choix sélectionné (niveaux, position, taille) se remplit à l'encre. Les polices s'affichent en tuiles, deux par ligne, avec un aperçu et leur nom.
 
 ## 2.37.0
