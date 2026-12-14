@@ -127,5 +127,36 @@ object Notifier {
         }
     }
 
+    private const val READY_CHANNEL = "quiz_ready"
+
+    /** End of the pause of the quiz whose prefs are [deckName]: a new session can start. */
+    fun quizReady(ctx: Context, deckName: String?) {
+        val i = Updater.READY_DECKS.indexOfFirst { it.prefsName == deckName }
+        if (i < 0) return
+        val deck = Updater.READY_DECKS[i]
+        val count = deck.todayCount(ctx)
+        if (!deck.readyNotifOn(ctx) || count == 0 || !canPost(ctx)) return
+        val kanji = deck === KanjiSrs
+        ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
+            NotificationChannel(READY_CHANNEL, ctx.getString(R.string.ready_channel), NotificationManager.IMPORTANCE_DEFAULT)
+        )
+        val open = PendingIntent.getActivity(
+            ctx, 3 + i, Intent(ctx, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, kanji),
+            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+        )
+        val n = NotificationCompat.Builder(ctx, READY_CHANNEL)
+            .setSmallIcon(R.drawable.ic_notif)
+            .setContentTitle(ctx.getString(if (kanji) R.string.kanji_quiz_title else R.string.quiz_title))
+            .setContentText(ctx.getString(R.string.ready_text))
+            .setCategory(NotificationCompat.CATEGORY_REMINDER)
+            .setAutoCancel(true)
+            .setContentIntent(open)
+            .build()
+        try {
+            NotificationManagerCompat.from(ctx).notify(4 + i, n)
+        } catch (_: SecurityException) {
+        }
+    }
+
     fun cancelQuizReminder(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(QUIZ_ID)
 }

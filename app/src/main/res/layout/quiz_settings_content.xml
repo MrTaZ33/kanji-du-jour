@@ -124,6 +124,13 @@ android:layout_height="match_parent">
                     <Button android:id="@+id/q_g240" style="@style/LevelButton.Compact" android:text="@string/quiz_gap_4h" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_ready_notif"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/ready_switch" />
+
                 <LinearLayout
                     android:id="@+id/qs_random"
                     android:layout_width="match_parent"

@@ -92,6 +92,14 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
                 askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
             } else setReminder(on)
         }
+        findViewById<MaterialSwitch>(R.id.q_ready_notif).setOnCheckedChangeListener { _, on ->
+            if (ignoreEvents) return@setOnCheckedChangeListener
+            val set = { v: Boolean -> deck.setReadyNotifOn(a, v); refresh() }
+            if (on && Build.VERSION.SDK_INT >= 33 && !Notifier.canPost(a)) {
+                afterPermission = set
+                askNotif.launch(Manifest.permission.POST_NOTIFICATIONS)
+            } else set(on)
+        }
         findViewById<MaterialSwitch>(R.id.q_streak_warn).setOnCheckedChangeListener { _, on ->
             if (ignoreEvents) return@setOnCheckedChangeListener
             val set = { v: Boolean -> Srs.setStreakWarnOn(a, v); refresh() }
@@ -112,7 +120,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
             if (!ignoreEvents) deck.setMultiFontOn(a, on)
         }
         findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).addOnButtonCheckedListener { _, id, checked ->
-            if (!ignoreEvents && checked) deck.setSessionGap(a, gapButtons.entries.first { it.value == id }.key)
+            if (!ignoreEvents && checked) { deck.setSessionGap(a, gapButtons.entries.first { it.value == id }.key); refresh() }
         }
         findViewById<Button>(R.id.q_reminder_time).setOnClickListener {
             val m = Srs.reminderMinutes(a)
@@ -157,6 +165,10 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialButtonToggleGroup>(R.id.q_new_group).check(newButtons[deck.newPerDay(a)] ?: R.id.q_new10)
         findViewById<MaterialButtonToggleGroup>(R.id.q_sessions_group).check(sessionButtons[deck.maxSessions(a)] ?: R.id.q_s1)
         findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).check(gapButtons[deck.sessionGap(a)] ?: R.id.q_g0)
+        findViewById<MaterialSwitch>(R.id.q_ready_notif).apply {
+            isChecked = deck.readyNotifOn(a) && Notifier.canPost(a)
+            isEnabled = deck.sessionGap(a) > 0
+        }
         findViewById<MaterialSwitch>(R.id.q_streak_warn).isChecked = Srs.streakWarnOn(a) && Notifier.canPost(a)
         ignoreEvents = false
     }

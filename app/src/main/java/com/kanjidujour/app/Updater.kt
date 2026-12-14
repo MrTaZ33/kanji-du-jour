@@ -23,6 +23,7 @@ object Updater {
                 scheduleNextDay(app)
                 scheduleQuizReminder(app)
                 scheduleStreakWarning(app)
+                scheduleQuizReady(app)
             } finally {
                 done?.invoke()
             }
@@ -56,6 +57,24 @@ object Updater {
     }
 
     private const val STREAK_WARNING_HOUR = 21
+
+    /** Quizzes that can notify the end of their pause; the index sets the alarm request code. */
+    val READY_DECKS = listOf(Srs, KanjiSrs)
+
+    /** One alarm per quiz at the end of its pause, or none if its notification is off. */
+    fun scheduleQuizReady(ctx: Context) {
+        val am = ctx.getSystemService(AlarmManager::class.java)
+        READY_DECKS.forEachIndexed { i, deck ->
+            val pi = PendingIntent.getBroadcast(
+                ctx, 3 + i,
+                Intent(ctx, DailyReceiver::class.java).setAction(DailyReceiver.ACTION_QUIZ_READY)
+                    .putExtra(DailyReceiver.EXTRA_DECK, deck.prefsName),
+                PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
+            )
+            val at = deck.readyAt(ctx)
+            if (at == null) am.cancel(pi) else am.setAndAllowWhileIdle(AlarmManager.RTC_WAKEUP, at + 5_000, pi)
+        }
+    }
 
     /** Next quiz reminder at the chosen time, or none if the reminder is off. */
     fun scheduleQuizReminder(ctx: Context) {

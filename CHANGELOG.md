@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.33.0
+- Réglages des quiz, carte du rythme : nouvel interrupteur « Me prévenir à la fin de la pause ». Une notification signale qu'une nouvelle session est possible. Un réglage par quiz (Hiragana, Kanji), actif seulement si une pause est choisie.
+
 ## 2.32.6
 - Fiche kanji, bouton son : « 音 on » prononce maintenant toutes les lectures on, plus seulement la première. « 訓 kun » les prononçait déjà toutes ; une lecture en double n'est plus dite deux fois.
 

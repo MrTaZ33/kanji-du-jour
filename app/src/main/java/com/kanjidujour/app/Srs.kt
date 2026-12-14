@@ -31,7 +31,7 @@ interface Card {
  *  - Hésité : back in the next session (today, or tomorrow once today's are done); interval kept.
  *  - Bon    : interval grows (1 d, 4 d, then × ease ≈ 2.5).
  */
-abstract class Deck<C : Card>(private val prefsName: String, private val file: String) {
+abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     companion object {
         /** "Sessions par jour" set to ∞: sessionsLeft stays huge, the counts are not shown. */
         const val UNLIMITED = Int.MAX_VALUE
@@ -51,7 +51,15 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
     fun setMaxSessions(ctx: Context, v: Int) = prefs(ctx).edit().putInt("max_sessions", v).apply()
     /** Minimum pause between two sessions, in minutes; 0 = none. */
     fun sessionGap(ctx: Context) = prefs(ctx).getInt("session_gap", 0)
-    fun setSessionGap(ctx: Context, v: Int) = prefs(ctx).edit().putInt("session_gap", v).apply()
+    fun setSessionGap(ctx: Context, v: Int) { prefs(ctx).edit().putInt("session_gap", v).apply(); Updater.scheduleQuizReady(ctx) }
+    /** Notification when the pause is over and a new session can start. */
+    fun readyNotifOn(ctx: Context) = prefs(ctx).getBoolean("ready_notif", false)
+    fun setReadyNotifOn(ctx: Context, v: Boolean) { prefs(ctx).edit().putBoolean("ready_notif", v).apply(); Updater.scheduleQuizReady(ctx) }
+    /** When the current pause ends, or null if no notification is due. */
+    fun readyAt(ctx: Context): Long? {
+        val at = prefs(ctx).getLong("last_session_at", 0) + sessionGap(ctx) * 60_000L
+        return at.takeIf { readyNotifOn(ctx) && sessionGap(ctx) > 0 && sessionsLeft(ctx) > 0 && it > System.currentTimeMillis() }
+    }
 
     /** Milliseconds left before the next session may start; 0 when it can start now. */
     fun waitMillis(ctx: Context): Long {
@@ -194,6 +202,7 @@ abstract class Deck<C : Card>(private val prefsName: String, private val file: S
             .putLong("session_day", t).putInt("session_count", sessionsToday(ctx) + 1)
             .putLong("last_session_at", System.currentTimeMillis()).apply()
         p.edit().putInt("best", best(ctx)).apply()
+        Updater.scheduleQuizReady(ctx)
     }
 
     /** Days in a row with a finished session, ending today or yesterday. */

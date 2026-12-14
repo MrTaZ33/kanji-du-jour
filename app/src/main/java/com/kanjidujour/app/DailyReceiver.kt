@@ -13,6 +13,7 @@ class DailyReceiver : BroadcastReceiver() {
             try {
                 if (intent.action == ACTION_QUIZ_REMINDER) Notifier.remindQuiz(context)
                 if (intent.action == ACTION_STREAK_WARNING) Notifier.warnStreak(context)
+                if (intent.action == ACTION_QUIZ_READY) Notifier.quizReady(context, intent.getStringExtra(EXTRA_DECK))
             } finally {
                 pending.finish()
             }
@@ -23,8 +24,11 @@ class DailyReceiver : BroadcastReceiver() {
         const val ACTION_NEW_DAY = "com.kanjidujour.app.NEW_DAY"
         const val ACTION_QUIZ_REMINDER = "com.kanjidujour.app.QUIZ_REMINDER"
         const val ACTION_STREAK_WARNING = "com.kanjidujour.app.STREAK_WARNING"
+        const val ACTION_QUIZ_READY = "com.kanjidujour.app.QUIZ_READY"
+        const val EXTRA_DECK = "deck"
         private val ACTIONS = setOf(
             ACTION_NEW_DAY,
+            ACTION_QUIZ_READY,
             ACTION_STREAK_WARNING,
             ACTION_QUIZ_REMINDER,
             Intent.ACTION_BOOT_COMPLETED,

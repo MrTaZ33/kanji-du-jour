@@ -80,7 +80,7 @@
     <string name="info_notif">Une notification discrète montre le kanji du jour, avec sa lecture et son sens, sur l\'écran verrouillé et dans le volet des notifications.</string>
     <string name="info_widgets"><b>Ajouter un widget</b> : appui long sur l\'écran d\'accueil, Widgets, puis Mainichi.\n\n<b>Tailles</b> : 1×1, 2×1, 2×2, 3×2 et 5×1.\n\n<b>Opacité</b> : transparence du fond des widgets.\n\nSamsung n\'autorise pas les widgets d\'applis externes sur l\'écran verrouillé : utilise le fond d\'écran ou la notification.</string>
     <string name="info_cards">Choisis les écritures et les catégories à réviser, séparément pour les hiragana et les katakana. Les catégories désactivées ne sortent pas dans le quiz.\n\n<b>Monographes</b> : あ, か…\n<b>Monographes diacritiques</b> : が, ぱ…\n<b>Digrammes</b> : きゃ, しゅ…\n<b>Digrammes diacritiques</b> : ぎゃ, じゅ, ぴょ…</string>
-    <string name="info_pace"><b>Cartes par session</b> : le maximum de cartes d\'une session. D\'abord les cartes à revoir, les plus en retard en premier, puis des nouvelles cartes dans les places restantes. Celles qui ne tiennent pas passent à la session suivante.\n\n<b>Sessions par jour</b> : combien de sessions tu peux faire dans la journée. ∞ : sans limite.\n\n<b>Pause entre deux sessions</b> : la session suivante s\'ouvre seulement une fois ce temps passé.\n\n<b>Nouvelles cartes au hasard</b> (Hiragana quiz) : les nouvelles cartes sont tirées dans toutes les catégories, et la session est mélangée. Pratique si tu connais déjà une partie des kana.</string>
+    <string name="info_pace"><b>Cartes par session</b> : le maximum de cartes d\'une session. D\'abord les cartes à revoir, les plus en retard en premier, puis des nouvelles cartes dans les places restantes. Celles qui ne tiennent pas passent à la session suivante.\n\n<b>Sessions par jour</b> : combien de sessions tu peux faire dans la journée. ∞ : sans limite.\n\n<b>Pause entre deux sessions</b> : la session suivante s\'ouvre seulement une fois ce temps passé. Avec <b>Me prévenir à la fin de la pause</b>, une notification te le signale (un réglage par quiz).\n\n<b>Nouvelles cartes au hasard</b> (Hiragana quiz) : les nouvelles cartes sont tirées dans toutes les catégories, et la session est mélangée. Pratique si tu connais déjà une partie des kana.</string>
     <string name="info_reminder">Une notification te rappelle de faire ton quiz à l\'heure choisie. Elle n\'apparaît pas si tu as déjà fini les cartes du jour.</string>
     <string name="info_streak">La flamme compte les jours d\'affilée avec au moins une session finie.\n\n<b>Alerte du soir</b> : vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit. Vaut pour les deux quiz.</string>
     <string name="info_display"><b>Polices variées</b> : chaque carte s\'affiche dans une police tirée au hasard (arrondie, crayon, feutre ou pinceau). Ton œil s\'habitue aux différentes formes d\'un même caractère.\n\nDésactivé, le quiz garde la police japonaise choisie dans l\'onglet Kanji du jour.</string>
@@ -157,6 +157,9 @@
     <string name="jp_font">Police japonaise</string>
     <string name="jp_font_sample">日本語 あいう  ·  %1$s</string>
     <string name="kana_listen">Écouter le kana</string>
+    <string name="ready_channel">Fin de la pause du quiz</string>
+    <string name="ready_switch">Me prévenir à la fin de la pause</string>
+    <string name="ready_text">La pause est finie, une nouvelle session t\'attend.</string>
     <string name="quiz_channel">Rappel du quiz</string>
     <string name="quiz_random">Nouvelles cartes au hasard</string>
     <string name="quiz_new_per_day">Cartes par session</string>
