@@ -14,6 +14,7 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 - Quiz : l'en-tête est plus compact (flamme à gauche, compteurs à droite) et les tuiles « Progression par type de session » tiennent sur une rangée qu'on fait défiler. Le tableau des kana s'affiche sans faire défiler l'écran. L'aide et la légende des couleurs passent dans un bouton ⓘ ; la légende reste aussi sous le tableau.
 - Quiz : la carte montre le caractère dans un carré 田字格, et les cases du tableau ont des coins arrondis.
 - Tracé et leçons : le caractère est lui aussi dans un carré 田字格.
+- Réglages : les cartes laissent place à des sections séparées par un trait fin. Le choix sélectionné (niveaux, position, taille) se remplit à l'encre. Les polices s'affichent en tuiles, deux par ligne, avec un aperçu et leur nom.
 
 ## 2.37.0
 - Accueil : le titre « Mainichi » devient le logo 毎日 en sceau rouge, comme l'icône de l'appli, avec le numéro de version en petit à côté.

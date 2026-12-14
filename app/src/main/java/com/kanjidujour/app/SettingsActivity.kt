@@ -7,7 +7,7 @@ import android.os.Bundle
 import android.view.View
 import android.widget.Button
 import android.widget.CompoundButton
-import android.widget.RadioGroup
+import android.widget.GridLayout
 import android.widget.ImageView
 import android.widget.Toast
 import androidx.activity.result.PickVisualMediaRequest
@@ -77,23 +77,37 @@ class SettingsActivity : AppCompatActivity() {
                 Updater.refreshAll(this@SettingsActivity)  // widgets, notification, wallpaper
             }
         }
-        val fontGroup = findViewById<RadioGroup>(R.id.font_group)
-        JpFont.choices.forEachIndexed { i, c ->
-            fontGroup.addView(MaterialRadioButton(this).apply {
-                id = View.generateViewId()
-                tag = i
-                text = getString(R.string.jp_font_sample, c.name)
+        // one tile per font, two per row: a sample in the font, its name below
+        val fontGroup = findViewById<GridLayout>(R.id.font_group)
+        val dp = resources.displayMetrics.density
+        val tiles = JpFont.choices.mapIndexed { i, c ->
+            MaterialRadioButton(this).apply {
+                buttonDrawable = null
+                setBackgroundResource(R.drawable.bg_choice)
+                setPadding((12 * dp).toInt(), (10 * dp).toInt(), (12 * dp).toInt(), (10 * dp).toInt())
+                minHeight = (72 * dp).toInt()
                 typeface = ResourcesCompat.getFont(this@SettingsActivity, c.bold)
-                textSize = 18f
-                minHeight = (56 * resources.displayMetrics.density).toInt()
+                textSize = 20f
+                val sample = getString(R.string.jp_font_sample_short)
+                text = android.text.SpannableString(sample + "\n" + c.name).apply {
+                    val name = sample.length + 1
+                    setSpan(android.text.style.RelativeSizeSpan(0.6f), name, length, 0)
+                    setSpan(android.text.style.ForegroundColorSpan(
+                        com.google.android.material.color.MaterialColors.getColor(this@SettingsActivity,
+                            com.google.android.material.R.attr.colorOnSurfaceVariant, 0)), name, length, 0)
+                }
                 isChecked = i == Settings.jpFont(this@SettingsActivity)
-            })
+                layoutParams = GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f))
+                    .apply { width = 0; val m = (4 * dp).toInt(); setMargins(m, m, m, m) }
+            }.also { fontGroup.addView(it) }
         }
-        fontGroup.setOnCheckedChangeListener { group, id ->
-            val i = group.findViewById<View>(id)?.tag as? Int ?: return@setOnCheckedChangeListener
-            if (i == Settings.jpFont(this)) return@setOnCheckedChangeListener
-            Settings.setJpFont(this, i)
-            wallpaperChanged()
+        tiles.forEachIndexed { i, tile ->
+            tile.setOnClickListener {
+                tiles.forEachIndexed { j, t -> t.isChecked = j == i }
+                if (i == Settings.jpFont(this)) return@setOnClickListener
+                Settings.setJpFont(this, i)
+                wallpaperChanged()
+            }
         }
         val tabs = findViewById<TabLayout>(R.id.settings_tabs)
         tabs.addOnTabSelectedListener(object : TabLayout.OnTabSelectedListener {

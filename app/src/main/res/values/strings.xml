@@ -163,7 +163,7 @@
     <string name="romaji_title">Romaji</string>
     <string name="romaji_switch">Afficher le romaji</string>
     <string name="jp_font">Police japonaise</string>
-    <string name="jp_font_sample">日本語 あいう  ·  %1$s</string>
+    <string name="jp_font_sample_short">日本語 あいう</string>
     <string name="kana_listen">Écouter le kana</string>
     <string name="ready_channel">Fin de la pause du quiz</string>
     <string name="ready_switch">Me prévenir à la fin de la pause</string>

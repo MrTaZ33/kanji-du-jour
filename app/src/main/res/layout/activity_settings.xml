@@ -50,7 +50,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:orientation="vertical"
-                android:padding="16dp">
+                android:paddingHorizontal="16dp"
+                android:paddingBottom="16dp">
 
                 <!-- Romaji shown or hidden in the whole app -->
                 <com.google.android.material.card.MaterialCardView style="@style/SettingsCard">
@@ -82,11 +83,11 @@
                             android:text="@string/jp_font"
                             android:tag="@string/info_font" />
 
-                        <RadioGroup
+                        <GridLayout
                             android:id="@+id/font_group"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp" />
+                            android:columnCount="2" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
@@ -159,7 +160,7 @@
 
                             <Button
                                 android:id="@+id/btn_pick"
-                                style="@style/Widget.Material3.Button.TonalButton"
+                                style="?attr/materialButtonOutlinedStyle"
                                 android:layout_width="0dp"
                                 android:layout_height="48dp"
                                 android:layout_marginEnd="8dp"
@@ -213,8 +214,9 @@
 
                         <Button
                             android:id="@+id/btn_apply"
+                            style="@style/Widget.Material3.Button.TonalButton"
                             android:layout_width="match_parent"
-                            android:layout_height="56dp"
+                            android:layout_height="48dp"
                             android:layout_marginTop="16dp"
                             android:text="@string/wp_apply" />
                     </LinearLayout>
