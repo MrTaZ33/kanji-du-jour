@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.app.TaskStackBuilder
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -72,10 +73,7 @@ object Notifier {
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(QUIZ_CHANNEL, ctx.getString(R.string.quiz_channel), NotificationManager.IMPORTANCE_DEFAULT)
         )
-        val open = PendingIntent.getActivity(
-            ctx, 1, Intent(ctx, QuizActivity::class.java),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val open = quizIntent(ctx, 1, Intent(ctx, QuizActivity::class.java))
         val n = NotificationCompat.Builder(ctx, QUIZ_CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
             .setContentTitle(ctx.getString(R.string.quiz_title))
@@ -107,10 +105,7 @@ object Notifier {
             NotificationChannel(STREAK_CHANNEL, ctx.getString(R.string.streak_channel), NotificationManager.IMPORTANCE_DEFAULT)
         )
         val kanjiOnly = lines.size == 1 && !(Srs.streak(ctx) > 0 && !Srs.studiedToday(ctx))
-        val open = PendingIntent.getActivity(
-            ctx, 2, Intent(ctx, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, kanjiOnly),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val open = quizIntent(ctx, 2, Intent(ctx, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, kanjiOnly))
         val text = lines.joinToString("\n")
         val n = NotificationCompat.Builder(ctx, STREAK_CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
@@ -140,10 +135,7 @@ object Notifier {
         ctx.getSystemService(NotificationManager::class.java).createNotificationChannel(
             NotificationChannel(READY_CHANNEL, ctx.getString(R.string.ready_channel), NotificationManager.IMPORTANCE_DEFAULT)
         )
-        val open = PendingIntent.getActivity(
-            ctx, 3 + i, Intent(ctx, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, kanji),
-            PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE
-        )
+        val open = quizIntent(ctx, 3 + i, Intent(ctx, QuizActivity::class.java).putExtra(QuizActivity.EXTRA_KANJI, kanji))
         val n = NotificationCompat.Builder(ctx, READY_CHANNEL)
             .setSmallIcon(R.drawable.ic_notif)
             .setContentTitle(ctx.getString(if (kanji) R.string.kanji_quiz_title else R.string.quiz_title))
@@ -157,6 +149,11 @@ object Notifier {
         } catch (_: SecurityException) {
         }
     }
+
+    /** Opens the quiz above the home screen in a fresh task: Back then leads home, not to a quiz left open before. */
+    private fun quizIntent(ctx: Context, code: Int, intent: Intent): PendingIntent =
+        TaskStackBuilder.create(ctx).addNextIntentWithParentStack(intent)
+            .getPendingIntent(code, PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE)!!
 
     fun cancelQuizReminder(ctx: Context) = NotificationManagerCompat.from(ctx).cancel(QUIZ_ID)
 }

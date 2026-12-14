@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.37.0
+- Accueil : le titre « Mainichi » devient le logo 毎日 en sceau rouge, comme l'icône de l'appli, avec le numéro de version en petit à côté.
+- Notifications de quiz : après un toucher sur la notification, le bouton retour mène à l'accueil, et plus à un quiz resté ouvert.
+
 ## 2.36.6
 - La tuile « Ensemble » s'appelle maintenant « Total, tous types », plus clair sur le cumul des types de session.
 

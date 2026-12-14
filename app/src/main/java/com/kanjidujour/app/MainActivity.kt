@@ -28,6 +28,8 @@ class MainActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setScreen(R.layout.activity_main, showUp = false)
+        supportActionBar?.setDisplayShowTitleEnabled(false)  // the 毎日 seal stands in for the title
+        findViewById<TextView>(R.id.version).text = "v" + packageManager.getPackageInfo(packageName, 0).versionName
         fontAtCreate = Settings.jpFont(this)
         // The header (kanji + reading) takes the height left in the card, so the card never scrolls;
         // the kanji fills its half of the header.
