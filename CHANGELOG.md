@@ -8,7 +8,7 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
-## 2.37.1
+## 2.37.2
 - Refonte visuelle, style papier et encre : boutons aux coins de 12 dp, cartes de 20 dp, titres en Noto Serif JP, barres de progression en vert. Les grands caractères s'inscrivent dans un carré 田字格 (croix en pointillés) : accueil, carte de quiz, tracé, leçons.
 - Accueil : la fiche du kanji est posée sur le papier, sans carte. Le niveau JLPT devient un sceau rond au contour vermillon, sur le coin du carré. Les boutons « Ordre des traits » et « Écouter » passent sous le sens. « Mots », « Lectures » et « Kanji » ont chacun leur étiquette et un trait dessous. La progression affiche le niveau à gauche et le compte de kanji à droite. Les boutons de quiz commencent par あ et 字 ; le quiz kanji a un contour encre.
 - Quiz : en-tête compact, avec la série dans un cercle (flamme et nombre de jours). Les types de session tiennent sur une rangée qu'on fait défiler, avec le nom et le pourcentage sur une ligne ; un type désactivé a une bordure en pointillés et un signe pause. Le tableau des kana s'affiche sans faire défiler l'écran, en cases carrées ; les cases pas encore vues sont beiges. Le sceau 合格 pas encore obtenu est un simple contour pâle. La légende devient 4 pastilles de couleur, et l'aide passe dans un bouton ⓘ. Un engrenage ouvre les réglages du quiz.
@@ -16,6 +16,13 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 - Tracé : sélecteur Hiragana / Katakana / Kanji à l'encre, « Modèle » devient un bouton à cocher, le verdict s'affiche dans un bandeau coloré (vert, orange ou rouge clair).
 - Leçons : les étapes forment une liste séparée par des traits. Le cachet 合格 marque les étapes : en contour une fois lue, en vermillon une fois faite, en vert une fois maîtrisée. Une étape fermée n'est plus grisée : le cadenas et la ligne « S'ouvre… » suffisent. La prochaine étape conseillée s'affiche en haut, en bouton vermillon.
 - Réglages : des sections séparées par un trait remplacent les cartes. Les choix (niveaux, position, taille) sont des boutons séparés ; celui qui est choisi se remplit à l'encre. Les polices s'affichent en tuiles, deux par ligne, avec un aperçu et leur nom.
+
+## 2.37.1
+- Refonte visuelle, style papier et encre : boutons aux coins de 12 dp, cartes de 20 dp, titres en Noto Serif JP, barres de progression en vert.
+- Accueil : le kanji s'inscrit dans un carré 田字格 (croix en pointillés). Les boutons « Ordre des traits » et « Écouter » passent sous le sens. Les lignes « Mots », « Lectures » et « Kanji » ont chacune leur étiquette.
+- Quiz : l'en-tête est plus compact (flamme à gauche, compteurs à droite) et les tuiles « Progression par type de session » tiennent sur une rangée qu'on fait défiler. Le tableau des kana s'affiche sans faire défiler l'écran. L'aide et la légende des couleurs passent dans un bouton ⓘ ; la légende reste aussi sous le tableau.
+- Quiz : la carte montre le caractère dans un carré 田字格, et les cases du tableau ont des coins arrondis.
+- Tracé et leçons : le caractère est lui aussi dans un carré 田字格.
 
 ## 2.37.0
 - Accueil : le titre « Mainichi » devient le logo 毎日 en sceau rouge, comme l'icône de l'appli, avec le numéro de version en petit à côté.
