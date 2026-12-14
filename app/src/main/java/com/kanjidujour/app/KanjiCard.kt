@@ -95,6 +95,14 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
         fun showDialog(activity: AppCompatActivity, k: Kanji, extra: View? = null) {
             val root = activity.layoutInflater.inflate(R.layout.kanji_card, null)
             val card = KanjiCard(activity, root).apply { bind(k) }
+            // no height to share here, unlike the home screen: the meaning gets its full lines, the header grows
+            root.findViewById<android.widget.TextView>(R.id.d_meaning).apply {
+                androidx.core.widget.TextViewCompat.setAutoSizeTextTypeWithDefaults(this, android.widget.TextView.AUTO_SIZE_TEXT_TYPE_NONE)
+                setTextSize(android.util.TypedValue.COMPLEX_UNIT_SP, 16f)
+                layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { topMargin = (8 * resources.displayMetrics.density).toInt() }
+                (parent as View).layoutParams = (parent as View).layoutParams.apply { height = LinearLayout.LayoutParams.WRAP_CONTENT }
+            }
             // the kanji stays in sight; what is below it scrolls when the popup is too short
             val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
             while (card.detail.childCount > 1) card.detail.getChildAt(1).let { card.detail.removeView(it); body.addView(it) }

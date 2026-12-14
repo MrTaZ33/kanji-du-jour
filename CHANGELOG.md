@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.38.1
+- Fiche d'un kanji en fenêtre : le sens s'affiche en entier, sur autant de lignes qu'il faut, au-dessus des boutons Traits et Écouter. Il n'est plus coupé.
+
 ## 2.38.0
 - Réglages : nouveau choix du thème, Téléphone, Clair ou Sombre. L'onglet « Kanji du jour » s'appelle maintenant « Général ».
 - Réglages : les tuiles de police ont toutes la même taille ; « Choisir mon image » et « Près de l'horloge » ne sont plus coupés.
