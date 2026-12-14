@@ -88,7 +88,7 @@
     <string name="info_pace"><b>Cartes par session</b> : le maximum de cartes d\'une session. D\'abord les cartes à revoir, les plus en retard en premier, puis des nouvelles cartes dans les places restantes. Celles qui ne tiennent pas passent à la session suivante.\n\n<b>Sessions par jour</b> : combien de sessions tu peux faire dans la journée. ∞ : sans limite.\n\n<b>Pause entre deux sessions</b> : la session suivante s\'ouvre seulement une fois ce temps passé. Avec <b>Me prévenir à la fin de la pause</b>, une notification te le signale (un réglage par quiz).\n\n<b>Nouvelles cartes au hasard</b> (Hiragana quiz) : les nouvelles cartes sont tirées dans toutes les catégories, et la session est mélangée. Pratique si tu connais déjà une partie des kana.</string>
     <string name="info_reminder">Une notification te rappelle de faire ton quiz à l\'heure choisie. Elle n\'apparaît pas si tu as déjà fini les cartes du jour.</string>
     <string name="info_streak">La flamme compte les jours d\'affilée avec au moins une session finie.\n\n<b>Alerte du soir</b> : vers 21 h 30, une notification te prévient si ta série va s\'arrêter à minuit. Vaut pour les deux quiz.</string>
-    <string name="info_display"><b>Polices variées</b> : chaque carte s\'affiche dans une police tirée au hasard (arrondie, crayon, feutre ou pinceau). Ton œil s\'habitue aux différentes formes d\'un même caractère.\n\nDésactivé, le quiz garde la police japonaise choisie dans l\'onglet Kanji du jour.</string>
+    <string name="info_display"><b>Polices variées</b> : chaque carte s\'affiche dans une police tirée au hasard (arrondie, crayon, feutre ou pinceau). Ton œil s\'habitue aux différentes formes d\'un même caractère.\n\nDésactivé, le quiz garde la police japonaise choisie dans l\'onglet Général.</string>
     <string name="quiz_modes_help"><b>Classique</b> : tu vois le caractère et tu dis sa lecture.\n\n<b>Retrouver par l\'écrit</b> : on te donne le romaji (kana), ou le sens et la lecture (kanji). Tu retrouves le caractère parmi 4.\n\n<b>Retrouver à l\'oreille</b> : tu entends seulement le son. Tu retrouves le caractère parmi 4. Il faut une voix japonaise sur le téléphone.\n\n<b>Retrouver la clé</b> (kanji seulement) : tu vois le kanji et tu retrouves sa clé parmi 4.\n\n<b>Tracé</b> : tu entends le son, avec le romaji ou la lecture, et tu dessines le caractère de mémoire. Tu notes toi-même, avec l\'avis de l\'appli.\n\nChaque session prend au hasard un des types activés : tu le découvres à la première carte. Au moins un type reste activé.\n\nChaque type a sa propre progression : un caractère réussi en Classique reste à apprendre en Tracé. La progression d\'avant cette version compte pour Classique.</string>
     <string name="quiz_listen_prompt">Écoute, puis choisis</string>
     <string name="quiz_trace_done">J\'ai fini</string>
@@ -158,7 +158,11 @@
     <string name="quiz_wait">Prochaine session à %1$s · %2$d/%3$d restantes</string>
     <string name="qs_streak">Flamme</string>
     <string name="streak_warn_switch">Alerte du soir</string>
-    <string name="tab_daily">Kanji du jour</string>
+    <string name="tab_daily">Général</string>
+    <string name="theme_title">Thème</string>
+    <string name="theme_system">Téléphone</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
     <string name="settings_notif">Notification</string>
     <string name="qs_display">Affichage</string>
     <string name="quiz_multi_font">Polices variées</string>
@@ -197,6 +201,8 @@
     <string name="quiz_kind_kata">KATAKANA</string>
     <string name="quiz_kind_kanji">KANJI · N%1$d</string>
     <string name="kanji_quiz_title">Kanji quiz</string>
+    <string name="home_due">%1$d carte(s)</string>
+    <string name="home_locked">%1$d / %2$d</string>
     <string name="kanji_quiz_open">Kanji quiz</string>
     <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s)</string>
     <string name="kanji_quiz_locked">Le Kanji quiz s\'ouvre quand tu as vu %1$d kanji.\nTu en as vu %2$d.</string>

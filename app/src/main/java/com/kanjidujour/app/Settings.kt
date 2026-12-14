@@ -13,6 +13,15 @@ object Settings {
     fun showRomaji(ctx: Context) = prefs(ctx).getBoolean("romaji", true)
     fun setShowRomaji(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("romaji", v).apply()
 
+    /** App theme: 0 = the phone's, 1 = light, 2 = dark. */
+    fun theme(ctx: Context) = prefs(ctx).getInt("theme", 0)
+    fun setTheme(ctx: Context, v: Int) { prefs(ctx).edit().putInt("theme", v).apply(); applyTheme(ctx) }
+    fun applyTheme(ctx: Context) = androidx.appcompat.app.AppCompatDelegate.setDefaultNightMode(when (theme(ctx)) {
+        1 -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_NO
+        2 -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_YES
+        else -> androidx.appcompat.app.AppCompatDelegate.MODE_NIGHT_FOLLOW_SYSTEM
+    })
+
     /** Index of the app's Japanese font in [JpFont.choices]. */
     fun jpFont(ctx: Context) = prefs(ctx).getInt("jp_font", 0)
     fun setJpFont(ctx: Context, v: Int) = prefs(ctx).edit().putInt("jp_font", v).apply()

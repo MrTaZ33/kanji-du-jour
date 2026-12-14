@@ -95,7 +95,12 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
         fun showDialog(activity: AppCompatActivity, k: Kanji, extra: View? = null) {
             val root = activity.layoutInflater.inflate(R.layout.kanji_card, null)
             val card = KanjiCard(activity, root).apply { bind(k) }
-            extra?.let { card.detail.addView(it) }
+            // the kanji stays in sight; what is below it scrolls when the popup is too short
+            val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
+            while (card.detail.childCount > 1) card.detail.getChildAt(1).let { card.detail.removeView(it); body.addView(it) }
+            extra?.let { body.addView(it) }
+            card.detail.addView(androidx.core.widget.NestedScrollView(activity).apply { addView(body) },
+                LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
             MaterialAlertDialogBuilder(activity)
                 .setView(root)
                 .setPositiveButton(R.string.ok, null)

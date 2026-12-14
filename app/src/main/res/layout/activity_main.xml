@@ -106,23 +106,33 @@
         android:paddingTop="8dp"
         android:paddingBottom="16dp">
 
-        <FrameLayout
+        <!-- The two quizzes side by side: glyph, name, cards due on a second line, streak at the end -->
+        <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+        <FrameLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="8dp"
+            android:layout_weight="1">
 
             <Button
                 android:id="@+id/btn_quiz"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="64dp"
                 android:gravity="start|center_vertical"
-                android:paddingStart="52dp"
+                android:maxLines="2"
+                android:paddingStart="40dp"
+                android:paddingEnd="8dp"
                 android:text="@string/quiz_open" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:elevation="4dp"
                 android:fontFamily="?attr/jpFontRegular"
                 android:importantForAccessibility="no"
@@ -130,13 +140,14 @@
                 android:textColor="?attr/colorOnPrimary"
                 android:textSize="20sp" />
 
-            <!-- Streak flame over the button's end; not clickable, taps reach the button -->
+            <!-- Streak flame at the end of the second line; not clickable, taps reach the button -->
             <LinearLayout
                 android:id="@+id/quiz_streak"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="16dp"
+                android:layout_gravity="end|bottom"
+                android:layout_marginBottom="12dp"
+                android:layout_marginEnd="10dp"
                 android:elevation="4dp"
                 android:gravity="center_vertical"
                 android:importantForAccessibility="no"
@@ -159,17 +170,19 @@
         </FrameLayout>
 
         <FrameLayout
-            android:layout_width="match_parent"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="8dp">
+            android:layout_weight="1">
 
             <Button
                 android:id="@+id/btn_kanji_quiz"
                 style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
-                android:layout_height="56dp"
+                android:layout_height="64dp"
                 android:gravity="start|center_vertical"
-                android:paddingStart="52dp"
+                android:maxLines="2"
+                android:paddingStart="40dp"
+                android:paddingEnd="8dp"
                 android:text="@string/kanji_quiz_open"
                 android:textColor="?attr/colorOnSurface"
                 app:strokeColor="?attr/colorOnSurface" />
@@ -178,7 +191,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="start|center_vertical"
-                android:layout_marginStart="16dp"
+                android:layout_marginStart="12dp"
                 android:elevation="4dp"
                 android:fontFamily="?attr/jpFontRegular"
                 android:importantForAccessibility="no"
@@ -186,13 +199,14 @@
                 android:textColor="?attr/colorOnSurface"
                 android:textSize="20sp" />
 
-            <!-- Streak flame over the button's end; not clickable, taps reach the button -->
+            <!-- Streak flame at the end of the second line; not clickable, taps reach the button -->
             <LinearLayout
                 android:id="@+id/kquiz_streak"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_gravity="end|center_vertical"
-                android:layout_marginEnd="16dp"
+                android:layout_gravity="end|bottom"
+                android:layout_marginBottom="12dp"
+                android:layout_marginEnd="10dp"
                 android:elevation="4dp"
                 android:gravity="center_vertical"
                 android:importantForAccessibility="no"
@@ -213,6 +227,7 @@
                     android:textStyle="bold" />
             </LinearLayout>
         </FrameLayout>
+        </LinearLayout>
 
         <!-- Free practice and lessons, side by side -->
         <LinearLayout

@@ -8,7 +8,14 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
-## 2.37.3
+## 2.38.0
+- Réglages : nouveau choix du thème, Téléphone, Clair ou Sombre. L'onglet « Kanji du jour » s'appelle maintenant « Général ».
+- Réglages : les tuiles de police ont toutes la même taille ; « Choisir mon image » et « Près de l'horloge » ne sont plus coupés.
+- Accueil : Hiragana quiz et Kanji quiz côte à côte, avec les cartes du jour sur une seconde ligne ; le compte des kanji vus perd sa mention « kanji vus ». La fiche du kanji gagne de la place.
+- Quiz : le type de progression choisi est gardé, par quiz, même après un redémarrage, et changer de type ne fait plus remonter l'écran ni la rangée de tuiles.
+- Quiz à choix : la coche ou la croix se place dans le coin du bouton, la réponse ne bouge plus.
+- Fiche d'un kanji en fenêtre : si tout ne tient pas, le bas défile sous le kanji.
+- Tracé : un petit espace sépare Hiragana, Katakana et Kanji vus.
 - Accueil : le sceau du niveau JLPT n'est plus coupé en haut du carré.
 - Accueil : les boutons « Ordre des traits » et « Écouter » restent visibles sous un sens long. La lecture et le romaji sont un peu plus petits, et le sens se réduit si la place manque.
 

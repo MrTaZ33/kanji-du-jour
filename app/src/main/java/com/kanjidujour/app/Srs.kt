@@ -86,6 +86,9 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     }
     /** Session types this deck offers (QuizActivity.MODE_*): all but the radical one. */
     open val modes: List<Int> = listOf(0, 1, 2, 3)
+    /** Session type whose progress the quiz grids show, kept across launches; null = total of all types. */
+    fun gridMode(ctx: Context): Int? = prefs(ctx).getInt("grid_mode", -1).takeIf { it >= 0 }
+    fun setGridMode(ctx: Context, m: Int?) = prefs(ctx).edit().putInt("grid_mode", m ?: -1).apply()
     /** Session types to show progress for: switched on, or already practised. */
     fun modesShown(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) || states(ctx, it).isNotEmpty() }
     private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace", "mode_listen", "mode_radical")

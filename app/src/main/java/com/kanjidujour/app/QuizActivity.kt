@@ -249,8 +249,12 @@ class QuizActivity : AppCompatActivity() {
         }
     }
 
-    /** Session type whose progress the grids show; null = the best of all types. */
-    private var gridMode: Int? = null
+    /** Session type whose progress the grids show; null = the total of all types. Saved per quiz. */
+    private var gridMode: Int?
+        get() = deck.gridMode(this)
+        set(v) = deck.setGridMode(this, v)
+    /** Sideways scroll of the tiles, kept when a tile is picked (the row is rebuilt). */
+    private var tilesScrollX = 0
     private val modeNames by lazy {
         listOf(R.string.quiz_mode_classic, R.string.quiz_reverse_short, R.string.trace_short, R.string.quiz_listen_short, R.string.quiz_radical_short).map { getString(it) }
     }
@@ -314,7 +318,15 @@ class QuizActivity : AppCompatActivity() {
                 isSelected = selected
                 contentDescription = getString(R.string.quiz_mode_pct, name, pct) + if (off) ", " + getString(R.string.quiz_mode_off) else ""
                 importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
-                setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
+                setOnClickListener {
+                    if (gridMode == m) return@setOnClickListener
+                    gridMode = m
+                    tilesScrollX = (grid.parent as View).scrollX
+                    val home = findViewById<View>(R.id.q_home)
+                    val y = home.scrollY
+                    buildGrids()
+                    home.post { home.scrollTo(0, y) }  // the page stays where it was
+                }
                 // name, pause sign when off, and the share on one line
                 addView(LinearLayout(context).apply {
                     gravity = Gravity.CENTER_VERTICAL
@@ -350,6 +362,8 @@ class QuizActivity : AppCompatActivity() {
             isHorizontalScrollBarEnabled = false
             clipToPadding = false
             addView(grid)
+            val x = tilesScrollX
+            post { scrollTo(x, 0) }
         }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
@@ -653,7 +667,7 @@ class QuizActivity : AppCompatActivity() {
             b.typeface = if (multiFont && !radical) quizFonts.random() else serif
             b.isEnabled = true
             b.backgroundTintList = choiceTint
-            (b as com.google.android.material.button.MaterialButton).apply { strokeColor = choiceStroke; strokeWidth = dp(1); icon = null }
+            (b as com.google.android.material.button.MaterialButton).apply { strokeColor = choiceStroke; strokeWidth = dp(1); icon = null; foreground = null }
             b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
             b.setOnClickListener { pick(card, option ?: return@setOnClickListener, options) }
         }
@@ -786,9 +800,15 @@ class QuizActivity : AppCompatActivity() {
                 backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, fill))
                 strokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, line))
                 strokeWidth = dp(2)
-                setIconResource(sign)
-                iconTint = strokeColor
-                iconSize = dp(20)
+                // the sign sits in the top corner, over the button: the text does not move
+                foreground = android.graphics.drawable.LayerDrawable(arrayOf(
+                    ContextCompat.getDrawable(context, sign)!!.mutate().apply { setTint(ContextCompat.getColor(context, line)) }
+                )).apply {
+                    setLayerGravity(0, Gravity.TOP or Gravity.END)
+                    setLayerSize(0, dp(20), dp(20))
+                    setLayerInsetTop(0, dp(8))
+                    setLayerInsetEnd(0, dp(8))
+                }
                 setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface))
             }
         }

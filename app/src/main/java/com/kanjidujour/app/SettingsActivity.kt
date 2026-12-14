@@ -85,7 +85,10 @@ class SettingsActivity : AppCompatActivity() {
                 buttonDrawable = null
                 setBackgroundResource(R.drawable.bg_choice)
                 setPadding((12 * dp).toInt(), (10 * dp).toInt(), (12 * dp).toInt(), (10 * dp).toInt())
-                minHeight = (72 * dp).toInt()
+                // same size for every tile: one line of sample, one line of name
+                maxLines = 2
+                gravity = android.view.Gravity.CENTER_VERTICAL or android.view.Gravity.START
+                ellipsize = android.text.TextUtils.TruncateAt.END
                 typeface = ResourcesCompat.getFont(this@SettingsActivity, c.bold)
                 textSize = 20f
                 val sample = getString(R.string.jp_font_sample_short)
@@ -98,7 +101,7 @@ class SettingsActivity : AppCompatActivity() {
                 }
                 isChecked = i == Settings.jpFont(this@SettingsActivity)
                 layoutParams = GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f))
-                    .apply { width = 0; val m = (4 * dp).toInt(); setMargins(m, m, m, m) }
+                    .apply { width = 0; height = (76 * dp).toInt(); val m = (4 * dp).toInt(); setMargins(m, m, m, m) }
             }.also { fontGroup.addView(it) }
         }
         tiles.forEachIndexed { i, tile ->
@@ -173,6 +176,14 @@ class SettingsActivity : AppCompatActivity() {
                     Updater.refreshAll(this@SettingsActivity)
                 }
             })
+        }
+        val themeButtons = listOf(R.id.theme_system, R.id.theme_light, R.id.theme_dark)
+        findViewById<com.google.android.material.button.MaterialButtonToggleGroup>(R.id.theme_group).apply {
+            check(themeButtons[Settings.theme(this@SettingsActivity)])
+            addOnButtonCheckedListener { _, id, checked ->
+                if (checked && themeButtons.indexOf(id) != Settings.theme(this@SettingsActivity))
+                    Settings.setTheme(this@SettingsActivity, themeButtons.indexOf(id))  // AppCompat recreates the open screens
+            }
         }
         posGroup = findViewById(R.id.pos_group)
         sizeGroup = findViewById(R.id.size_group)

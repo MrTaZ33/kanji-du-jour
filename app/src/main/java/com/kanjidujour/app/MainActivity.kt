@@ -128,12 +128,15 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.progress_count).text = getString(R.string.progress_count, pos, total)
                 findViewById<View>(R.id.progress_row).contentDescription = getString(R.string.progress_fmt, lvl, pos, total)
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
-                findViewById<Button>(R.id.btn_quiz).text =
-                    if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open)
-                findViewById<Button>(R.id.btn_kanji_quiz).text = when {
-                    kanjiSeen < kanjiUnlockAt -> getString(R.string.kanji_quiz_open_locked, kanjiSeen, kanjiUnlockAt)
-                    kanjiTodo > 0 -> getString(R.string.kanji_quiz_open_due, kanjiTodo)
-                    else -> getString(R.string.kanji_quiz_open)
+                quizButton(R.id.btn_quiz, getString(R.string.quiz_open),
+                    if (todo > 0) getString(R.string.home_due, todo) else null,
+                    if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open))
+                when {
+                    kanjiSeen < kanjiUnlockAt -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open),
+                        getString(R.string.home_locked, kanjiSeen, kanjiUnlockAt), getString(R.string.kanji_quiz_open_locked, kanjiSeen, kanjiUnlockAt))
+                    kanjiTodo > 0 -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open),
+                        getString(R.string.home_due, kanjiTodo), getString(R.string.kanji_quiz_open_due, kanjiTodo))
+                    else -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open), null, getString(R.string.kanji_quiz_open))
                 }
                 showStreak(R.id.quiz_streak, R.id.quiz_flame, R.id.quiz_count, kanaStreak, onFilled = true, visible = true)
                 showStreak(R.id.kquiz_streak, R.id.kquiz_flame, R.id.kquiz_count, kanjiStreak, onFilled = false,
@@ -141,5 +144,13 @@ class MainActivity : AppCompatActivity() {
             }
         }
         Updater.refreshAll(this)
+    }
+
+    /** Half-width quiz button: its name, and below in smaller type the cards due (or the unlock count). */
+    private fun quizButton(id: Int, name: String, status: String?, description: String) = findViewById<Button>(id).apply {
+        text = if (status == null) name else android.text.SpannableString("$name\n$status").apply {
+            setSpan(android.text.style.RelativeSizeSpan(0.85f), name.length + 1, length, 0)
+        }
+        contentDescription = description
     }
 }
