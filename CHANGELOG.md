@@ -8,6 +8,13 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.37.1
+- Refonte visuelle, style papier et encre : boutons aux coins de 12 dp, cartes de 20 dp, titres en Noto Serif JP, barres de progression en vert.
+- Accueil : le kanji s'inscrit dans un carré 田字格 (croix en pointillés). Les boutons « Ordre des traits » et « Écouter » passent sous le sens. Les lignes « Mots », « Lectures » et « Kanji » ont chacune leur étiquette.
+- Quiz : l'en-tête est plus compact (flamme à gauche, compteurs à droite) et les tuiles « Progression par type de session » tiennent sur une rangée qu'on fait défiler. Le tableau des kana s'affiche sans faire défiler l'écran. L'aide et la légende des couleurs passent dans un bouton ⓘ ; la légende reste aussi sous le tableau.
+- Quiz : la carte montre le caractère dans un carré 田字格, et les cases du tableau ont des coins arrondis.
+- Tracé et leçons : le caractère est lui aussi dans un carré 田字格.
+
 ## 2.37.0
 - Accueil : le titre « Mainichi » devient le logo 毎日 en sceau rouge, comme l'icône de l'appli, avec le numéro de version en petit à côté.
 - Notifications de quiz : après un toucher sur la notification, le bouton retour mène à l'accueil, et plus à un quiz resté ouvert.

@@ -65,6 +65,9 @@
     <string name="info_help_desc">Comprendre le niveau, les traits et la clé</string>
     <string name="info_help"><b>Tampon rouge</b> : niveau JLPT du kanji, l\'examen officiel de japonais, de N5 (débutant) à N1 (avancé).\n\n<b>Traits</b> : nombre de traits pour écrire le kanji.\n\n<b>Clé</b> : l\'élément qui sert à classer le kanji dans un dictionnaire. Elle donne souvent un indice sur le sens. Touche-la pour voir les autres kanji qui l\'ont.\n\n<b>Famille</b> : la partie du kanji qui donne sa lecture, partagée avec d\'autres kanji qui se lisent pareil. Touche-la pour les voir.</string>
     <string name="word_en">%1$s (en anglais)</string>
+    <string name="detail_words">Mots</string>
+    <string name="detail_readings">Lectures</string>
+    <string name="detail_kanji">Kanji</string>
     <string name="words_info">Traduction des mots</string>
     <string name="quiz_start">Commencer</string>
     <string name="quiz_modes">Types de session</string>
@@ -172,6 +175,7 @@
     <string name="quiz_sessions_done">Tu as fini tes %1$d session(s) du jour.\nReviens demain.</string>
     <string name="quiz_how">Regarde le caractère, dis sa lecture à voix haute, puis touche « Voir la réponse ». Raté fait revenir la carte tout de suite dans la session, puis dans les suivantes. Hésité la fait revenir à la session suivante, ou le lendemain si tu as fini tes sessions du jour. Bon la fait revenir le lendemain, puis de plus en plus tard à chaque bonne réponse.\nSans le hasard, les nouvelles cartes des catégories actives arrivent dans l\'ordre : monographes (あ), monographes diacritiques (が, ぱ), digrammes (きゃ, しゅ), puis digrammes diacritiques (ぎゃ, じゅ, ぴょ).</string>
     <string name="quiz_progress">Progression</string>
+    <string name="quiz_progress_info">Comprendre la progression</string>
     <string name="quiz_legend">Gris : pas encore vu · Orange : en cours · Vert clair : connu · Vert : maîtrisé</string>
     <string name="quiz_reset">Remettre à zéro la progression</string>
     <string name="quiz_reset_confirm">Toute la progression du quiz sera effacée.</string>

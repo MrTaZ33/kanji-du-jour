@@ -32,11 +32,14 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.version).text = "v" + packageManager.getPackageInfo(packageName, 0).versionName
         fontAtCreate = Settings.jpFont(this)
         // The header (kanji + reading) takes the height left in the card, so the card never scrolls;
-        // the kanji fills its half of the header.
-        findViewById<View>(R.id.d_header).layoutParams =
-            LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
-        findViewById<View>(R.id.d_kanji_box).layoutParams =
-            LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, 1.2f)
+        // the kanji's 田字格 square fills that height, up to half the width.
+        val header = findViewById<View>(R.id.d_header)
+        header.layoutParams = LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f)
+        val box = findViewById<View>(R.id.d_kanji_box)
+        header.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            val side = minOf(header.height, header.width / 2)
+            if (side > 0 && box.layoutParams.width != side) box.post { box.layoutParams = box.layoutParams.apply { width = side; height = side } }
+        }
         findViewById<TextView>(R.id.d_kanji).apply {
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, 240, 2, TypedValue.COMPLEX_UNIT_SP)
         }

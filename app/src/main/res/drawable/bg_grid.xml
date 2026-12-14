@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 田字格: ink square with a dashed center cross, behind the big characters -->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <item>
+        <shape android:shape="line">
+            <stroke android:width="1dp" android:color="@color/grid_guide" android:dashWidth="4dp" android:dashGap="4dp" />
+        </shape>
+    </item>
+    <item>
+        <rotate android:fromDegrees="90" android:toDegrees="90" android:pivotX="50%" android:pivotY="50%">
+            <shape android:shape="line">
+                <stroke android:width="1dp" android:color="@color/grid_guide" android:dashWidth="4dp" android:dashGap="4dp" />
+            </shape>
+        </rotate>
+    </item>
+    <item>
+        <shape>
+            <corners android:radius="4dp" />
+            <stroke android:width="1.5dp" android:color="@color/ink" />
+        </shape>
+    </item>
+</layer-list>

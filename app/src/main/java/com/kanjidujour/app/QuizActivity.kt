@@ -195,11 +195,6 @@ class QuizActivity : AppCompatActivity() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
         addModePicker(container)
-        container.addView(TextView(this).apply {
-            setText(if (kanjiMode) R.string.quiz_progress_help_kanji else R.string.quiz_progress_help)
-            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
-            setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
-        })
         if (kanjiMode) {
             KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
                 // progress over the whole level, grid of the kanji already met
@@ -234,12 +229,29 @@ class QuizActivity : AppCompatActivity() {
         val modes = deck.modes
         if (gridMode !in modes) gridMode = null
         val ids = deck.enabledCards(this).map { it.id }
-        container.addView(TextView(this).apply {
-            setText(R.string.quiz_mode_pick)
-            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
-            setPadding(0, dp(16), 0, dp(4))
+        // title, and an (i) that explains the grids and their colors
+        container.addView(LinearLayout(this).apply {
+            gravity = Gravity.CENTER_VERTICAL
+            setPadding(0, dp(12), 0, 0)
+            addView(TextView(context).apply {
+                setText(R.string.quiz_mode_pick)
+                setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall)
+                typeface = serif
+                isAccessibilityHeading = true
+            }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
+            addView(com.google.android.material.button.MaterialButton(context, null,
+                com.google.android.material.R.attr.materialIconButtonStyle).apply {
+                setIconResource(R.drawable.ic_info)
+                iconTint = ColorStateList.valueOf(MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary))
+                contentDescription = getString(R.string.quiz_progress_info)
+                setOnClickListener {
+                    DetailBinder.showPopup(it, getString(if (kanjiMode) R.string.quiz_progress_help_kanji else R.string.quiz_progress_help) +
+                        "\n\n" + getString(R.string.quiz_legend))
+                }
+            }, LinearLayout.LayoutParams(dp(48), dp(48)))
         })
-        val grid = GridLayout(this).apply { columnCount = 2 }
+        // one row of tiles that scrolls sideways, so the grid stays in sight
+        val grid = LinearLayout(this)
         (listOf<Int?>(null) + modes).forEach { m ->
             val levels = levelsOf(ids, m)
             val pct = if (levels.isEmpty()) 0 else levels.count { it >= 2 } * 100 / levels.size
@@ -286,11 +298,15 @@ class QuizActivity : AppCompatActivity() {
                     })
                     addView(levelBar(levels), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(5)).apply { topMargin = dp(6) })
                 })
-                layoutParams = GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f))
-                    .apply { width = 0; setMargins(dp(4), dp(4), dp(4), dp(4)) }
+                layoutParams = LinearLayout.LayoutParams(dp(132), LinearLayout.LayoutParams.WRAP_CONTENT)
+                    .apply { setMargins(0, dp(4), dp(8), dp(4)) }
             })
         }
-        container.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+        container.addView(android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            clipToPadding = false
+            addView(grid)
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
     /**
@@ -385,7 +401,7 @@ class QuizActivity : AppCompatActivity() {
                 gravity = Gravity.CENTER
                 includeFontPadding = false
                 setTextSize(TypedValue.COMPLEX_UNIT_SP, (if (card.char.length > 1) 14f else 18f) + if (table != null) 4f else 0f)
-                setBackgroundColor(colors[lvl])
+                background = android.graphics.drawable.GradientDrawable().apply { setColor(colors[lvl]); cornerRadius = dp(8).toFloat() }
                 setTextColor(ContextCompat.getColor(context, R.color.ink))  // one ink color; the cell colors keep the contrast
                 contentDescription = "${describe(card)}, ${levelNames[lvl]}"
                 foreground = ContextCompat.getDrawable(context, ripple)
@@ -543,6 +559,7 @@ class QuizActivity : AppCompatActivity() {
                 else -> ""
             }
         val multiFont = deck.multiFontOn(this)
+        charBox(card.char.length == 1)  // before the text size, which autosize would ignore
         findViewById<TextView>(R.id.q_char).apply {
             text = card.char
             typeface = if (multiFont) quizFonts.random() else serif
@@ -656,8 +673,20 @@ class QuizActivity : AppCompatActivity() {
             typeface = if (multiFont) quizFonts.random() else serif
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 120f)
         }
+        charBox(true, 120)
         findViewById<TextView>(R.id.q_romaji).text = card.mainKana + "  ·  " + card.meanings.first()
         findViewById<TextView>(R.id.q_other).text = getString(R.string.quiz_radical_answer, card.radicalForm, card.radicalFr)
+    }
+
+    /** A single character sits in a 田字格 square (shrunk to fit); prompts in text get their natural size. */
+    private fun charBox(on: Boolean, maxSp: Int = 150) = findViewById<TextView>(R.id.q_char).apply {
+        val size = if (on) dp(200) else LinearLayout.LayoutParams.WRAP_CONTENT
+        layoutParams = LinearLayout.LayoutParams(size, size).apply { gravity = Gravity.CENTER_HORIZONTAL; topMargin = if (on) dp(8) else 0 }
+        setBackgroundResource(if (on) R.drawable.bg_grid else 0)
+        gravity = Gravity.CENTER
+        includeFontPadding = !on
+        if (on) androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, maxSp, 2, TypedValue.COMPLEX_UNIT_SP)
+        else androidx.core.widget.TextViewCompat.setAutoSizeTextTypeWithDefaults(this, TextView.AUTO_SIZE_TEXT_TYPE_NONE)
     }
 
     /** Other radicals, the common ones first: kanji with a different radical, one per radical. */
@@ -670,6 +699,7 @@ class QuizActivity : AppCompatActivity() {
     /** Prompt of the reverse and tracing cards: the romaji (kana) or the meaning and reading (kanji); "Suivant" greyed out. */
     private fun showPrompt(card: Card) {
         revealed = true  // no tap-to-reveal: the pick or the tracing reveals
+        charBox(false)
         val romaji = Settings.showRomaji(this)
         findViewById<TextView>(R.id.q_char).apply {
             typeface = serif

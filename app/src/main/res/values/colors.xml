@@ -22,6 +22,9 @@
     <color name="trace_good">#2E7D4F</color>
     <color name="trace_medium">#D9822B</color>
     <color name="trace_bad">#B3261E</color>
+    <!-- Progress bars (green is kept for progress only) and the 田字格 guide lines -->
+    <color name="progress">#2E7D4F</color>
+    <color name="grid_guide">#C9C1B3</color>
     <color name="kana_new">#26888888</color>
     <!-- Quiz grid levels: light tints, so the ink keeps a 7:1 contrast or more (values-night: dark tints) -->
     <color name="kana_learning">#E8B55A</color>

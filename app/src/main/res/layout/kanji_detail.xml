@@ -19,9 +19,9 @@
         <!-- The kanji, with the JLPT level as a red seal on its top corner (like the wallpaper) -->
         <FrameLayout
             android:id="@+id/d_kanji_box"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1.2">
+            android:layout_width="148dp"
+            android:layout_height="148dp"
+            android:background="@drawable/bg_grid">
 
             <TextView
                 android:id="@+id/d_kanji"
@@ -30,7 +30,7 @@
                 android:gravity="center"
                 android:maxLines="1"
                 android:textAppearance="@style/Text.Kanji"
-                android:textSize="112sp" />
+                android:textSize="96sp" />
 
             <TextView
                 android:id="@+id/d_stamp"
@@ -50,7 +50,7 @@
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginStart="12dp"
+            android:layout_marginStart="20dp"
             android:layout_weight="1"
             android:orientation="vertical">
 
@@ -73,29 +73,66 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="12dp"
                 android:textAppearance="?attr/textAppearanceBodyLarge" />
+
+            <!-- Stroke order (when KanjiVG has the kanji) and listen (once Japanese text-to-speech is ready) -->
+            <LinearLayout
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/d_strokes"
+                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:layout_marginEnd="8dp"
+                    android:contentDescription="@string/strokes_open"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_brush"
+                    app:iconSize="22dp" />
+
+                <Button
+                    android:id="@+id/d_speak"
+                    style="@style/Widget.Material3.Button.IconButton.Outlined"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
+                    android:contentDescription="@string/kanji_listen"
+                    android:visibility="gone"
+                    app:icon="@drawable/ic_volume_up"
+                    app:iconSize="22dp" />
+            </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 
     <com.google.android.material.divider.MaterialDivider
-        android:layout_width="48dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginVertical="14dp" />
 
     <!-- Example words, and a button that shows their translations in a popup -->
     <LinearLayout
         android:id="@+id/d_example_row"
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
+            android:layout_width="72dp"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_words"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+
+        <TextView
             android:id="@+id/d_example"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="?attr/jpFontRegular"
-            android:gravity="center"
+            android:gravity="start"
             android:lineSpacingMultiplier="1.2"
             android:textAppearance="?attr/textAppearanceTitleMedium" />
 
@@ -113,19 +150,27 @@
 
     <!-- On / kun readings, and a button that explains them -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
+            android:layout_width="72dp"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_readings"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+
+        <TextView
             android:id="@+id/d_readings"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:fontFamily="?attr/jpFontRegular"
-            android:gravity="center"
+            android:gravity="start"
             android:lineSpacingMultiplier="1.3"
             android:textAppearance="?attr/textAppearanceBodyMedium"
             android:textColor="?attr/colorOnSurfaceVariant" />
@@ -144,17 +189,25 @@
 
     <!-- Strokes and key; and a button that explains them with the JLPT level -->
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
         <TextView
+            android:layout_width="72dp"
+            android:layout_height="wrap_content"
+            android:text="@string/detail_kanji"
+            android:textAppearance="?attr/textAppearanceLabelMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+
+        <TextView
             android:id="@+id/d_info"
-            android:layout_width="wrap_content"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
-            android:gravity="center"
+            android:gravity="start"
             android:textAppearance="?attr/textAppearanceLabelLarge"
             android:textColor="?attr/colorOnSurfaceVariant" />
 

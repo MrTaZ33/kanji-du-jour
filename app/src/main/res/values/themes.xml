@@ -20,6 +20,18 @@
         <item name="colorOutlineVariant">@color/outline_variant</item>
         <item name="jpFontBold">@font/serif_jp_semibold</item>
         <item name="jpFontRegular">@font/serif_jp_regular</item>
+        <!-- buttons 12dp (not pills), cards 20dp, no shadows -->
+        <item name="shapeAppearanceCornerMedium">@style/Shape.Card</item>
+    </style>
+    <!-- overrides Material's pill shape of every button (filled, tonal, outlined, text, icon) -->
+    <style name="ShapeAppearance.M3.Comp.FilledButton.Container.Shape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">12dp</item>
+    </style>
+    <style name="ShapeAppearance.M3.Comp.TextButton.Container.Shape" parent="ShapeAppearance.M3.Comp.FilledButton.Container.Shape" />
+    <style name="Shape.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">20dp</item>
     </style>
 
     <!-- Japanese font overlays, one per JpFont choice -->

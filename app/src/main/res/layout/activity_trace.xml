@@ -41,11 +41,17 @@
 
             <TextView
                 android:id="@+id/t_char"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
+                android:layout_width="64dp"
+                android:layout_height="64dp"
+                android:background="@drawable/bg_grid"
+            android:maxLines="1"
+            app:autoSizeMaxTextSize="42sp"
+            app:autoSizeMinTextSize="12sp"
+            app:autoSizeTextType="uniform"
+                android:gravity="center"
                 android:includeFontPadding="false"
                 android:textAppearance="@style/Text.Kanji"
-                android:textSize="48sp" />
+                android:textSize="42sp" />
 
             <TextView
                 android:id="@+id/t_info"
