@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.34.0
+- Réglages des quiz, « Sessions par jour » : trois choix de plus entre 5 et ∞ (7, 10 et 15).
+
 ## 2.33.0
 - Réglages des quiz, carte du rythme : nouvel interrupteur « Me prévenir à la fin de la pause ». Une notification signale qu'une nouvelle session est possible. Un réglage par quiz (Hiragana, Kanji), actif seulement si une pause est choisie.
 

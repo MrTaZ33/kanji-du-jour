@@ -98,11 +98,14 @@ android:layout_height="match_parent">
                     app:selectionRequired="true"
                     app:singleSelection="true">
 
-                    <Button android:id="@+id/q_s1" style="@style/LevelButton" android:text="1" />
-                    <Button android:id="@+id/q_s2" style="@style/LevelButton" android:text="2" />
-                    <Button android:id="@+id/q_s3" style="@style/LevelButton" android:text="3" />
-                    <Button android:id="@+id/q_s5" style="@style/LevelButton" android:text="5" />
-                    <Button android:id="@+id/q_s_inf" style="@style/LevelButton" android:contentDescription="@string/quiz_sessions_unlimited" android:text="∞" />
+                    <Button android:id="@+id/q_s1" style="@style/LevelButton.Compact" android:text="1" />
+                    <Button android:id="@+id/q_s2" style="@style/LevelButton.Compact" android:text="2" />
+                    <Button android:id="@+id/q_s3" style="@style/LevelButton.Compact" android:text="3" />
+                    <Button android:id="@+id/q_s5" style="@style/LevelButton.Compact" android:text="5" />
+                    <Button android:id="@+id/q_s7" style="@style/LevelButton.Compact" android:text="7" />
+                    <Button android:id="@+id/q_s10" style="@style/LevelButton.Compact" android:text="10" />
+                    <Button android:id="@+id/q_s15" style="@style/LevelButton.Compact" android:text="15" />
+                    <Button android:id="@+id/q_s_inf" style="@style/LevelButton.Compact" android:contentDescription="@string/quiz_sessions_unlimited" android:text="∞" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
                 <TextView
