@@ -266,13 +266,19 @@ class QuizActivity : AppCompatActivity() {
                     addView(TextView(context).apply {
                         text = name
                         setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
-                        setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                    })
-                    if (off) addView(TextView(context).apply {
-                        setText(R.string.quiz_mode_off)
-                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelSmall)
-                        setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
-                    })
+                        val muted = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)
+                        setTextColor(muted)
+                        // switched off: a small pause sign after the name, no extra line, so every tile keeps its size
+                        if (off) {
+                            val icon = ContextCompat.getDrawable(context, R.drawable.ic_pause_circle)!!.mutate().apply {
+                                setTint(muted)
+                                setBounds(0, 0, dp(16), dp(16))
+                            }
+                            setCompoundDrawablesRelative(null, null, icon, null)
+                            compoundDrawablePadding = dp(4)
+                            gravity = Gravity.CENTER_VERTICAL
+                        }
+                    }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
                     addView(TextView(context).apply {
                         text = getString(R.string.quiz_pct, pct)
                         setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
