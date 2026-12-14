@@ -5,6 +5,7 @@
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"
     android:clipChildren="false"
+    android:clipToPadding="false"
     android:orientation="vertical"
     android:paddingHorizontal="24dp"
     android:paddingVertical="28dp">
@@ -54,7 +55,7 @@
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_marginStart="20dp"
             android:layout_weight="1"
             android:orientation="vertical">
@@ -63,27 +64,33 @@
                 android:id="@+id/d_kana"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:textAppearance="@style/Text.Kana" />
+                android:textAppearance="@style/Text.Kana"
+                android:textSize="22sp" />
 
             <TextView
                 android:id="@+id/d_romaji"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textAppearance="?attr/textAppearanceTitleLarge"
+                android:textSize="18sp"
                 android:textColor="?attr/colorPrimary" />
 
             <TextView
                 android:id="@+id/d_meaning"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
-                android:textAppearance="?attr/textAppearanceBodyLarge" />
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="8dp"
+                android:layout_weight="1"
+                android:textAppearance="?attr/textAppearanceBodyLarge"
+                app:autoSizeMaxTextSize="16sp"
+                app:autoSizeMinTextSize="11sp"
+                app:autoSizeTextType="uniform" />
 
             <!-- Stroke order (when KanjiVG has the kanji) and listen (once Japanese text-to-speech is ready) -->
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="12dp"
+                android:layout_marginTop="8dp"
                 android:orientation="horizontal">
 
                 <Button

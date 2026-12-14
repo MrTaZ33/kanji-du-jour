@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.37.3
+- Accueil : le sceau du niveau JLPT n'est plus coupé en haut du carré.
+- Accueil : les boutons « Ordre des traits » et « Écouter » restent visibles sous un sens long. La lecture et le romaji sont un peu plus petits, et le sens se réduit si la place manque.
+
 ## 2.37.2
 - Refonte visuelle, style papier et encre : boutons aux coins de 12 dp, cartes de 20 dp, titres en Noto Serif JP, barres de progression en vert. Les grands caractères s'inscrivent dans un carré 田字格 (croix en pointillés) : accueil, carte de quiz, tracé, leçons.
 - Accueil : la fiche du kanji est posée sur le papier, sans carte. Le niveau JLPT devient un sceau rond au contour vermillon, sur le coin du carré. Les boutons « Ordre des traits » et « Écouter » passent sous le sens. « Mots », « Lectures » et « Kanji » ont chacun leur étiquette et un trait dessous. La progression affiche le niveau à gauche et le compte de kanji à droite. Les boutons de quiz commencent par あ et 字 ; le quiz kanji a un contour encre.
