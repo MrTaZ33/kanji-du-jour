@@ -271,7 +271,7 @@ class QuizActivity : AppCompatActivity() {
                 setText(R.string.quiz_mode_pick)
                 setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleSmall)
                 typeface = serif
-                isAccessibilityHeading = true
+                ViewCompat.setAccessibilityHeading(this, true)
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             addView(com.google.android.material.button.MaterialButton(context, null,
                 com.google.android.material.R.attr.materialIconButtonStyle).apply {
