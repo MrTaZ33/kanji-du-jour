@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.35.0
+- Réglages des quiz, « Cartes par session » : 15, 25 et 30 s'ajoutent à 5, 10 et 20.
+
 ## 2.34.0
 - Réglages des quiz, « Sessions par jour » : trois choix de plus entre 5 et ∞ (7, 10 et 15).
 
