@@ -241,8 +241,8 @@ class QuizActivity : AppCompatActivity() {
         })
         val grid = GridLayout(this).apply { columnCount = 2 }
         (listOf<Int?>(null) + modes).forEach { m ->
-            val levels = ids.map { deck.level(this, it, m) }
-            val pct = if (ids.isEmpty()) 0 else levels.count { it >= 2 } * 100 / ids.size
+            val levels = levelsOf(ids, m)
+            val pct = if (levels.isEmpty()) 0 else levels.count { it >= 2 } * 100 / levels.size
             val name = if (m == null) getString(R.string.quiz_mode_all) else modeNames[m]
             val selected = m == gridMode
             // a type switched off in the settings stays visible, faded: its progress is kept
@@ -298,9 +298,9 @@ class QuizActivity : AppCompatActivity() {
      * and a 合格 stamp once every card is known (reviewed after a week or more).
      */
     private fun addProgress(container: LinearLayout, title: String, ids: List<String>, big: Boolean) {
-        val levels = ids.map { deck.level(this, it, gridMode) }
+        val levels = levelsOf(ids, gridMode)
         val known = levels.count { it >= 2 }
-        val pct = if (ids.isEmpty()) 0 else known * 100 / ids.size
+        val pct = if (levels.isEmpty()) 0 else known * 100 / levels.size
         container.addView(LinearLayout(this).apply {
             gravity = Gravity.CENTER_VERTICAL
             setPadding(0, dp(if (big) 16 else 8), 0, dp(4))
@@ -309,7 +309,7 @@ class QuizActivity : AppCompatActivity() {
                 if (big) setTextAppearanceCompat(this) else setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
             }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
             // the same red seal as the JLPT level of the kanji card; faded until everything is known
-            val all = known == ids.size && ids.isNotEmpty()
+            val all = known == levels.size && levels.isNotEmpty()
             // in a 48 dp frame: a tap shows what the seal means
             addView(android.widget.FrameLayout(context).apply {
                 minimumWidth = dp(48)
@@ -332,16 +332,24 @@ class QuizActivity : AppCompatActivity() {
                     android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
             }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(8) })
             addView(TextView(context).apply {
-                text = getString(R.string.quiz_progress_fmt, pct, known, ids.size)
+                text = getString(R.string.quiz_progress_fmt, pct, known, levels.size)
                 setTextAppearance(if (big) com.google.android.material.R.style.TextAppearance_Material3_TitleSmall
                     else com.google.android.material.R.style.TextAppearance_Material3_LabelMedium)
-                contentDescription = getString(R.string.quiz_progress_desc, title, pct, known, ids.size)
+                contentDescription = getString(R.string.quiz_progress_desc, title, pct, known, levels.size)
             })
         })
         val bar = levelBar(levels)
         container.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(if (big) 8 else 5))
             .apply { bottomMargin = dp(6) })
     }
+
+    /** Session types switched on in the settings: the ones "Ensemble" adds up. */
+    private fun activeModes() = deck.modes.filter { deck.modeOn(this, it) }.ifEmpty { listOf(0) }
+
+    /** One level per card in type [m]; for "Ensemble" (null), one per card and active type, so the share is cumulated. */
+    private fun levelsOf(ids: List<String>, m: Int?): List<Int> =
+        if (m != null) ids.map { deck.level(this, it, m) }
+        else activeModes().let { ms -> ids.flatMap { id -> ms.map { deck.level(this, id, it) } } }
 
     /** Bar split by learning level, in the grid's colors: mastered, known, learning, then the cards not seen yet. */
     private fun levelBar(levels: List<Int>) = LinearLayout(this).apply {
@@ -369,7 +377,8 @@ class QuizActivity : AppCompatActivity() {
         val grid = GridLayout(this).apply { columnCount = table?.first ?: 8 }
         cards.forEachIndexed { i, card ->
             val at = table?.second?.get(i)
-            val lvl = deck.level(this, card.id, gridMode)
+            // Ensemble: the mean level over the active types, rounded down
+            val lvl = gridMode?.let { deck.level(this, card.id, it) } ?: activeModes().let { ms -> ms.sumOf { deck.level(this, card.id, it) } / ms.size }
             grid.addView(TextView(this).apply {
                 text = card.char
                 typeface = serif

@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.36.5
+- Progression « Ensemble » : cumule maintenant tous les types de session activés. Chaque caractère compte une fois par type (3 types activés, 71 hiragana : sur 213) ; sa case prend son niveau moyen. Avant, « Ensemble » gardait le meilleur type de chaque caractère. Les déblocages des leçons ne changent pas.
+
 ## 2.36.4
 - Notifications : la petite icône affiche 毎日, comme l'icône de l'appli, au lieu de 日 seul.
 
