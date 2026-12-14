@@ -82,12 +82,12 @@ android:layout_height="match_parent">
                     app:selectionRequired="true"
                     app:singleSelection="true">
 
-                    <Button android:id="@+id/q_new5" style="@style/LevelButton" android:text="5" />
-                    <Button android:id="@+id/q_new10" style="@style/LevelButton" android:text="10" />
-                    <Button android:id="@+id/q_new15" style="@style/LevelButton" android:text="15" />
-                    <Button android:id="@+id/q_new20" style="@style/LevelButton" android:text="20" />
-                    <Button android:id="@+id/q_new25" style="@style/LevelButton" android:text="25" />
-                    <Button android:id="@+id/q_new30" style="@style/LevelButton" android:text="30" />
+                    <Button android:id="@+id/q_new5" style="@style/LevelButton.Compact" android:text="5" />
+                    <Button android:id="@+id/q_new10" style="@style/LevelButton.Compact" android:text="10" />
+                    <Button android:id="@+id/q_new15" style="@style/LevelButton.Compact" android:text="15" />
+                    <Button android:id="@+id/q_new20" style="@style/LevelButton.Compact" android:text="20" />
+                    <Button android:id="@+id/q_new25" style="@style/LevelButton.Compact" android:text="25" />
+                    <Button android:id="@+id/q_new30" style="@style/LevelButton.Compact" android:text="30" />
                 </com.google.android.material.button.MaterialButtonToggleGroup>
 
                 <TextView
