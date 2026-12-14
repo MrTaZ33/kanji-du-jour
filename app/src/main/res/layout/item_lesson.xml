@@ -2,7 +2,7 @@
 <!-- One row of a lesson list: a big character, a title, a short line, a check once done -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    style="@style/SettingsCard"
+    style="@style/RowCard"
     android:layout_marginBottom="8dp"
     android:clickable="true"
     android:focusable="true">
