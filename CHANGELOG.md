@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.38.2
+- Quiz : l'appli ne plante plus quand on choisit un type de progression.
+
 ## 2.38.1
 - Fiche d'un kanji en fenêtre : le sens s'affiche en entier, sur autant de lignes qu'il faut, au-dessus des boutons Traits et Écouter. Il n'est plus coupé.
 

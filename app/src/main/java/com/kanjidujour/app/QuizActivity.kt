@@ -322,7 +322,7 @@ class QuizActivity : AppCompatActivity() {
                     if (gridMode == m) return@setOnClickListener
                     gridMode = m
                     tilesScrollX = (grid.parent as View).scrollX
-                    val home = findViewById<View>(R.id.q_home)
+                    val home = this@QuizActivity.findViewById<View>(R.id.q_home)  // not the tile's own lookup
                     val y = home.scrollY
                     buildGrids()
                     home.post { home.scrollTo(0, y) }  // the page stays where it was
