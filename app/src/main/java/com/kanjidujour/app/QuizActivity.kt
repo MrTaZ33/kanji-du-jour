@@ -194,12 +194,12 @@ class QuizActivity : AppCompatActivity() {
     private fun buildGrids() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
+        addModePicker(container)
         container.addView(TextView(this).apply {
             setText(if (kanjiMode) R.string.quiz_progress_help_kanji else R.string.quiz_progress_help)
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
         })
-        addModeChips(container)
         if (kanjiMode) {
             KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
                 // progress over the whole level, grid of the kanji already met
@@ -226,29 +226,58 @@ class QuizActivity : AppCompatActivity() {
         listOf(R.string.quiz_mode_classic, R.string.quiz_reverse_short, R.string.trace_short, R.string.quiz_listen_short, R.string.quiz_radical_short).map { getString(it) }
     }
 
-    /** "Ensemble 52 %", "Classique 60 %", "Tracé 12 %"…: picks the type the grids below show. */
-    private fun addModeChips(container: LinearLayout) {
+    /**
+     * One tile per session type, two per row: name, share of known cards, bar by level.
+     * The selected tile (outlined in the accent color) sets what the grids, bars and seals below show.
+     */
+    private fun addModePicker(container: LinearLayout) {
         val modes = deck.modesShown(this)
         if (gridMode !in modes) gridMode = null
         if (modes.size < 2) { gridMode = modes.singleOrNull(); return }
         val ids = deck.enabledCards(this).map { it.id }
-        fun pct(m: Int?) = if (ids.isEmpty()) 0 else ids.count { deck.level(this, it, m) >= 2 } * 100 / ids.size
-        val group = com.google.android.material.chip.ChipGroup(this).apply {
-            isSingleLine = true
-            isSingleSelection = true
-            isSelectionRequired = true
-        }
+        container.addView(TextView(this).apply {
+            setText(R.string.quiz_mode_pick)
+            setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+            setPadding(0, dp(16), 0, dp(4))
+        })
+        val grid = GridLayout(this).apply { columnCount = 2 }
         (listOf<Int?>(null) + modes).forEach { m ->
-            val chip = layoutInflater.inflate(R.layout.item_mode_chip, group, false) as com.google.android.material.chip.Chip
-            chip.text = getString(R.string.quiz_mode_pct, if (m == null) getString(R.string.quiz_mode_all) else modeNames[m], pct(m))
-            chip.isChecked = m == gridMode
-            chip.setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
-            group.addView(chip)
+            val levels = ids.map { deck.level(this, it, m) }
+            val pct = if (ids.isEmpty()) 0 else levels.count { it >= 2 } * 100 / ids.size
+            val name = if (m == null) getString(R.string.quiz_mode_all) else modeNames[m]
+            val selected = m == gridMode
+            val accent = MaterialColors.getColor(container, androidx.appcompat.R.attr.colorPrimary)
+            grid.addView(com.google.android.material.card.MaterialCardView(this).apply {
+                isCheckable = true
+                isChecked = selected
+                radius = dp(12).toFloat()
+                cardElevation = 0f
+                setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
+                strokeWidth = dp(if (selected) 2 else 1)
+                strokeColor = if (selected) accent else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOutlineVariant)
+                contentDescription = getString(R.string.quiz_mode_pct, name, pct)
+                setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
+                addView(LinearLayout(context).apply {
+                    orientation = LinearLayout.VERTICAL
+                    setPadding(dp(12), dp(10), dp(12), dp(12))
+                    importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
+                    addView(TextView(context).apply {
+                        text = name
+                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+                        setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+                    })
+                    addView(TextView(context).apply {
+                        text = getString(R.string.quiz_pct, pct)
+                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
+                        if (selected) setTextColor(accent)
+                    })
+                    addView(levelBar(levels), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(5)).apply { topMargin = dp(6) })
+                })
+                layoutParams = GridLayout.LayoutParams(GridLayout.spec(GridLayout.UNDEFINED), GridLayout.spec(GridLayout.UNDEFINED, 1f))
+                    .apply { width = 0; setMargins(dp(4), dp(4), dp(4), dp(4)) }
+            })
         }
-        container.addView(android.widget.HorizontalScrollView(this).apply {
-            isHorizontalScrollBarEnabled = false
-            addView(group)
-        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+        container.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
     }
 
     /**
@@ -296,22 +325,24 @@ class QuizActivity : AppCompatActivity() {
                 contentDescription = getString(R.string.quiz_progress_desc, title, pct, known, ids.size)
             })
         })
-        // mastered, known, learning, then the cards not seen yet
-        val bar = LinearLayout(this).apply {
-            setBackgroundResource(R.drawable.bg_progress)
-            clipToOutline = true
-            importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
-            listOf(3 to R.color.kana_mastered, 2 to R.color.kana_known, 1 to R.color.kana_learning).forEach { (lvl, color) ->
-                val n = levels.count { it == lvl }
-                if (n > 0) addView(View(context).apply { setBackgroundColor(ContextCompat.getColor(context, color)) },
-                    LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, n.toFloat()))
-            }
-            levels.count { it == 0 }.takeIf { it > 0 }?.let {
-                addView(View(context), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, it.toFloat()))
-            }
-        }
+        val bar = levelBar(levels)
         container.addView(bar, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(if (big) 8 else 5))
             .apply { bottomMargin = dp(6) })
+    }
+
+    /** Bar split by learning level, in the grid's colors: mastered, known, learning, then the cards not seen yet. */
+    private fun levelBar(levels: List<Int>) = LinearLayout(this).apply {
+        setBackgroundResource(R.drawable.bg_progress)
+        clipToOutline = true
+        importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
+        listOf(3 to R.color.kana_mastered, 2 to R.color.kana_known, 1 to R.color.kana_learning).forEach { (lvl, color) ->
+            val n = levels.count { it == lvl }
+            if (n > 0) addView(View(context).apply { setBackgroundColor(ContextCompat.getColor(context, color)) },
+                LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, n.toFloat()))
+        }
+        levels.count { it == 0 }.takeIf { it > 0 }?.let {
+            addView(View(context), LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.MATCH_PARENT, it.toFloat()))
+        }
     }
 
     /**
