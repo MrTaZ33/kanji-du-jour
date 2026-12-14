@@ -29,13 +29,8 @@
         <item name="cardBackgroundColor">@android:color/transparent</item>
         <item name="strokeWidth">0dp</item>
     </style>
-    <!-- Tappable row card (lesson lists) -->
-    <style name="RowCard" parent="Widget.Material3.CardView.Filled">
-        <item name="android:layout_width">match_parent</item>
-        <item name="android:layout_height">wrap_content</item>
-        <item name="android:layout_marginBottom">12dp</item>
-        <item name="cardCornerRadius">20dp</item>
-    </style>
+    <!-- Tappable row of a list (lessons): on the paper, a line under it -->
+    <style name="RowCard" parent="SettingsCard" />
 
     <style name="SettingsCardBody">
         <item name="android:layout_width">match_parent</item>
@@ -80,6 +75,8 @@
         <item name="android:layout_width">0dp</item>
         <item name="android:layout_height">88dp</item>
         <item name="android:layout_weight">1</item>
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="iconGravity">textStart</item>
         <item name="android:textSize">40sp</item>
         <item name="android:textColor">?attr/colorOnSurface</item>
         <item name="android:padding">0dp</item>

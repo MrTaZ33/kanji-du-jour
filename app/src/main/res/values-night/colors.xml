@@ -16,6 +16,7 @@
 
     <color name="progress">#5FB57C</color>
     <color name="grid_guide">#4A4540</color>
+    <color name="progress_container">#1E3A28</color>
 
     <!-- Quiz grid levels: dark tints, so the light ink keeps a 5:1 contrast or more -->
     <color name="kana_learning">#6B4E14</color>

@@ -61,6 +61,7 @@ class QuizActivity : AppCompatActivity() {
     private var choiceGrade = Grade.GOOD
     private val choiceButtons by lazy { listOf(R.id.q_c0, R.id.q_c1, R.id.q_c2, R.id.q_c3).map { findViewById<Button>(it) } }
     private val choiceTint by lazy { choiceButtons[0].backgroundTintList }
+    private val choiceStroke by lazy { (choiceButtons[0] as com.google.android.material.button.MaterialButton).strokeColor }
 
     private var tts: TextToSpeech? = null
     private var ttsReady = false
@@ -606,6 +607,7 @@ class QuizActivity : AppCompatActivity() {
             b.typeface = if (multiFont && !radical) quizFonts.random() else serif
             b.isEnabled = true
             b.backgroundTintList = choiceTint
+            (b as com.google.android.material.button.MaterialButton).apply { strokeColor = choiceStroke; strokeWidth = dp(1); icon = null }
             b.setTextColor(MaterialColors.getColor(b, com.google.android.material.R.attr.colorOnSurface))
             b.setOnClickListener { pick(card, option ?: return@setOnClickListener, options) }
         }
@@ -728,13 +730,21 @@ class QuizActivity : AppCompatActivity() {
         if (mode == MODE_RADICAL && choiceGrade == Grade.GOOD) Path.addRadicalRight(this)
         choiceButtons.forEachIndexed { i, b ->
             b.isEnabled = false
-            val color = when (options.getOrNull(i)?.id) {
-                card.id -> R.color.grade_good
-                option.id -> R.color.grade_again
+            // light tint, 2dp border and a sign (check or cross), the ink stays readable
+            val (fill, line, sign) = when (options.getOrNull(i)?.id) {
+                card.id -> Triple(R.color.progress_container, R.color.grade_good, R.drawable.ic_check)
+                option.id -> Triple(R.color.vermillion_container, R.color.grade_again, R.drawable.ic_close)
                 else -> return@forEachIndexed
             }
-            b.backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(this, color))
-            b.setTextColor(0xFFFFFFFF.toInt())
+            (b as com.google.android.material.button.MaterialButton).apply {
+                backgroundTintList = ColorStateList.valueOf(ContextCompat.getColor(context, fill))
+                strokeColor = ColorStateList.valueOf(ContextCompat.getColor(context, line))
+                strokeWidth = dp(2)
+                setIconResource(sign)
+                iconTint = strokeColor
+                iconSize = dp(20)
+                setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface))
+            }
         }
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
         if (mode == MODE_LISTEN && (card is Kanji || Settings.showRomaji(this))) findViewById<View>(R.id.q_romaji).visibility = View.VISIBLE

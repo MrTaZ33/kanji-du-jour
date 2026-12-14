@@ -135,7 +135,11 @@
         <com.google.android.material.progressindicator.LinearProgressIndicator
             android:id="@+id/q_progress"
             android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+            android:layout_height="wrap_content"
+            app:indicatorColor="@color/progress"
+            app:trackColor="?attr/colorSurfaceContainerHigh"
+            app:trackCornerRadius="3dp"
+            app:trackThickness="6dp" />
 
         <TextView
             android:id="@+id/q_remaining"
