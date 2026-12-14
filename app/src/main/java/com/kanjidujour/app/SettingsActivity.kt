@@ -115,7 +115,7 @@ class SettingsActivity : AppCompatActivity() {
             override fun onTabUnselected(tab: TabLayout.Tab) {}
             override fun onTabReselected(tab: TabLayout.Tab) {}
         })
-        val start = savedInstanceState?.getInt(KEY_TAB) ?: 0
+        val start = savedInstanceState?.getInt(KEY_TAB) ?: intent.getIntExtra(KEY_TAB, 0)  // the quiz gear opens its own tab
         tabs.getTabAt(start)?.select()
         showTab(start)
 
@@ -216,7 +216,7 @@ class SettingsActivity : AppCompatActivity() {
         outState.putInt(KEY_TAB, findViewById<TabLayout>(R.id.settings_tabs).selectedTabPosition)
     }
 
-    private companion object {
+    companion object {
         const val KEY_TAB = "tab"
     }
 

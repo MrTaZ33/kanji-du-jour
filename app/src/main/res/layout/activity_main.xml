@@ -43,29 +43,48 @@
     </com.google.android.material.appbar.MaterialToolbar>
 
     <!-- No scroll: the card takes the free height and the kanji shrinks to fit (MainActivity). -->
-    <com.google.android.material.card.MaterialCardView
-        style="?attr/materialCardViewFilledStyle"
+    <!-- the kanji sheet lies on the paper, no card -->
+    <FrameLayout
         android:layout_width="match_parent"
         android:layout_height="0dp"
         android:layout_marginHorizontal="16dp"
         android:layout_weight="1"
-        app:cardCornerRadius="20dp">
+        android:clipChildren="false">
 
         <include
             android:id="@+id/card"
             layout="@layout/kanji_card"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
-    </com.google.android.material.card.MaterialCardView>
+    </FrameLayout>
 
-    <TextView
-        android:id="@+id/progress"
+    <!-- "Niveau N4" on the left, "kanji 23 / 166" on the right -->
+    <LinearLayout
+        android:id="@+id/progress_row"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
-        android:layout_marginTop="16dp"
-        android:textAppearance="?attr/textAppearanceLabelLarge"
-        android:textColor="?attr/colorOnSurfaceVariant" />
+        android:layout_marginTop="12dp"
+        android:importantForAccessibility="yes"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/progress"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:importantForAccessibility="no"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+
+        <TextView
+            android:id="@+id/progress_count"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:importantForAccessibility="no"
+            android:textAppearance="?attr/textAppearanceBodyMedium"
+            android:textColor="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator
         android:id="@+id/progress_bar"
@@ -95,8 +114,21 @@
                 android:id="@+id/btn_quiz"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
-                android:text="@string/quiz_open"
-                app:icon="@drawable/ic_school" />
+                android:gravity="start|center_vertical"
+                android:paddingStart="52dp"
+                android:text="@string/quiz_open" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="16dp"
+                android:elevation="4dp"
+                android:fontFamily="?attr/jpFontRegular"
+                android:importantForAccessibility="no"
+                android:text="あ"
+                android:textColor="?attr/colorOnPrimary"
+                android:textSize="20sp" />
 
             <!-- Streak flame over the button's end; not clickable, taps reach the button -->
             <LinearLayout
@@ -133,11 +165,26 @@
 
             <Button
                 android:id="@+id/btn_kanji_quiz"
-                style="@style/Widget.Material3.Button.TonalButton"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="match_parent"
                 android:layout_height="56dp"
+                android:gravity="start|center_vertical"
+                android:paddingStart="52dp"
                 android:text="@string/kanji_quiz_open"
-                app:icon="@drawable/ic_school" />
+                android:textColor="?attr/colorOnSurface"
+                app:strokeColor="?attr/colorOnSurface" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="start|center_vertical"
+                android:layout_marginStart="16dp"
+                android:elevation="4dp"
+                android:fontFamily="?attr/jpFontRegular"
+                android:importantForAccessibility="no"
+                android:text="字"
+                android:textColor="?attr/colorOnSurface"
+                android:textSize="20sp" />
 
             <!-- Streak flame over the button's end; not clickable, taps reach the button -->
             <LinearLayout
@@ -178,7 +225,7 @@
                 android:id="@+id/btn_trace"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="48dp"
                 android:layout_weight="1"
                 android:contentDescription="@string/trace_open"
                 android:text="@string/trace_short"
@@ -188,7 +235,7 @@
                 android:id="@+id/btn_lessons"
                 style="@style/Widget.Material3.Button.TonalButton"
                 android:layout_width="0dp"
-                android:layout_height="56dp"
+                android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
                 android:text="@string/lessons_title"

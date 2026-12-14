@@ -6,7 +6,6 @@ import android.os.Bundle
 import android.view.Gravity
 import android.view.View
 import android.widget.Button
-import android.widget.CompoundButton
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.TextView
@@ -32,10 +31,10 @@ class TraceActivity : AppCompatActivity() {
             FrameLayout.LayoutParams.WRAP_CONTENT, FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
         trace.onResult = ::showVerdict
 
-        findViewById<CompoundButton>(R.id.t_guide).apply {
+        findViewById<com.google.android.material.button.MaterialButton>(R.id.t_guide).apply {
             isChecked = prefs.getBoolean("guide", true)
             trace.showGuide = isChecked
-            setOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("guide", on).apply(); trace.showGuide = on }
+            addOnCheckedChangeListener { _, on -> prefs.edit().putBoolean("guide", on).apply(); trace.showGuide = on }
         }
         val sets = listOf(R.id.t_hira, R.id.t_kata, R.id.t_kanji)
         prefs.edit().putInt("set", 2).apply()  // opens on the kanji of the day; "Suivant" then draws among the chosen set
@@ -88,6 +87,8 @@ class TraceActivity : AppCompatActivity() {
 
     private fun showHint() {
         findViewById<View>(R.id.t_verdict_icon).visibility = View.GONE
+        findViewById<View>(R.id.t_verdict_row).background = null
+        findViewById<TextView>(R.id.t_verdict).setTextColor(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface, 0))
         findViewById<TextView>(R.id.t_verdict).text =
             resources.getQuantityString(R.plurals.trace_hint, trace.strokeCount, trace.strokeCount)
     }
@@ -103,6 +104,11 @@ class TraceActivity : AppCompatActivity() {
             imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this@TraceActivity, color))
             visibility = View.VISIBLE
         }
-        findViewById<TextView>(R.id.t_verdict).setText(text)
+        findViewById<TextView>(R.id.t_verdict).apply { setText(text); setTextColor(ContextCompat.getColor(context, R.color.verdict_text)) }
+        // a light band in the verdict's color, the text in ink (light in both themes, so ink stays dark)
+        findViewById<View>(R.id.t_verdict_row).background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = 12 * resources.displayMetrics.density
+            setColor(ContextCompat.getColor(this@TraceActivity, listOf(R.color.verdict_good, R.color.verdict_medium, R.color.verdict_bad)[v]))
+        }
     }
 }

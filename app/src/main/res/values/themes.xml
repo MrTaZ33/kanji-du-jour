@@ -22,13 +22,24 @@
         <item name="jpFontRegular">@font/serif_jp_regular</item>
         <!-- buttons 12dp (not pills), cards 20dp, no shadows -->
         <item name="shapeAppearanceCornerMedium">@style/Shape.Card</item>
+        <item name="materialButtonToggleGroupStyle">@style/ChoiceGroup</item>
+        <item name="materialButtonOutlinedStyle">@style/Button.Outlined</item>
     </style>
     <!-- overrides Material's pill shape of every button (filled, tonal, outlined, text, icon) -->
-    <style name="ShapeAppearance.M3.Comp.FilledButton.Container.Shape" parent="">
+    <style name="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">12dp</item>
     </style>
-    <style name="ShapeAppearance.M3.Comp.TextButton.Container.Shape" parent="ShapeAppearance.M3.Comp.FilledButton.Container.Shape" />
+    <style name="ShapeAppearance.M3.Comp.IconButton.Small.Container.Shape.Round" parent="ShapeAppearance.M3.Comp.Button.Small.Container.Shape.Round" />
+    <!-- choice groups (levels, position, size): separate buttons with a small gap -->
+    <style name="ChoiceGroup" parent="Widget.Material3.MaterialButtonToggleGroup">
+        <item name="android:spacing">6dp</item>
+        <item name="innerCornerSize">12dp</item>
+    </style>
+    <!-- outlined buttons: a light line, the ink is for the selected choices -->
+    <style name="Button.Outlined" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="strokeColor">?attr/colorOutlineVariant</item>
+    </style>
     <style name="Shape.Card" parent="">
         <item name="cornerFamily">rounded</item>
         <item name="cornerSize">20dp</item>
