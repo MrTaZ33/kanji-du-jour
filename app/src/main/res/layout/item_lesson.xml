@@ -51,7 +51,21 @@
                 android:textColor="?attr/colorOnSurfaceVariant" />
         </LinearLayout>
 
-        <!-- Stamp of the step (read, done, mastered) or padlock -->
+        <!-- 合格 seal of the step: outlined once read, vermillion once done, green once mastered -->
+        <TextView
+            android:id="@+id/l_seal"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="8dp"
+            android:fontFamily="@font/serif_jp_semibold"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:rotation="-6"
+            android:text="合格"
+            android:textSize="12sp"
+            android:visibility="gone" />
+
+        <!-- Padlock of a closed step -->
         <ImageView
             android:id="@+id/l_stamp"
             android:layout_width="28dp"

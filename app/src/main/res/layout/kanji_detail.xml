@@ -4,6 +4,7 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:gravity="center_horizontal"
+    android:clipChildren="false"
     android:orientation="vertical"
     android:paddingHorizontal="24dp"
     android:paddingVertical="28dp">
@@ -13,6 +14,7 @@
         android:id="@+id/d_header"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:clipChildren="false"
         android:gravity="center_vertical"
         android:orientation="horizontal">
 
@@ -21,7 +23,8 @@
             android:id="@+id/d_kanji_box"
             android:layout_width="148dp"
             android:layout_height="148dp"
-            android:background="@drawable/bg_grid">
+            android:background="@drawable/bg_grid"
+            android:clipChildren="false">
 
             <TextView
                 android:id="@+id/d_kanji"
@@ -34,16 +37,18 @@
 
             <TextView
                 android:id="@+id/d_stamp"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
+                android:layout_width="36dp"
+                android:layout_height="36dp"
                 android:layout_gravity="top|end"
-                android:background="@drawable/bg_stamp"
+                android:translationX="10dp"
+                android:translationY="-10dp"
+                android:background="@drawable/bg_seal_round"
                 android:fontFamily="?attr/jpFontBold"
                 android:gravity="center"
                 android:includeFontPadding="false"
-                android:rotation="-6"
-                android:textColor="?attr/colorOnPrimary"
-                android:textSize="15sp"
+                android:rotation="-8"
+                android:textColor="?attr/colorPrimary"
+                android:textSize="12sp"
                 android:textStyle="bold" />
         </FrameLayout>
 
@@ -108,7 +113,7 @@
     <com.google.android.material.divider.MaterialDivider
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginVertical="14dp" />
+        android:layout_marginTop="14dp" />
 
     <!-- Example words, and a button that shows their translations in a popup -->
     <LinearLayout
@@ -116,7 +121,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="@drawable/bg_section"
+        android:paddingVertical="4dp">
 
         <TextView
             android:layout_width="72dp"
@@ -154,7 +161,9 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="@drawable/bg_section"
+        android:paddingVertical="4dp">
 
         <TextView
             android:layout_width="72dp"
@@ -192,7 +201,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:orientation="horizontal">
+        android:orientation="horizontal"
+        android:background="@drawable/bg_section"
+        android:paddingVertical="4dp">
 
         <TextView
             android:layout_width="72dp"

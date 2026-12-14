@@ -44,7 +44,7 @@ class MainActivity : AppCompatActivity() {
             TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, 240, 2, TypedValue.COMPLEX_UNIT_SP)
         }
         val pad = (16 * resources.displayMetrics.density).toInt()
-        findViewById<View>(R.id.detail).apply { setPadding(paddingLeft, pad, paddingRight, pad) }
+        findViewById<View>(R.id.detail).apply { setPadding(0, pad, 0, pad) }  // on the paper: the page margin is enough
         card = KanjiCard(this, findViewById(R.id.card))
         findViewById<Button>(R.id.btn_trace).setOnClickListener { startActivity(Intent(this, TraceActivity::class.java)) }
         findViewById<Button>(R.id.btn_lessons).setOnClickListener { startActivity(Intent(this, LessonsActivity::class.java)) }
@@ -124,7 +124,9 @@ class MainActivity : AppCompatActivity() {
                 }
                 card.bind(k)
                 fitCard()
-                findViewById<TextView>(R.id.progress).text = getString(R.string.progress_fmt, lvl, pos, total)
+                findViewById<TextView>(R.id.progress).text = getString(R.string.progress_level, lvl)
+                findViewById<TextView>(R.id.progress_count).text = getString(R.string.progress_count, pos, total)
+                findViewById<View>(R.id.progress_row).contentDescription = getString(R.string.progress_fmt, lvl, pos, total)
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
                 findViewById<Button>(R.id.btn_quiz).text =
                     if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open)

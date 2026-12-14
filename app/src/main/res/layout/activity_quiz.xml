@@ -46,30 +46,29 @@
                         android:gravity="center_vertical"
                         android:orientation="horizontal">
 
-                    <!-- Streak: a flame with the number of days in a row, colored once today's quiz is done -->
-                    <FrameLayout
+                    <!-- Streak: a ring with a small flame and the number of days in a row, colored once today's quiz is done -->
+                    <LinearLayout
                         android:id="@+id/q_flame"
                         android:layout_width="48dp"
-                        android:layout_height="48dp">
+                        android:layout_height="48dp"
+                        android:gravity="center"
+                        android:orientation="horizontal">
 
                         <ImageView
                             android:id="@+id/q_flame_icon"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
+                            android:layout_width="16dp"
+                            android:layout_height="16dp"
                             android:importantForAccessibility="no"
                             android:src="@drawable/ic_flame" />
 
                         <TextView
                             android:id="@+id/q_streak_count"
-                            android:layout_width="match_parent"
-                            android:layout_height="match_parent"
-                            android:gravity="center"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
                             android:importantForAccessibility="no"
-                            android:paddingTop="15dp"
-                            android:textColor="@android:color/white"
-                            android:textSize="14sp"
+                            android:textSize="15sp"
                             android:textStyle="bold" />
-                    </FrameLayout>
+                    </LinearLayout>
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -115,9 +114,13 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <TextView
-                style="@style/Help"
-                android:text="@string/quiz_legend" />
+            <!-- legend: one color swatch per level (filled in QuizActivity) -->
+            <LinearLayout
+                android:id="@+id/q_legend"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="14dp"
+                android:orientation="horizontal" />
         </LinearLayout>
     </ScrollView>
 

@@ -122,6 +122,19 @@ class QuizActivity : AppCompatActivity() {
         super.onDestroy()
     }
 
+    // gear: the settings, on this quiz's tab
+    override fun onCreateOptionsMenu(menu: android.view.Menu): Boolean {
+        menu.add(0, 1, 0, R.string.quiz_settings_open).setIcon(R.drawable.ic_settings)
+            .setShowAsAction(android.view.MenuItem.SHOW_AS_ACTION_ALWAYS)
+        return true
+    }
+
+    override fun onOptionsItemSelected(item: android.view.MenuItem): Boolean {
+        if (item.itemId != 1) return super.onOptionsItemSelected(item)
+        startActivity(android.content.Intent(this, SettingsActivity::class.java).putExtra(SettingsActivity.KEY_TAB, if (kanjiMode) 2 else 1))
+        return true
+    }
+
     override fun onSupportNavigateUp(): Boolean {
         if (backToHome.isEnabled) showHome() else finish()
         return true
@@ -176,10 +189,13 @@ class QuizActivity : AppCompatActivity() {
         val streak = deck.streak(this)
         val best = deck.best(this)
         val done = deck.studiedToday(this)
-        findViewById<TextView>(R.id.q_streak_count).text = streak.toString()
-        findViewById<ImageView>(R.id.q_flame_icon).imageTintList = ColorStateList.valueOf(
-            MaterialColors.getColor(this, if (done) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorOutline, 0)
-        )
+        val ring = MaterialColors.getColor(this, if (done) androidx.appcompat.R.attr.colorPrimary else com.google.android.material.R.attr.colorOutline, 0)
+        findViewById<TextView>(R.id.q_streak_count).apply { text = streak.toString(); setTextColor(ring) }
+        findViewById<ImageView>(R.id.q_flame_icon).imageTintList = ColorStateList.valueOf(ring)
+        findViewById<View>(R.id.q_flame).background = android.graphics.drawable.GradientDrawable().apply {
+            shape = android.graphics.drawable.GradientDrawable.OVAL
+            setStroke(dp(2), ring)
+        }
         val label = if (best > streak) getString(R.string.quiz_streak_best, streak, best) else getString(R.string.quiz_streak, streak)
         findViewById<TextView>(R.id.q_streak).text = label
         findViewById<View>(R.id.q_flame).contentDescription = label
@@ -195,6 +211,23 @@ class QuizActivity : AppCompatActivity() {
     private fun buildGrids() {
         val container = findViewById<LinearLayout>(R.id.q_grids)
         container.removeAllViews()
+        findViewById<LinearLayout>(R.id.q_legend).apply {
+            if (childCount == 0) listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered).forEachIndexed { i, c ->
+                addView(TextView(context).apply {
+                    text = levelNames[i].replaceFirstChar { it.uppercase() }
+                    setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+                    setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+                    val swatch = android.graphics.drawable.GradientDrawable().apply {
+                        setColor(ContextCompat.getColor(context, c)); cornerRadius = dp(3).toFloat()
+                        if (i == 0) setStroke(1, MaterialColors.getColor(context, com.google.android.material.R.attr.colorOutlineVariant, 0))
+                        setBounds(0, 0, dp(12), dp(12))
+                    }
+                    setCompoundDrawablesRelative(swatch, null, null, null)
+                    compoundDrawablePadding = dp(6)
+                    gravity = Gravity.CENTER_VERTICAL
+                }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { marginEnd = dp(12) })
+            }
+        }
         addModePicker(container)
         if (kanjiMode) {
             KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
@@ -223,7 +256,7 @@ class QuizActivity : AppCompatActivity() {
     }
 
     /**
-     * One tile per session type, two per row: name, share of known cards, bar by level.
+     * One tile per session type, in a row that scrolls sideways: name and share of known cards, bar by level.
      * The selected tile (outlined in the accent color) sets what the grids, bars and seals below show.
      */
     private fun addModePicker(container: LinearLayout) {
@@ -253,55 +286,65 @@ class QuizActivity : AppCompatActivity() {
         })
         // one row of tiles that scrolls sideways, so the grid stays in sight
         val grid = LinearLayout(this)
+        val accent = MaterialColors.getColor(container, androidx.appcompat.R.attr.colorPrimary)
+        val muted = MaterialColors.getColor(container, com.google.android.material.R.attr.colorOnSurfaceVariant)
         (listOf<Int?>(null) + modes).forEach { m ->
             val levels = levelsOf(ids, m)
             val pct = if (levels.isEmpty()) 0 else levels.count { it >= 2 } * 100 / levels.size
             val name = if (m == null) getString(R.string.quiz_mode_all) else modeNames[m]
             val selected = m == gridMode
-            // a type switched off in the settings stays visible, faded: its progress is kept
+            // a type switched off in the settings stays visible, with a dashed border and a pause sign: its progress is kept
             val off = m != null && !deck.modeOn(this, m)
-            val accent = MaterialColors.getColor(container, androidx.appcompat.R.attr.colorPrimary)
-            grid.addView(com.google.android.material.card.MaterialCardView(this).apply {
-                isCheckable = true
-                isChecked = selected
-                radius = dp(12).toFloat()
-                cardElevation = 0f
-                setCardBackgroundColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface))
-                strokeWidth = dp(if (selected) 2 else 1)
-                strokeColor = if (selected) accent else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOutlineVariant)
+            grid.addView(LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                setPadding(dp(12), dp(8), dp(12), dp(10))
+                minimumHeight = dp(52)
+                background = android.graphics.drawable.GradientDrawable().apply {
+                    cornerRadius = dp(12).toFloat()
+                    when {
+                        selected -> { setColor(MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurface)); setStroke(dp(2), accent) }
+                        off -> { setColor(MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurface))
+                            setStroke(dp(2), MaterialColors.getColor(container, com.google.android.material.R.attr.colorOutline), dp(4).toFloat(), dp(3).toFloat()) }
+                        else -> setColor(MaterialColors.getColor(container, com.google.android.material.R.attr.colorSurfaceContainer))
+                    }
+                }
+                foreground = ContextCompat.getDrawable(context,
+                    TypedValue().also { theme.resolveAttribute(android.R.attr.selectableItemBackground, it, true) }.resourceId)
+                isClickable = true
+                isSelected = selected
                 contentDescription = getString(R.string.quiz_mode_pct, name, pct) + if (off) ", " + getString(R.string.quiz_mode_off) else ""
-                if (off && !selected) alpha = 0.6f
+                importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_YES
                 setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
+                // name, pause sign when off, and the share on one line
                 addView(LinearLayout(context).apply {
-                    orientation = LinearLayout.VERTICAL
-                    setPadding(dp(12), dp(10), dp(12), dp(12))
+                    gravity = Gravity.CENTER_VERTICAL
                     importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO_HIDE_DESCENDANTS
                     addView(TextView(context).apply {
                         text = name
-                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
-                        val muted = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)
-                        setTextColor(muted)
-                        // switched off: a small pause sign after the name, no extra line, so every tile keeps its size
+                        maxLines = 1
+                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
+                        setTextColor(if (off && !selected) muted else MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface))
                         if (off) {
                             val icon = ContextCompat.getDrawable(context, R.drawable.ic_pause_circle)!!.mutate().apply {
                                 setTint(muted)
-                                setBounds(0, 0, dp(16), dp(16))
+                                setBounds(0, 0, dp(14), dp(14))
                             }
                             setCompoundDrawablesRelative(null, null, icon, null)
                             compoundDrawablePadding = dp(4)
-                            gravity = Gravity.CENTER_VERTICAL
                         }
-                    }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+                    })
                     addView(TextView(context).apply {
                         text = getString(R.string.quiz_pct, pct)
-                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_TitleLarge)
-                        if (selected) setTextColor(accent)
-                    })
-                    addView(levelBar(levels), LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(5)).apply { topMargin = dp(6) })
+                        setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
+                        setPadding(dp(8), 0, 0, 0)
+                        gravity = Gravity.END
+                    }, LinearLayout.LayoutParams(0, LinearLayout.LayoutParams.WRAP_CONTENT, 1f))
                 })
-                layoutParams = LinearLayout.LayoutParams(dp(132), LinearLayout.LayoutParams.WRAP_CONTENT)
-                    .apply { setMargins(0, dp(4), dp(8), dp(4)) }
-            })
+                addView(levelBar(levels).apply { if (off) alpha = 0.45f },
+                    LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, dp(4)).apply { topMargin = dp(6) })
+            }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT)
+                .apply { setMargins(0, dp(4), dp(8), dp(4)) })
+            (grid.getChildAt(grid.childCount - 1)).minimumWidth = dp(132)
         }
         container.addView(android.widget.HorizontalScrollView(this).apply {
             isHorizontalScrollBarEnabled = false
@@ -337,13 +380,14 @@ class QuizActivity : AppCompatActivity() {
                 setOnClickListener { DetailBinder.showPopup(it, getText(R.string.quiz_stamp_help)) }
                 addView(TextView(context).apply {
                     text = "合格"
-                    setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary))
+                    setTextColor(MaterialColors.getColor(this,
+                        if (all) com.google.android.material.R.attr.colorOnPrimary else androidx.appcompat.R.attr.colorPrimary))
                     setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)
                     setTypeface(serif, android.graphics.Typeface.BOLD)
-                    setBackgroundResource(R.drawable.bg_stamp)
+                    setBackgroundResource(if (all) R.drawable.bg_stamp else R.drawable.bg_stamp_outline)
                     setPadding(dp(6), dp(2), dp(6), dp(2))
                     rotation = -6f
-                    alpha = if (all) 1f else 0.2f
+                    alpha = if (all) 1f else 0.35f
                     contentDescription = getString(if (all) R.string.quiz_progress_stamp else R.string.quiz_progress_stamp_todo)
                 }, android.widget.FrameLayout.LayoutParams(android.widget.FrameLayout.LayoutParams.WRAP_CONTENT,
                     android.widget.FrameLayout.LayoutParams.WRAP_CONTENT, Gravity.CENTER))
@@ -392,6 +436,8 @@ class QuizActivity : AppCompatActivity() {
         val colors = listOf(R.color.kana_new, R.color.kana_learning, R.color.kana_known, R.color.kana_mastered)
             .map { ContextCompat.getColor(this, it) }
         val grid = GridLayout(this).apply { columnCount = table?.first ?: 8 }
+        // square cells: the page width (minus its 16dp margins) shared by the columns
+        val cell = (resources.displayMetrics.widthPixels - dp(32)) / grid.columnCount - dp(4)
         cards.forEachIndexed { i, card ->
             val at = table?.second?.get(i)
             // Total: the mean level over the active types, rounded down
@@ -409,7 +455,7 @@ class QuizActivity : AppCompatActivity() {
                 setOnClickListener { showCardDetail(card) }
                 layoutParams = GridLayout.LayoutParams(
                     GridLayout.spec(at?.first ?: GridLayout.UNDEFINED), GridLayout.spec(at?.second ?: GridLayout.UNDEFINED, 1f)
-                ).apply { width = 0; height = dp(44); setMargins(dp(2), dp(2), dp(2), dp(2)) }
+                ).apply { width = 0; height = cell; setMargins(dp(2), dp(2), dp(2), dp(2)) }
             })
         }
         container.addView(grid, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))

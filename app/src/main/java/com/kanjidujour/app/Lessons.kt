@@ -103,8 +103,8 @@ fun LinearLayout.para(html: CharSequence, topDp: Int = 8) = TextView(context).ap
 }.also { addView(it) }
 
 /**
- * A tappable card row (layout/item_lesson.xml). [stamp]: 0 none, 1 read (outline), 2 done (vermillion),
- * 3 mastered (green check). A [locked] row has a padlock.
+ * A tappable row (layout/item_lesson.xml). [stamp]: 0 none, 1 read (outlined 合格), 2 done (vermillion 合格),
+ * 3 mastered (green 合格). A [locked] row has a padlock.
  */
 fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp: Int = 0, locked: Boolean = false, onClick: () -> Unit): View =
     View.inflate(context, R.layout.item_lesson, null).apply {
@@ -112,20 +112,22 @@ fun LinearLayout.row(mark: String, title: CharSequence, sub: CharSequence, stamp
         findViewById<TextView>(R.id.l_title).text = title
         findViewById<TextView>(R.id.l_sub).apply { text = sub; visibility = if (sub.isEmpty()) View.GONE else View.VISIBLE }
         findViewById<android.widget.ImageView>(R.id.l_stamp).apply {
-            visibility = if (stamp > 0 || locked) View.VISIBLE else View.GONE
-            when {
-                locked -> { setImageResource(R.drawable.ic_lock); background = null
-                    imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)) }
-                stamp == 1 -> { setImageDrawable(null); setBackgroundResource(R.drawable.stamp_read) }
-                stamp == 2 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_done)
-                    imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnPrimary)) }
-                stamp == 3 -> { setImageResource(R.drawable.ic_check); setBackgroundResource(R.drawable.stamp_mastered) }
+            visibility = if (locked) View.VISIBLE else View.GONE
+            setImageResource(R.drawable.ic_lock)
+            imageTintList = android.content.res.ColorStateList.valueOf(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
+            contentDescription = context.getString(R.string.path_locked)
+        }
+        findViewById<TextView>(R.id.l_seal).apply {
+            visibility = if (stamp > 0 && !locked) View.VISIBLE else View.GONE
+            if (stamp == 0 || locked) return@apply
+            val primary = com.google.android.material.color.MaterialColors.getColor(this, androidx.appcompat.R.attr.colorPrimary)
+            val fill = if (stamp == 3) androidx.core.content.ContextCompat.getColor(context, R.color.trace_good) else primary
+            background = android.graphics.drawable.GradientDrawable().apply {
+                cornerRadius = 6 * resources.displayMetrics.density
+                if (stamp == 1) setStroke((2 * resources.displayMetrics.density).toInt(), primary) else setColor(fill)
             }
-            contentDescription = when {
-                locked -> context.getString(R.string.path_locked)
-                stamp == 0 -> null
-                else -> context.getString(listOf(R.string.stamp_read, R.string.stamp_done, R.string.stamp_mastered)[stamp - 1])
-            }
+            setTextColor(if (stamp == 1) primary else 0xFFFFFFFF.toInt())
+            contentDescription = context.getString(listOf(R.string.stamp_read, R.string.stamp_done, R.string.stamp_mastered)[stamp - 1])
         }
         setOnClickListener { onClick() }
     }.also {

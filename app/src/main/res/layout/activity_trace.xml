@@ -19,16 +19,18 @@
         android:paddingHorizontal="16dp"
         android:paddingBottom="16dp">
 
+        <!-- segmented in ink: joined buttons, unlike the settings' separate choices -->
         <com.google.android.material.button.MaterialButtonToggleGroup
             android:id="@+id/t_set"
+            style="@style/Widget.Material3.MaterialButtonToggleGroup"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:selectionRequired="true"
             app:singleSelection="true">
 
-            <Button android:id="@+id/t_hira" style="@style/LevelButton" android:text="@string/trace_hira" />
-            <Button android:id="@+id/t_kata" style="@style/LevelButton" android:text="@string/trace_kata" />
-            <Button android:id="@+id/t_kanji" style="@style/LevelButton" android:text="@string/trace_kanji" />
+            <Button android:id="@+id/t_hira" style="@style/LevelButton" android:text="@string/trace_hira" app:strokeColor="?attr/colorOnSurface" />
+            <Button android:id="@+id/t_kata" style="@style/LevelButton" android:text="@string/trace_kata" app:strokeColor="?attr/colorOnSurface" />
+            <Button android:id="@+id/t_kanji" style="@style/LevelButton" android:text="@string/trace_kanji" app:strokeColor="?attr/colorOnSurface" />
         </com.google.android.material.button.MaterialButtonToggleGroup>
 
         <!-- What to draw: the character, its reading, its stroke count -->
@@ -72,11 +74,14 @@
                 android:visibility="gone"
                 app:icon="@drawable/ic_info" />
 
-            <com.google.android.material.materialswitch.MaterialSwitch
+            <!-- "Modèle": an outlined toggle, filled in ink when the model shows -->
+            <Button
                 android:id="@+id/t_guide"
+                style="@style/LevelButton"
                 android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:minHeight="48dp"
+                android:layout_height="48dp"
+                android:layout_weight="0"
+                android:checkable="true"
                 android:text="@string/trace_guide" />
         </LinearLayout>
 
@@ -89,18 +94,20 @@
 
         <!-- Verdict: green check, orange check, red cross -->
         <LinearLayout
+            android:id="@+id/t_verdict_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:gravity="center_vertical"
             android:minHeight="48dp"
-            android:orientation="horizontal">
+            android:orientation="horizontal"
+            android:paddingHorizontal="14dp">
 
             <ImageView
                 android:id="@+id/t_verdict_icon"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_marginEnd="12dp"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:layout_marginEnd="10dp"
                 android:importantForAccessibility="no"
                 android:visibility="gone" />
 
@@ -121,7 +128,7 @@
 
             <Button
                 android:id="@+id/t_clear"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_marginEnd="8dp"
@@ -130,7 +137,7 @@
 
             <Button
                 android:id="@+id/t_order"
-                style="@style/Widget.Material3.Button.OutlinedButton"
+                style="?attr/materialButtonOutlinedStyle"
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_marginEnd="8dp"
