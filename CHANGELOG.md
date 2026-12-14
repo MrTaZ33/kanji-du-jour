@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.36.4
+- Notifications : la petite icône affiche 毎日, comme l'icône de l'appli, au lieu de 日 seul.
+
 ## 2.36.3
 - Tuiles « Progression par type de session » : un type désactivé est marqué d'un petit signe pause à côté de son nom, à la place de la ligne « désactivé ». Toutes les tuiles gardent la même taille.
 
