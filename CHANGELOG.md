@@ -8,6 +8,11 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.36.0
+- Quiz : chaque type de session (Classique, Par l'écrit, Tracé, À l'oreille, Clé) a sa propre progression. Un caractère réussi en Classique reste à apprendre en Tracé ; chaque session révise les cartes dues dans son type. La progression d'avant compte pour Classique.
+- Liste des caractères : une rangée de filtres au-dessus des grilles (« Ensemble 52 % », « Classique 60 % », « Tracé 12 % »…) colore grilles, barres et tampons selon le type choisi. « Ensemble » retient le type où chaque caractère est le mieux su.
+- Fiche d'un caractère depuis la grille : son niveau et sa prochaine révision pour chaque type.
+
 ## 2.35.1
 - Réglages des quiz : les valeurs de « Cartes par session » s'affichaient en « … » ; les boutons prennent moins de marge pour que les nombres tiennent.
 

@@ -78,6 +78,14 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     fun modeOn(ctx: Context, m: Int) = prefs(ctx).getBoolean(MODE_KEYS[m], m == 0)
     fun setModeOn(ctx: Context, m: Int, v: Boolean) = prefs(ctx).edit().putBoolean(MODE_KEYS[m], v).apply()
     fun pickMode(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) }.ifEmpty { listOf(0) }.random()
+    /** Type of the next session, drawn once so that the counts shown before it match it. */
+    fun nextMode(ctx: Context): Int {
+        val m = prefs(ctx).getInt("next_mode", -1)
+        if (m >= 0 && modeOn(ctx, m)) return m
+        return pickMode(ctx).also { prefs(ctx).edit().putInt("next_mode", it).apply() }
+    }
+    /** Session types to show progress for: switched on, or already practised. */
+    fun modesShown(ctx: Context) = MODE_KEYS.indices.filter { modeOn(ctx, it) || states(ctx, it).isNotEmpty() }
     private val MODE_KEYS = listOf("mode_classic", "reverse", "mode_trace", "mode_listen", "mode_radical")
     /** The unfinished session (JSON, see QuizActivity), for today only: a new day starts afresh. */
     fun savedSession(ctx: Context): String? = prefs(ctx).takeIf { it.getLong("saved_day", -1) == today() }?.getString("saved_session", null)
@@ -88,13 +96,15 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
 
 
     // ---------------------------------------------------------------- storage
-    @Volatile private var cache: MutableMap<String, CardState>? = null
+    // One save file per session type: each type has its own progress. Classic keeps the file of before 2.36.
+    private val cache = arrayOfNulls<MutableMap<String, CardState>>(MODE_KEYS.size)
+    private fun fileOf(mode: Int) = if (mode == 0) file else file.removeSuffix(".json") + "_m$mode.json"
 
     @Synchronized
-    fun states(ctx: Context): MutableMap<String, CardState> = cache ?: load(ctx).also { cache = it }
+    fun states(ctx: Context, mode: Int = 0): MutableMap<String, CardState> = cache[mode] ?: load(ctx, mode).also { cache[mode] = it }
 
-    private fun load(ctx: Context): MutableMap<String, CardState> {
-        val f = File(ctx.filesDir, file)
+    private fun load(ctx: Context, mode: Int): MutableMap<String, CardState> {
+        val f = File(ctx.filesDir, fileOf(mode))
         val map = mutableMapOf<String, CardState>()
         if (!f.exists()) return map
         runCatching {
@@ -108,22 +118,22 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     }
 
     @Synchronized
-    private fun save(ctx: Context) {
+    private fun save(ctx: Context, mode: Int) {
         val o = JSONObject()
-        states(ctx).forEach { (id, s) ->
+        states(ctx, mode).forEach { (id, s) ->
             if (s.seen) o.put(id, JSONObject().put("r", s.reps).put("i", s.interval).put("e", s.ease).put("d", s.due).put("l", s.lapses))
         }
-        val tmp = File(ctx.filesDir, "$file.tmp")
+        val tmp = File(ctx.filesDir, "${fileOf(mode)}.tmp")
         tmp.writeText(o.toString())
-        tmp.renameTo(File(ctx.filesDir, file))
+        tmp.renameTo(File(ctx.filesDir, fileOf(mode)))
     }
 
-    fun state(ctx: Context, id: String): CardState = states(ctx).getOrPut(id) { CardState() }
+    fun state(ctx: Context, id: String, mode: Int = 0): CardState = states(ctx, mode).getOrPut(id) { CardState() }
 
     // ---------------------------------------------------------------- session
-    fun dueCards(ctx: Context): List<C> {
+    fun dueCards(ctx: Context, mode: Int = nextMode(ctx)): List<C> {
         val t = today()
-        return enabledCards(ctx).filter { states(ctx)[it.id]?.let { s -> s.seen && s.due <= t } == true }
+        return enabledCards(ctx).filter { states(ctx, mode)[it.id]?.let { s -> s.seen && s.due <= t } == true }
     }
 
     /** Sessions finished today. */
@@ -141,16 +151,16 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
      * The next session: at most [newPerDay] cards ("cartes par session"). Reviews come first, the most
      * overdue first; the rest wait for a later session. New cards fill the places left.
      */
-    fun nextSession(ctx: Context): Pair<List<C>, List<C>> {
+    fun nextSession(ctx: Context, mode: Int = nextMode(ctx)): Pair<List<C>, List<C>> {
         val size = newPerDay(ctx)
-        val due = dueCards(ctx).sortedBy { states(ctx)[it.id]?.due ?: 0 }.take(size)
-        val unseen = enabledCards(ctx).filter { states(ctx)[it.id]?.seen != true }
+        val due = dueCards(ctx, mode).sortedBy { states(ctx, mode)[it.id]?.due ?: 0 }.take(size)
+        val unseen = enabledCards(ctx).filter { states(ctx, mode)[it.id]?.seen != true }
         return due to (if (randomOn(ctx)) unseen.shuffled() else unseen).take(size - due.size)
     }
 
     /** The next session's cards: reviews (shuffled), then new cards in learning order; all mixed in random mode. */
-    fun buildSession(ctx: Context): MutableList<C> {
-        val (due, new) = nextSession(ctx)
+    fun buildSession(ctx: Context, mode: Int = nextMode(ctx)): MutableList<C> {
+        val (due, new) = nextSession(ctx, mode)
         val cards = due.shuffled() + new
         return (if (randomOn(ctx)) cards.shuffled() else cards).toMutableList()
     }
@@ -161,8 +171,8 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
         Grade.GOOD -> when (s.reps) { 0 -> 1; 1 -> 4; else -> max(s.interval + 2, (s.interval * s.ease).roundToInt()) }
     }
 
-    fun answer(ctx: Context, id: String, g: Grade) {
-        val s = state(ctx, id)
+    fun answer(ctx: Context, id: String, g: Grade, mode: Int = 0) {
+        val s = state(ctx, id, mode)
         s.seen = true
         when (g) {
             Grade.AGAIN -> {
@@ -180,7 +190,7 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
                 s.due = today() + s.interval
             }
         }
-        save(ctx)
+        save(ctx, mode)
     }
 
     // ---------------------------------------------------------------- streak
@@ -200,7 +210,7 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
         val p = prefs(ctx)
         p.edit().putStringSet("days", days)
             .putLong("session_day", t).putInt("session_count", sessionsToday(ctx) + 1)
-            .putLong("last_session_at", System.currentTimeMillis()).apply()
+            .putLong("last_session_at", System.currentTimeMillis()).remove("next_mode").apply()
         p.edit().putInt("best", best(ctx)).apply()
         Updater.scheduleQuizReady(ctx)
     }
@@ -218,9 +228,15 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     fun studiedToday(ctx: Context) = today() in studyDays(ctx)
 
 
-    /** 0 = never seen, 1 = learning, 2 = known (interval ≥ 7 d), 3 = mastered (≥ 21 d). */
-    fun level(ctx: Context, id: String): Int {
-        val s = states(ctx)[id] ?: return 0
+    /**
+     * 0 = never seen, 1 = learning, 2 = known (interval ≥ 7 d), 3 = mastered (≥ 21 d).
+     * In session type [mode]; without one, the best of all types.
+     */
+    fun level(ctx: Context, id: String, mode: Int? = null): Int =
+        if (mode == null) MODE_KEYS.indices.maxOf { level(ctx, id, it) } else level(states(ctx, mode)[id])
+
+    private fun level(s: CardState?): Int {
+        if (s == null) return 0
         if (!s.seen) return 0
         return when {
             s.interval >= 21 -> 3
@@ -230,11 +246,11 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     }
 
     fun reset(ctx: Context) {
-        synchronized(this) { cache = mutableMapOf() }
-        File(ctx.filesDir, file).delete()
+        synchronized(this) { cache.fill(null) }
+        MODE_KEYS.indices.forEach { File(ctx.filesDir, fileOf(it)).delete() }
         prefs(ctx).edit().remove("new_day").remove("new_count").remove("streak").remove("streak_day")
             .remove("days").remove("best").remove("session_day").remove("session_count")
-            .remove("last_session_at").remove("saved_session").apply()
+            .remove("last_session_at").remove("saved_session").remove("next_mode").apply()
     }
 }
 

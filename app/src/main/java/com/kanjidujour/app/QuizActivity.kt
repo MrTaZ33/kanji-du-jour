@@ -90,7 +90,7 @@ class QuizActivity : AppCompatActivity() {
 
         // each session takes one of the types allowed in the settings, at random: the user finds out on the first card
         findViewById<Button>(R.id.q_start).setOnClickListener {
-            if (!resumeSession()) startSession(deck.pickMode(this))
+            if (!resumeSession()) startSession(deck.nextMode(this))
         }
         findViewById<Button>(R.id.q_trace_clear).setOnClickListener { if (!trace.finished) trace.clear() }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
@@ -199,6 +199,7 @@ class QuizActivity : AppCompatActivity() {
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_BodySmall)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
         })
+        addModeChips(container)
         if (kanjiMode) {
             KanjiSrs.seenKanji(this).groupBy { it.level }.toSortedMap(compareByDescending { it }).forEach { (lvl, cards) ->
                 // progress over the whole level, grid of the kanji already met
@@ -219,12 +220,43 @@ class QuizActivity : AppCompatActivity() {
         }
     }
 
+    /** Session type whose progress the grids show; null = the best of all types. */
+    private var gridMode: Int? = null
+    private val modeNames by lazy {
+        listOf(R.string.quiz_mode_classic, R.string.quiz_reverse_short, R.string.trace_short, R.string.quiz_listen_short, R.string.quiz_radical_short).map { getString(it) }
+    }
+
+    /** "Ensemble 52 %", "Classique 60 %", "Tracé 12 %"…: picks the type the grids below show. */
+    private fun addModeChips(container: LinearLayout) {
+        val modes = deck.modesShown(this)
+        if (gridMode !in modes) gridMode = null
+        if (modes.size < 2) { gridMode = modes.singleOrNull(); return }
+        val ids = deck.enabledCards(this).map { it.id }
+        fun pct(m: Int?) = if (ids.isEmpty()) 0 else ids.count { deck.level(this, it, m) >= 2 } * 100 / ids.size
+        val group = com.google.android.material.chip.ChipGroup(this).apply {
+            isSingleLine = true
+            isSingleSelection = true
+            isSelectionRequired = true
+        }
+        (listOf<Int?>(null) + modes).forEach { m ->
+            val chip = layoutInflater.inflate(R.layout.item_mode_chip, group, false) as com.google.android.material.chip.Chip
+            chip.text = getString(R.string.quiz_mode_pct, if (m == null) getString(R.string.quiz_mode_all) else modeNames[m], pct(m))
+            chip.isChecked = m == gridMode
+            chip.setOnClickListener { if (gridMode != m) { gridMode = m; buildGrids() } }
+            group.addView(chip)
+        }
+        container.addView(android.widget.HorizontalScrollView(this).apply {
+            isHorizontalScrollBarEnabled = false
+            addView(group)
+        }, LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT).apply { topMargin = dp(8) })
+    }
+
     /**
      * Title with its progress: "Hiragana · 52 %  (37/71)", a bar split by learning level (the grid's colors),
      * and a 合格 stamp once every card is known (reviewed after a week or more).
      */
     private fun addProgress(container: LinearLayout, title: String, ids: List<String>, big: Boolean) {
-        val levels = ids.map { deck.level(this, it) }
+        val levels = ids.map { deck.level(this, it, gridMode) }
         val known = levels.count { it >= 2 }
         val pct = if (ids.isEmpty()) 0 else known * 100 / ids.size
         container.addView(LinearLayout(this).apply {
@@ -293,7 +325,7 @@ class QuizActivity : AppCompatActivity() {
         val grid = GridLayout(this).apply { columnCount = table?.first ?: 8 }
         cards.forEachIndexed { i, card ->
             val at = table?.second?.get(i)
-            val lvl = deck.level(this, card.id)
+            val lvl = deck.level(this, card.id, gridMode)
             grid.addView(TextView(this).apply {
                 text = card.char
                 typeface = serif
@@ -315,14 +347,20 @@ class QuizActivity : AppCompatActivity() {
 
     /** Big view of a grid card: the kanji sheet, or the kana with its romaji; then its learning level. */
     private fun showCardDetail(card: Card) {
-        val state = deck.states(this)[card.id]
-        val days = state?.due?.minus(java.time.LocalDate.now().toEpochDay())
-        val levelLine = TextView(this).apply {
-            text = levelNames[deck.level(this@QuizActivity, card.id)].replaceFirstChar { it.uppercase() } + when {
+        // one line per session type: "Tracé : en cours · à revoir aujourd'hui"
+        fun line(m: Int): String {
+            val state = deck.states(this, m)[card.id]
+            val days = state?.due?.minus(java.time.LocalDate.now().toEpochDay())
+            return levelNames[deck.level(this, card.id, m)] + when {
                 state?.seen != true || days == null -> ""
                 days <= 0 -> "  ·  " + getString(R.string.quiz_card_due_today)
                 else -> "  ·  " + getString(R.string.quiz_card_due_in, days)
             }
+        }
+        val modes = deck.modesShown(this).ifEmpty { listOf(0) }
+        val levelLine = TextView(this).apply {
+            text = if (modes.size == 1) line(modes[0]).replaceFirstChar { it.uppercase() }
+                else modes.joinToString("\n") { "${modeNames[it]} : ${line(it)}" }
             gravity = Gravity.CENTER
             setTextAppearance(com.google.android.material.R.style.TextAppearance_Material3_LabelLarge)
             setTextColor(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant))
@@ -382,7 +420,7 @@ class QuizActivity : AppCompatActivity() {
             if (!kanjiMode) Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show()
             return
         }
-        session = deck.buildSession(this).toMutableList()
+        session = deck.buildSession(this, mode).toMutableList()
         if (session.isEmpty()) { showHome(); return }
         total = session.size
         answered = 0
@@ -420,7 +458,7 @@ class QuizActivity : AppCompatActivity() {
     private fun showCard() {
         val card = session.first()
         revealed = false
-        val isNew = deck.states(this)[card.id]?.seen != true
+        val isNew = deck.states(this, mode)[card.id]?.seen != true
         val kind: String
         val answer: String
         val detail: String
@@ -659,7 +697,7 @@ class QuizActivity : AppCompatActivity() {
         mapOf(Grade.AGAIN to R.id.q_again, Grade.HARD to R.id.q_hard, Grade.GOOD to R.id.q_good).forEach { (g, id) ->
             findViewById<View>(id).alpha = if (suggested == null || suggested == g) 1f else 0.45f
         }
-        val s = deck.state(this, card.id)
+        val s = deck.state(this, card.id, mode)
         fun label(g: Grade) = deck.preview(s, g).let {
             when {
                 g == Grade.HARD -> getString(R.string.quiz_next_session)
@@ -688,7 +726,7 @@ class QuizActivity : AppCompatActivity() {
 
     private fun grade(g: Grade) {
         val card = session.removeAt(0)
-        deck.answer(this, card.id, g)
+        deck.answer(this, card.id, g, mode)
         answered++
         if (g == Grade.AGAIN) {
             failedThisSession += card.id
