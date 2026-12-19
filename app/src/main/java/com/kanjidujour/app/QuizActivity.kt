@@ -93,7 +93,12 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_start).setOnClickListener {
             if (!resumeSession()) startSession(deck.nextMode(this))
         }
-        findViewById<Button>(R.id.q_trace_clear).setOnClickListener { if (!trace.finished) trace.clear() }
+        // before validating: start over; after: the official stroke order, animated, to compare and grade
+        findViewById<Button>(R.id.q_trace_clear).setOnClickListener {
+            val s = traceStrokes
+            if (!trace.finished) trace.clear()
+            else if (s != null) session.firstOrNull()?.let { KanjiCard.showStrokes(this, it.char, s) }
+        }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
         findViewById<Button>(R.id.q_show).setOnClickListener {
@@ -684,6 +689,9 @@ class QuizActivity : AppCompatActivity() {
      * Tracing card: the sound (played at once), the romaji or the reading and meaning; the user draws the
      * character from memory. The tracing grades the card: green "good", orange "hard", red "again".
      */
+    /** Stroke data of the card being traced, for the "Tracé officiel" button once it is validated. */
+    private var traceStrokes: Strokes? = null
+
     private fun showTrace(card: Card, multiFont: Boolean) {
         showPrompt(card)
         if (card is KanaCard && !Settings.showRomaji(this)) findViewById<TextView>(R.id.q_char).apply {
@@ -695,6 +703,8 @@ class QuizActivity : AppCompatActivity() {
         trace.showGuide = false
         trace.onResult = null
         trace.clear()
+        traceStrokes = null
+        findViewById<Button>(R.id.q_trace_clear).setText(R.string.trace_clear)
         thread(name = "strokes") {
             val s = Strokes.load(this, card.char)
             runOnUiThread {
@@ -702,9 +712,11 @@ class QuizActivity : AppCompatActivity() {
                 // a kanji without stroke data falls back to the 4 choices
                 if (s == null) { findViewById<View>(R.id.q_trace).visibility = View.GONE; showChoices(card, multiFont); return@runOnUiThread }
                 trace.setStrokes(s)
+                traceStrokes = s
                 // the user grades; the app's opinion only highlights a button
                 trace.onResult = { v ->
                     trace.showGuide = true  // the model shows under the tracing
+                    findViewById<Button>(R.id.q_trace_clear).setText(R.string.quiz_trace_model)
                     findViewById<TextView>(R.id.q_other).apply {
                         text = getString(R.string.quiz_trace_advice, getString(listOf(R.string.quiz_good_word, R.string.quiz_hard_word, R.string.quiz_again_word)[v])) + "\n" + text
                         visibility = View.VISIBLE

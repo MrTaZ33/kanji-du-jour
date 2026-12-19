@@ -108,6 +108,7 @@
     <string name="trace_guide">Modèle</string>
     <string name="trace_area">Zone de tracé : dessine le caractère au doigt, trait par trait</string>
     <string name="trace_clear">Effacer</string>
+    <string name="quiz_trace_model">Tracé officiel</string>
     <string name="trace_card">Voir la fiche du kanji</string>
     <string name="trace_order">Ordre</string>
     <string name="trace_good">Bien tracé</string>
