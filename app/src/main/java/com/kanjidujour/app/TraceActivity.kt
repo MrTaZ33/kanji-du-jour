@@ -55,7 +55,27 @@ class TraceActivity : AppCompatActivity() {
 
     override fun onSupportNavigateUp(): Boolean { finish(); return true }
 
-    /** A random character of the chosen set, other than the current one, that has stroke data; or the kanji of the day. */
+    /**
+     * Next card of the set's deck: the set shuffled once, every character drawn before any comes back,
+     * then shuffled again. Position kept across launches; kanji seen since then join at the end.
+     * Returns the character and its place in the deck, from 1.
+     */
+    private fun draw(set: Int, pool: List<String>): Pair<String, Int> {
+        val order = prefs.getString("deck_$set", null)?.split(' ')?.filter { it in pool }.orEmpty().toMutableList()
+        order += pool.filter { it !in order }.shuffled()
+        var pos = prefs.getInt("pos_$set", 0)
+        if (pos >= order.size) {
+            order.shuffle()
+            if (order.size > 1 && order[0] == char) order.add(order.removeAt(0))  // no repeat across two shuffles
+            pos = 0
+        }
+        // the kanji of the day was just traced at opening: no need to draw it again right away
+        if (order[pos] == char && pos + 1 < order.size) order.add(order.removeAt(pos))
+        prefs.edit().putString("deck_$set", order.joinToString(" ")).putInt("pos_$set", pos + 1).apply()
+        return order[pos] to pos + 1
+    }
+
+    /** The kanji of the day at opening, then the next card of the chosen set's deck (one with stroke data). */
     private fun next(today: Boolean = false) {
         val set = prefs.getInt("set", 0)
         val romaji = Settings.showRomaji(this)
@@ -66,13 +86,21 @@ class TraceActivity : AppCompatActivity() {
         }.map { it.k to it.mainKana + (if (romaji) " · ${it.mainRomaji}" else "") + "\n" + it.meaningText }.ifEmpty {
             Kana.all.filter { it.katakana == (set == 1) }.map { it.char to (if (romaji) it.romaji else "") }
         }
-        val pick = pool.filter { it.first != char }.ifEmpty { pool }.random()
+        val (drawn, place) = if (today) pool[0].first to 0 else draw(set, pool.map { it.first })
+        val pick = pool.first { it.first == drawn }
         char = pick.first
         strokes = null
         kanji = if (today || set == 2) KanjiData.all(this).firstOrNull { it.k == char } else null
         findViewById<View>(R.id.t_card).visibility = if (kanji != null) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.t_char).text = char
-        findViewById<TextView>(R.id.t_info).text = pick.second
+        // "12 / 46": where the deck is, so the user sees every character comes in turn
+        findViewById<TextView>(R.id.t_info).text = if (place == 0) pick.second else android.text.SpannableStringBuilder(pick.second).apply {
+            val start = length
+            append((if (isEmpty()) "" else "\n") + getString(R.string.trace_deck_pos, place, pool.size))
+            setSpan(android.text.style.RelativeSizeSpan(0.85f), start, length, 0)
+            setSpan(android.text.style.ForegroundColorSpan(com.google.android.material.color.MaterialColors.getColor(
+                this@TraceActivity, com.google.android.material.R.attr.colorOnSurfaceVariant, 0)), start, length, 0)
+        }
         thread(name = "strokes") {
             val s = Strokes.load(this, pick.first)
             runOnUiThread {

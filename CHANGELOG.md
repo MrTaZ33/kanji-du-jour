@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.39.3
+- Entraînement au tracé : « Suivant » pioche dans un paquet mélangé de la série choisie. Chaque caractère passe une fois avant qu'un autre revienne, puis le paquet est remélangé. Un compteur « 12 / 46 » montre l'avancée, et le paquet reprend où il s'était arrêté à la réouverture. Le premier caractère reste le kanji du jour.
+
 ## 2.39.2
 - Quiz, type Tracé : une fois le tracé validé, le bouton « Effacer » devient « Tracé officiel ». Il montre l'ordre des traits animé du caractère, pour comparer avant de se noter.
 
