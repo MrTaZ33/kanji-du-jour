@@ -220,6 +220,27 @@
                     android:text="@string/quiz_listen_slow"
                     android:visibility="gone"
                     app:icon="@drawable/ic_volume_up" />
+
+                <!-- Kanji cards, once the answer shows: every on reading, every kun reading -->
+                <Button
+                    android:id="@+id/q_speak_on"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="12dp"
+                    android:contentDescription="@string/quiz_speak_on_desc"
+                    android:text="@string/quiz_speak_on"
+                    android:visibility="gone" />
+
+                <Button
+                    android:id="@+id/q_speak_kun"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="wrap_content"
+                    android:layout_height="56dp"
+                    android:layout_marginStart="8dp"
+                    android:contentDescription="@string/quiz_speak_kun_desc"
+                    android:text="@string/quiz_speak_kun"
+                    android:visibility="gone" />
             </LinearLayout>
         </LinearLayout>
 

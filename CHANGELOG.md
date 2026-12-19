@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.39.0
+- Kanji quiz : une fois la réponse affichée, deux boutons « 音 on » et « 訓 kun » s'ajoutent à côté du bouton son. Ils font entendre toutes les lectures on (celle du mot principal d'abord), puis toutes les lectures kun. Le son joué d'emblée reste la lecture principale.
+
 ## 2.38.2
 - Quiz : l'appli ne plante plus quand on choisit un type de progression.
 

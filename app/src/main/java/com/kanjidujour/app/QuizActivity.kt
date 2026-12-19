@@ -105,6 +105,11 @@ class QuizActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.q_speak).setOnClickListener { speak() }
         findViewById<Button>(R.id.q_speak_slow).setOnClickListener { speak(slow = true) }
+        // the on readings, the one of the main word first; then the kun readings
+        findViewById<Button>(R.id.q_speak_on).setOnClickListener {
+            (session.firstOrNull() as? Kanji)?.let { k -> sayReadings(k.on.sortedBy { if (it == k.mainKana) 0 else 1 }) }
+        }
+        findViewById<Button>(R.id.q_speak_kun).setOnClickListener { (session.firstOrNull() as? Kanji)?.let { sayReadings(it.kun) } }
         findViewById<Button>(R.id.q_again).setOnClickListener { grade(Grade.AGAIN) }
         findViewById<Button>(R.id.q_hard).setOnClickListener { grade(Grade.HARD) }
         findViewById<Button>(R.id.q_good).setOnClickListener { grade(Grade.GOOD) }
@@ -630,6 +635,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<TextView>(R.id.q_other).apply { text = detail; visibility = View.INVISIBLE }
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
         findViewById<View>(R.id.q_speak_slow).visibility = View.GONE
+        showReadingButtons(null)
         findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = true; setText(R.string.quiz_show) }
         findViewById<View>(R.id.q_grades).visibility = View.GONE
         findViewById<View>(R.id.q_choices).visibility = View.GONE
@@ -815,6 +821,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
         if (mode == MODE_LISTEN && (card is Kanji || Settings.showRomaji(this))) findViewById<View>(R.id.q_romaji).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
+        showReadingButtons(card)
         findViewById<Button>(R.id.q_show).isEnabled = true
         findViewById<View>(R.id.q_choices).announceForAccessibility(
             getString(if (choiceGrade == Grade.GOOD) R.string.quiz_choice_good else R.string.quiz_choice_bad)
@@ -846,6 +853,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_other).visibility = View.VISIBLE
         findViewById<View>(R.id.q_speak).visibility = if (ttsReady) View.VISIBLE else View.INVISIBLE
         findViewById<View>(R.id.q_show).visibility = View.GONE
+        showReadingButtons(card)
         showGrades(card)
         speak()
     }
@@ -873,6 +881,20 @@ class QuizActivity : AppCompatActivity() {
         findViewById<Button>(R.id.q_again).text = text(R.string.quiz_again, Grade.AGAIN)
         findViewById<Button>(R.id.q_hard).text = text(R.string.quiz_hard, Grade.HARD)
         findViewById<Button>(R.id.q_good).text = text(R.string.quiz_good, Grade.GOOD)
+    }
+
+    /** "音 on" and "訓 kun" next to the sound button, for a kanji whose answer shows; hidden otherwise. */
+    private fun showReadingButtons(card: Card?) {
+        val k = card as? Kanji
+        listOf(R.id.q_speak_on to k?.on, R.id.q_speak_kun to k?.kun).forEach { (id, list) ->
+            findViewById<View>(id).visibility = if (ttsReady && !list.isNullOrEmpty()) View.VISIBLE else View.GONE
+        }
+    }
+
+    /** Readings said one after the other: the 、 makes the voice pause; ひと.つ is said ひとつ, ひと- is said ひと. */
+    private fun sayReadings(list: List<String>) {
+        tts?.setSpeechRate(1f)
+        tts?.speak(list.map { it.replace(".", "").trim('-') }.distinct().joinToString("、"), TextToSpeech.QUEUE_FLUSH, null, "kanji")
     }
 
     private fun speak(slow: Boolean = false) {
