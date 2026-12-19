@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.39.1
+- Hiragana quiz : quand la carte donne le romaji ou le son (Par l'écrit, À l'oreille, Tracé), une étiquette indique l'écriture attendue en gros sous l'en-tête : « ひらがな hiragana » dans un contour arrondi, « カタカナ katakana » dans un bloc d'encre aux coins droits.
+
 ## 2.39.0
 - Kanji quiz : une fois la réponse affichée, deux boutons « 音 on » et « 訓 kun » s'ajoutent à côté du bouton son. Ils font entendre toutes les lectures on (celle du mot principal d'abord), puis toutes les lectures kun. Le son joué d'emblée reste la lecture principale.
 

@@ -636,6 +636,7 @@ class QuizActivity : AppCompatActivity() {
         findViewById<View>(R.id.q_speak).visibility = View.INVISIBLE
         findViewById<View>(R.id.q_speak_slow).visibility = View.GONE
         showReadingButtons(null)
+        findViewById<View>(R.id.q_script).visibility = View.GONE
         findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = true; setText(R.string.quiz_show) }
         findViewById<View>(R.id.q_grades).visibility = View.GONE
         findViewById<View>(R.id.q_choices).visibility = View.GONE
@@ -776,6 +777,7 @@ class QuizActivity : AppCompatActivity() {
                 is Kanji -> { text = card.meaningText; setTextSize(TypedValue.COMPLEX_UNIT_SP, 28f); gravity = Gravity.CENTER }
             }
         }
+        if (card is KanaCard) showScript(card.katakana)
         if (card is Kanji) findViewById<TextView>(R.id.q_romaji).apply {
             text = card.mainKana + if (romaji) "  ·  ${card.mainRomaji}" else ""
             visibility = View.VISIBLE
@@ -789,6 +791,22 @@ class QuizActivity : AppCompatActivity() {
         }
         // "Suivant" stays in place, greyed out until the answer
         findViewById<Button>(R.id.q_show).apply { visibility = View.VISIBLE; isEnabled = false; setText(R.string.quiz_next) }
+    }
+
+    /**
+     * Badge above a romaji or sound prompt: the script the answer is in. Hiragana in a round outline,
+     * katakana in an angular block of ink, like the shapes of the two scripts.
+     */
+    private fun showScript(katakana: Boolean) = findViewById<TextView>(R.id.q_script).apply {
+        val ink = MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface)
+        text = getString(if (katakana) R.string.quiz_script_kata else R.string.quiz_script_hira)
+        contentDescription = getString(if (katakana) R.string.quiz_script_kata_desc else R.string.quiz_script_hira_desc)
+        background = android.graphics.drawable.GradientDrawable().apply {
+            cornerRadius = dp(if (katakana) 4 else 18).toFloat()
+            if (katakana) setColor(ink) else setStroke(dp(2), ink)
+        }
+        setTextColor(if (katakana) MaterialColors.getColor(this, com.google.android.material.R.attr.colorSurface) else ink)
+        visibility = View.VISIBLE
     }
 
     private fun pick(card: Card, option: Card, options: List<Card>) {
