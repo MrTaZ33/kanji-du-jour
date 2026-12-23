@@ -273,6 +273,16 @@
                 android:layout_gravity="bottom|end"
                 android:text="@string/trace_clear" />
 
+            <!-- after the grading: trace again over the guide, to learn the gesture (not graded) -->
+            <Button
+                android:id="@+id/q_trace_again"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="top|end"
+                android:text="@string/trace_again"
+                android:visibility="gone" />
+
             <!-- after the grading: why some strokes are not green -->
             <Button
                 android:id="@+id/q_trace_why"

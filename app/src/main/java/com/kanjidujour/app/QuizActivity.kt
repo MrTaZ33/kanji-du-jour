@@ -96,9 +96,14 @@ class QuizActivity : AppCompatActivity() {
         // before validating: start over; after: the official stroke order, animated, to compare and grade
         findViewById<Button>(R.id.q_trace_clear).setOnClickListener {
             val s = traceStrokes
-            if (!trace.finished) trace.clear()
+            if (!trace.finished && !trace.practicing) trace.clear()
             else if (s != null) session.firstOrNull()?.let { KanjiCard.showStrokes(this, it.char, s) }
         }
+        findViewById<Button>(R.id.q_trace_again).setOnClickListener {
+            trace.practice()
+            findViewById<View>(R.id.q_trace_why).visibility = View.GONE
+        }
+        trace.onPracticeDone = { findViewById<View>(R.id.q_trace_why).visibility = if (trace.explanation() != null) View.VISIBLE else View.GONE }
         findViewById<Button>(R.id.q_trace_why).setOnClickListener { v -> trace.explanation()?.let { DetailBinder.showPopup(v, it) } }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
@@ -706,6 +711,7 @@ class QuizActivity : AppCompatActivity() {
         trace.onResult = null
         trace.clear()
         findViewById<View>(R.id.q_trace_why).visibility = View.GONE
+        findViewById<View>(R.id.q_trace_again).visibility = View.GONE
         traceStrokes = null
         findViewById<Button>(R.id.q_trace_clear).setText(R.string.trace_clear)
         thread(name = "strokes") {
@@ -721,6 +727,7 @@ class QuizActivity : AppCompatActivity() {
                     trace.showGuide = true  // the model shows under the tracing
                     findViewById<Button>(R.id.q_trace_clear).setText(R.string.quiz_trace_model)
                     findViewById<View>(R.id.q_trace_why).visibility = if (trace.explanation() != null) View.VISIBLE else View.GONE
+                    findViewById<View>(R.id.q_trace_again).visibility = View.VISIBLE
                     findViewById<TextView>(R.id.q_other).apply {
                         text = getString(R.string.quiz_trace_advice, getString(listOf(R.string.quiz_good_word, R.string.quiz_hard_word, R.string.quiz_again_word)[v])) + "\n" + text
                         visibility = View.VISIBLE

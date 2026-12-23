@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.42.0
+- Quiz de tracé : bouton « Retracer » après la validation. Il efface le dessin et affiche le modèle en fond pour refaire le geste. Le nouveau tracé est coloré mais ne change pas la note, et on peut recommencer autant de fois qu'on veut.
+
 ## 2.41.0
 - Tracé (quiz et entraînement) : bouton « Pourquoi ? » après la notation. Il explique chaque trait qui n'est pas vert : tracé à l'envers, pas dans l'ordre (avec le bon rang), un peu ou trop loin du modèle, en trop, ou traits manquants. Les traits orange et rouges portent leur numéro sur le dessin.
 

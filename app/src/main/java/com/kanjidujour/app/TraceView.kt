@@ -23,6 +23,11 @@ import kotlin.math.min
  */
 class TraceView(ctx: Context) : View(ctx) {
     var onResult: ((Int) -> Unit)? = null
+    /** Called when a practice tracing (see [practice]) is complete and colored; it grades nothing. */
+    var onPracticeDone: (() -> Unit)? = null
+    /** Tracing again over the guide after the grading, to learn the gesture. */
+    var practicing = false
+        private set
     var showGuide = true
         set(v) { field = v; invalidate() }
 
@@ -60,6 +65,7 @@ class TraceView(ctx: Context) : View(ctx) {
     }
 
     fun clear() {
+        practicing = false
         drawn.clear()
         verdicts = null
         notes = emptyList()
@@ -126,7 +132,14 @@ class TraceView(ctx: Context) : View(ctx) {
         missing = r.missing
         val overall = r.overall
         invalidate()
-        onResult?.invoke(overall)
+        if (practicing) onPracticeDone?.invoke() else onResult?.invoke(overall)
+    }
+
+    /** Clears the drawing and shows the guide: the user traces over the model, colored again but not graded. */
+    fun practice() {
+        clear()
+        practicing = true
+        showGuide = true
     }
 
     /** Why the strokes are not green, one line each (strokes numbered in the order drawn); null when all is right. */

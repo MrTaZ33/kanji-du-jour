@@ -109,6 +109,7 @@
     <string name="trace_area">Zone de tracé : dessine le caractère au doigt, trait par trait</string>
     <string name="trace_clear">Effacer</string>
     <string name="trace_why">Pourquoi ?</string>
+    <string name="trace_again">Retracer</string>
     <string name="trace_why_stroke">Trait %1$d : </string>
     <string name="trace_why_reversed">tracé à l\'envers, pars de l\'autre bout.</string>
     <string name="trace_why_order">pas dans l\'ordre, c\'est le trait %1$d du modèle.</string>
