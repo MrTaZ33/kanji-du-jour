@@ -70,6 +70,9 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
     /** Each card in a font drawn at random among the quiz fonts (res/font/quiz_*). */
     fun multiFontOn(ctx: Context) = prefs(ctx).getBoolean("multi_font", false)
     fun setMultiFontOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("multi_font", v).apply()
+    /** "Par l'écrit" kanji cards: the meaning above the reading (off: the reading alone, the meaning comes with the answer). */
+    fun reverseMeaningOn(ctx: Context) = prefs(ctx).getBoolean("reverse_meaning", true)
+    fun setReverseMeaningOn(ctx: Context, v: Boolean) = prefs(ctx).edit().putBoolean("reverse_meaning", v).apply()
 
     /**
      * Session types allowed (QuizActivity.MODE_*): classic, reverse (pick among 4), tracing.

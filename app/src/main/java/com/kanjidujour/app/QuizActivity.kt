@@ -632,6 +632,7 @@ class QuizActivity : AppCompatActivity() {
         val multiFont = deck.multiFontOn(this)
         charBox(card.char.length == 1)  // before the text size, which autosize would ignore
         findViewById<TextView>(R.id.q_char).apply {
+            visibility = View.VISIBLE
             text = card.char
             typeface = if (multiFont) quizFonts.random() else serif
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 150f)
@@ -796,8 +797,11 @@ class QuizActivity : AppCompatActivity() {
             text = card.mainKana + if (romaji) "  ·  ${card.mainRomaji}" else ""
             visibility = View.VISIBLE
         }
+        // "Par l'écrit" without the meaning: the reading alone, the meaning comes with the answer
+        val hideMeaning = card is Kanji && mode == MODE_REVERSE && !deck.reverseMeaningOn(this)
+        if (hideMeaning) findViewById<View>(R.id.q_char).visibility = View.GONE
         // what the pick reveals under the prompt
-        findViewById<TextView>(R.id.q_other).text = when (card) {
+        findViewById<TextView>(R.id.q_other).text = (if (hideMeaning) (card as Kanji).meaningText + "\n" else "") + when (card) {
             is Kanji -> (if (card.mainWord != card.k) "${card.mainWord}  ${card.mainKana}" else card.k) +
                 (card.exWord.takeIf { it.isNotEmpty() }?.let { "\n$it  ${card.exKana}" } ?: "")
             is KanaCard -> "${card.char}  ·  " + getString(if (card.katakana) R.string.quiz_other_hira else R.string.quiz_other_kata, card.counterpart)

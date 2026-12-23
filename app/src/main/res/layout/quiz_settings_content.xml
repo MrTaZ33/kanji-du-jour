@@ -266,6 +266,13 @@ android:layout_height="match_parent">
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:text="@string/quiz_multi_font" />
+
+                <com.google.android.material.materialswitch.MaterialSwitch
+                    android:id="@+id/q_reverse_meaning"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:minHeight="48dp"
+                    android:text="@string/quiz_reverse_meaning" />
             </LinearLayout>
         </com.google.android.material.card.MaterialCardView>
 

@@ -53,6 +53,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         }
         // the kana have no radical: kanji quiz only
         findViewById<View>(R.id.q_mode_radical).visibility = if (kanji) View.VISIBLE else View.GONE
+        findViewById<View>(R.id.q_reverse_meaning).visibility = if (kanji) View.VISIBLE else View.GONE
         findViewById<TextView>(R.id.qs_how_text).setText(if (kanji) R.string.kanji_quiz_how else R.string.quiz_how)
         findViewById<ScrollView>(R.id.settings_quiz).scrollTo(0, 0)
         refresh()
@@ -119,6 +120,9 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_multi_font).setOnCheckedChangeListener { _, on ->
             if (!ignoreEvents) deck.setMultiFontOn(a, on)
         }
+        findViewById<MaterialSwitch>(R.id.q_reverse_meaning).setOnCheckedChangeListener { _, on ->
+            if (!ignoreEvents) deck.setReverseMeaningOn(a, on)
+        }
         findViewById<MaterialButtonToggleGroup>(R.id.q_gap_group).addOnButtonCheckedListener { _, id, checked ->
             if (!ignoreEvents && checked) { deck.setSessionGap(a, gapButtons.entries.first { it.value == id }.key); refresh() }
         }
@@ -150,6 +154,7 @@ class QuizSettingsPanel(private val a: AppCompatActivity) {
         findViewById<MaterialSwitch>(R.id.q_kata).isChecked = Srs.katakanaOn(a)
         findViewById<MaterialSwitch>(R.id.q_random).isChecked = Srs.randomOn(a)
         findViewById<MaterialSwitch>(R.id.q_multi_font).isChecked = deck.multiFontOn(a)
+        findViewById<MaterialSwitch>(R.id.q_reverse_meaning).isChecked = deck.reverseMeaningOn(a)
         modeSwitches.forEachIndexed { m, sw -> sw.isChecked = deck.modeOn(a, m) }
         for ((kata, switches) in groupSwitches) {
             val scriptOn = if (kata) Srs.katakanaOn(a) else Srs.hiraganaOn(a)

@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.40.0
+- Kanji quiz, réglage « Traduction en mode « Par l'écrit » » (carte Affichage) : désactivé, la carte ne montre que la lecture et la traduction apparaît avec la réponse. Activé par défaut.
+
 ## 2.39.4
 - Kanji quiz, « Par l'écrit » : une traduction longue (日 « jour, soleil, Japon… ») ne disparaît plus. L'interligne du grand kanji l'écrasait dès qu'elle passait sur deux lignes.
 - Le titre « Kanji quiz » s'affiche de nouveau à la place de « Hiragana quiz ».
