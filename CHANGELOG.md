@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.43.0
+- Quiz : « Session libre » quand il n'y a plus rien à faire (tout est programmé plus tard, sessions du jour finies ou pause en cours). Elle reprend des cartes déjà vues, environ la moitié parmi les plus fragiles, le reste au hasard, dans un type de quiz tiré parmi ceux activés. Les réponses ne changent ni le calendrier, ni les niveaux, ni la série de jours, ni les sessions du jour. Barre en gris, boutons sans délai, et en fin de session le score et les cartes à retravailler.
+
 ## 2.42.0
 - Quiz de tracé : bouton « Retracer » après la validation. Il efface le dessin et affiche le modèle en fond pour refaire le geste. Le nouveau tracé est coloré mais ne change pas la note, et on peut recommencer autant de fois qu'on veut.
 

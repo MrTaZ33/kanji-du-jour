@@ -173,6 +173,24 @@ abstract class Deck<C : Card>(val prefsName: String, private val file: String) {
         return (if (randomOn(ctx)) cards.shuffled() else cards).toMutableList()
     }
 
+    /**
+     * "Session libre": cards already seen in [mode], graded without touching the schedule. About half are the
+     * weakest (most lapses, then due soonest), the rest drawn at random among the other seen cards; all shuffled.
+     */
+    fun freeSession(ctx: Context, mode: Int): MutableList<C> {
+        val st = states(ctx, mode)
+        val seen = enabledCards(ctx).filter { st[it.id]?.seen == true }
+        val size = newPerDay(ctx)
+        val weak = seen.sortedWith(compareByDescending<C> { st[it.id]!!.lapses }.thenBy { st[it.id]!!.due }).take((size + 1) / 2)
+        return (weak + (seen - weak.toSet()).shuffled().take(size - weak.size)).shuffled().toMutableList()
+    }
+
+    /** Modes on in the settings where a free session has cards. */
+    fun freeModes(ctx: Context): List<Int> {
+        val ids = enabledCards(ctx).map { it.id }
+        return modes.filter { m -> modeOn(ctx, m) && ids.any { states(ctx, m)[it]?.seen == true } }
+    }
+
     /** Days until the card comes back for each grade (0 = again today, in a later session). */
     fun preview(s: CardState, g: Grade): Int = when (g) {
         Grade.AGAIN, Grade.HARD -> 0

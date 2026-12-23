@@ -47,6 +47,8 @@ class QuizActivity : AppCompatActivity() {
     private var firstTryGood = 0
     private val failedThisSession = mutableSetOf<String>()
     private var revealed = false
+    /** "Session libre": the answers change nothing (schedule, streak, sessions of the day); not saved either. */
+    private var free = false
     /**
      * Session type: [MODE_CLASSIC], [MODE_REVERSE] (pick the character among 4), [MODE_TRACE] (draw it)
      * or [MODE_LISTEN] (hear it, pick it among 4).
@@ -106,6 +108,12 @@ class QuizActivity : AppCompatActivity() {
         trace.onPracticeDone = { findViewById<View>(R.id.q_trace_why).visibility = if (trace.explanation() != null) View.VISIBLE else View.GONE }
         findViewById<Button>(R.id.q_trace_why).setOnClickListener { v -> trace.explanation()?.let { DetailBinder.showPopup(v, it) } }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
+        findViewById<Button>(R.id.q_free).apply {
+            setOnClickListener { startFreeSession() }
+            val t = getString(R.string.quiz_free)  // the subtitle smaller, on the second line
+            text = android.text.SpannableString(t).apply { setSpan(android.text.style.RelativeSizeSpan(0.75f), t.indexOf('\n') + 1, t.length, 0) }
+        }
+        findViewById<Button>(R.id.q_free_again).setOnClickListener { startFreeSession() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
         findViewById<Button>(R.id.q_show).setOnClickListener {
             when (mode) {
@@ -189,6 +197,9 @@ class QuizActivity : AppCompatActivity() {
             else -> getString(R.string.quiz_nothing)
         } + if (sessionsLeft > 0 && wait == 0L && !deck.unlimited(this)) "\n" + getString(R.string.quiz_sessions_left, sessionsLeft, deck.maxSessions(this)) else ""
         start.isEnabled = sessionsLeft > 0 && due + new > 0 && wait == 0L
+        // nothing to do now: practice anyway, without touching the schedule
+        findViewById<View>(R.id.q_free).visibility =
+            if (!start.isEnabled && deck.savedSession(this) == null && deck.freeModes(this).isNotEmpty()) View.VISIBLE else View.GONE
         deck.savedSession(this)?.let {
             start.isEnabled = true
             start.text = getString(R.string.quiz_resume)
@@ -560,7 +571,21 @@ class QuizActivity : AppCompatActivity() {
     }
 
     // ------------------------------------------------------------------ session
+    private fun startFreeSession() {
+        mode = deck.freeModes(this).randomOrNull() ?: return showHome()
+        session = deck.freeSession(this, mode).toMutableList()
+        if (session.isEmpty()) return showHome()
+        free = true
+        total = session.size
+        answered = 0
+        firstTryGood = 0
+        failedThisSession.clear()
+        show(R.id.q_card)
+        showCard()
+    }
+
     private fun startSession(mode: Int) {
+        free = false
         this.mode = mode
         if (deck.enabledCards(this).isEmpty()) {
             if (!kanjiMode) Toast.makeText(this, R.string.quiz_none_enabled, Toast.LENGTH_SHORT).show()
@@ -596,6 +621,7 @@ class QuizActivity : AppCompatActivity() {
         failedThisSession.clear()
         o.getJSONArray("failed").let { f -> (0 until f.length()).forEach { failedThisSession += f.getString(it) } }
         mode = o.optInt("mode", if (o.optBoolean("reverse")) MODE_REVERSE else MODE_CLASSIC)
+        free = false
         show(R.id.q_card)
         showCard()
         return true
@@ -663,8 +689,12 @@ class QuizActivity : AppCompatActivity() {
             MODE_LISTEN -> showListen(card, multiFont)
             MODE_RADICAL -> showChoices(card, multiFont)
         }
-        findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size)
+        findViewById<TextView>(R.id.q_remaining).text = getString(R.string.quiz_remaining, session.size) +
+            if (free) "  ·  " + getString(R.string.quiz_free_tag) else ""
         findViewById<LinearProgressIndicator>(R.id.q_progress).apply {
+            // ink grey in a free session: green is for the real progress
+            setIndicatorColor(if (free) MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)
+                else ContextCompat.getColor(context, R.color.progress))
             max = total
             setProgressCompat(total - distinctLeft(), true)
         }
@@ -839,7 +869,7 @@ class QuizActivity : AppCompatActivity() {
 
     private fun pick(card: Card, option: Card, options: List<Card>) {
         choiceGrade = if (option.id == card.id) Grade.GOOD else Grade.AGAIN
-        if (mode == MODE_RADICAL && choiceGrade == Grade.GOOD) Path.addRadicalRight(this)
+        if (mode == MODE_RADICAL && choiceGrade == Grade.GOOD && !free) Path.addRadicalRight(this)
         choiceButtons.forEachIndexed { i, b ->
             b.isEnabled = false
             // light tint, 2dp border and a sign (check or cross), the ink stays readable
@@ -913,6 +943,7 @@ class QuizActivity : AppCompatActivity() {
         val s = deck.state(this, card.id, mode)
         fun label(g: Grade) = deck.preview(s, g).let {
             when {
+                free -> getString(R.string.quiz_free_short)  // nothing is rescheduled
                 g == Grade.HARD -> getString(R.string.quiz_next_session)
                 it == 0 -> getString(R.string.quiz_now)
                 else -> getString(R.string.quiz_days, it)
@@ -953,7 +984,7 @@ class QuizActivity : AppCompatActivity() {
 
     private fun grade(g: Grade) {
         val card = session.removeAt(0)
-        deck.answer(this, card.id, g, mode)
+        if (!free) deck.answer(this, card.id, g, mode)
         answered++
         if (g == Grade.AGAIN) {
             failedThisSession += card.id
@@ -962,7 +993,17 @@ class QuizActivity : AppCompatActivity() {
         } else if (card.id !in failedThisSession) {
             if (g == Grade.GOOD) firstTryGood++
         }
-        if (session.isEmpty()) {
+        if (session.isEmpty() && free) {
+            show(R.id.q_done)
+            val weak = failedThisSession.mapNotNull { id -> (if (kanjiMode) KanjiData.all(this) else Kana.all).firstOrNull { it.id == id }?.char }
+            findViewById<TextView>(R.id.q_done_text).text = listOfNotNull(
+                getString(R.string.quiz_free_done, firstTryGood, total),
+                weak.takeIf { it.isNotEmpty() }?.let { getString(R.string.quiz_free_weak, it.joinToString("  ")) },
+                getString(R.string.quiz_free_unchanged),
+            ).joinToString("\n\n")
+            findViewById<View>(R.id.q_free_again).visibility = View.VISIBLE
+        } else if (session.isEmpty()) {
+            findViewById<View>(R.id.q_free_again).visibility = View.GONE
             deck.setSavedSession(this, null)
             show(R.id.q_done)
             deck.finishSession(this)
@@ -972,7 +1013,7 @@ class QuizActivity : AppCompatActivity() {
                 getString(R.string.quiz_streak, streak),
                 getString(R.string.quiz_new_record).takeIf { streak > 1 && streak >= deck.best(this) },
             ).joinToString("\n\n")
-        } else { saveSession(); showCard() }
+        } else { if (!free) saveSession(); showCard() }
     }
 
     private fun dp(v: Int) = (v * resources.displayMetrics.density).toInt()

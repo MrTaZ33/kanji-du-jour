@@ -213,6 +213,13 @@
     <string name="quiz_next_session">session suivante</string>
     <string name="quiz_days">%1$d j</string>
     <string name="quiz_remaining">%1$d carte(s) restante(s)</string>
+    <string name="quiz_free">Session libre\ns\'entraîner sans changer le calendrier</string>
+    <string name="quiz_free_tag">session libre, ne compte pas</string>
+    <string name="quiz_free_short">ne compte pas</string>
+    <string name="quiz_free_done">Session libre terminée.\n%1$d / %2$d bonnes du premier coup</string>
+    <string name="quiz_free_weak">À retravailler : %1$s</string>
+    <string name="quiz_free_unchanged">Ton calendrier et ta série n\'ont pas changé.</string>
+    <string name="quiz_free_again">Encore une session libre</string>
     <string name="quiz_kind_hira">HIRAGANA</string>
     <string name="quiz_kind_kata">KATAKANA</string>
     <string name="quiz_kind_kanji">KANJI · N%1$d</string>

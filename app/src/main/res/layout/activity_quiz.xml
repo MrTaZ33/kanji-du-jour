@@ -105,6 +105,17 @@
                         android:layout_height="52dp"
                         android:layout_marginTop="12dp"
                         android:text="@string/quiz_start" />
+
+                    <!-- nothing to do now: practice without touching the schedule -->
+                    <Button
+                        android:id="@+id/q_free"
+                        style="?attr/materialButtonOutlinedStyle"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="8dp"
+                        android:minHeight="56dp"
+                        android:text="@string/quiz_free"
+                        android:visibility="gone" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
@@ -387,6 +398,16 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="24dp"
             android:text="@string/quiz_back" />
+
+        <Button
+            android:id="@+id/q_free_again"
+            style="?attr/materialButtonOutlinedStyle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:minHeight="48dp"
+            android:text="@string/quiz_free_again"
+            android:visibility="gone" />
     </LinearLayout>
     </FrameLayout>
 </LinearLayout>
