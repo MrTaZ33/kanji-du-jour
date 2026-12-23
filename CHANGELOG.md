@@ -8,6 +8,11 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.40.1
+- Fiche d'un kanji (bibliothèque, historique) : au défilement, le texte ne passe plus par-dessus le kanji.
+- Bulles d'information (i) : le texte défilé reste dans la bulle.
+- Fiche d'un kanji sur écran étroit (Galaxy Flip) : kanji un peu plus petit, les boutons tracé et écoute ne sont plus coupés.
+
 ## 2.40.0
 - Kanji quiz, réglage « Traduction en mode « Par l'écrit » » (carte Affichage) : désactivé, la carte ne montre que la lecture et la traduction apparaît avec la réponse. Activé par défaut.
 

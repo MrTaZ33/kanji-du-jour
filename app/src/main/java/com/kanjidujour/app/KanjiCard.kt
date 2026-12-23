@@ -107,7 +107,17 @@ class KanjiCard(private val activity: AppCompatActivity, root: View) {
             val body = LinearLayout(activity).apply { orientation = LinearLayout.VERTICAL }
             while (card.detail.childCount > 1) card.detail.getChildAt(1).let { card.detail.removeView(it); body.addView(it) }
             extra?.let { body.addView(it) }
-            card.detail.addView(androidx.core.widget.NestedScrollView(activity).apply { addView(body) },
+            // narrow phones (Flip): a smaller kanji leaves room for the stroke and listen buttons
+            val d = activity.resources.displayMetrics.density
+            root.findViewById<View>(R.id.d_kanji_box).layoutParams.apply { width = (128 * d).toInt(); height = width }
+            (root.findViewById<View>(R.id.d_meaning).parent as View).layoutParams =
+                ((root.findViewById<View>(R.id.d_meaning).parent as View).layoutParams as LinearLayout.LayoutParams).apply { marginStart = (14 * d).toInt() }
+            card.detail.addView(androidx.core.widget.NestedScrollView(activity).apply {
+                addView(body)
+                // the card's root lets the seal overflow (clipChildren off): without this, scrolled text runs over the kanji
+                outlineProvider = android.view.ViewOutlineProvider.BOUNDS
+                clipToOutline = true
+            },
                 LinearLayout.LayoutParams(LinearLayout.LayoutParams.MATCH_PARENT, 0, 1f))
             MaterialAlertDialogBuilder(activity)
                 .setView(root)

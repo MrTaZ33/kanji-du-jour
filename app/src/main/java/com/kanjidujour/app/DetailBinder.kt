@@ -149,7 +149,11 @@ object DetailBinder {
             maxWidth = ctx.resources.displayMetrics.widthPixels - (48 * dp).toInt()
         }
         // scrolls when a long explanation is taller than the room left on screen
-        val scroll = android.widget.ScrollView(ctx).apply { setBackgroundResource(R.drawable.bg_popup); addView(content) }
+        val scroll = android.widget.ScrollView(ctx).apply {
+            setBackgroundResource(R.drawable.bg_popup)
+            addView(content)
+            clipToOutline = true  // scrolled text stays inside the rounded bubble
+        }
         PopupWindow(scroll, ViewGroup.LayoutParams.WRAP_CONTENT, ViewGroup.LayoutParams.WRAP_CONTENT, true).apply {
             elevation = 8 * dp
             showAsDropDown(anchor)
