@@ -8,6 +8,10 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.39.4
+- Kanji quiz, « Par l'écrit » : une traduction longue (日 « jour, soleil, Japon… ») ne disparaît plus. L'interligne du grand kanji l'écrasait dès qu'elle passait sur deux lignes.
+- Le titre « Kanji quiz » s'affiche de nouveau à la place de « Hiragana quiz ».
+
 ## 2.39.3
 - Entraînement au tracé : « Suivant » pioche dans un paquet mélangé de la série choisie. Chaque caractère passe une fois avant qu'un autre revienne, puis le paquet est remélangé. Un compteur « 12 / 46 » montre l'avancée, et le paquet reprend où il s'était arrêté à la réouverture. Le premier caractère reste le kanji du jour.
 

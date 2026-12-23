@@ -78,7 +78,7 @@ class QuizActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setScreen(R.layout.activity_quiz)
         if (kanjiMode) {
-            title = getString(R.string.kanji_quiz_title)
+            supportActionBar?.title = getString(R.string.kanji_quiz_title)  // the activity title stays on the label
         }
         onBackPressedDispatcher.addCallback(this, backToHome)
 
@@ -766,6 +766,8 @@ class QuizActivity : AppCompatActivity() {
         setBackgroundResource(if (on) R.drawable.bg_grid else 0)
         gravity = Gravity.CENTER
         includeFontPadding = !on
+        // Text.Kanji's fixed 64sp line height, computed at 150sp, turns negative: a 2-line meaning would collapse
+        setLineSpacing(0f, 1f)
         if (on) androidx.core.widget.TextViewCompat.setAutoSizeTextTypeUniformWithConfiguration(this, 24, maxSp, 2, TypedValue.COMPLEX_UNIT_SP)
         else androidx.core.widget.TextViewCompat.setAutoSizeTextTypeWithDefaults(this, TextView.AUTO_SIZE_TEXT_TYPE_NONE)
     }
