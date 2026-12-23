@@ -272,6 +272,16 @@
                 android:layout_height="48dp"
                 android:layout_gravity="bottom|end"
                 android:text="@string/trace_clear" />
+
+            <!-- after the grading: why some strokes are not green -->
+            <Button
+                android:id="@+id/q_trace_why"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="48dp"
+                android:layout_gravity="bottom|start"
+                android:text="@string/trace_why"
+                android:visibility="gone" />
         </FrameLayout>
 
         <!-- Reverse quiz: 4 characters to pick from -->

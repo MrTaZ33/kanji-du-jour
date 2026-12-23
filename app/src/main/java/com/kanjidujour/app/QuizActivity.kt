@@ -99,6 +99,7 @@ class QuizActivity : AppCompatActivity() {
             if (!trace.finished) trace.clear()
             else if (s != null) session.firstOrNull()?.let { KanjiCard.showStrokes(this, it.char, s) }
         }
+        findViewById<Button>(R.id.q_trace_why).setOnClickListener { v -> trace.explanation()?.let { DetailBinder.showPopup(v, it) } }
         findViewById<Button>(R.id.q_back).setOnClickListener { showHome() }
         findViewById<View>(R.id.q_tap).setOnClickListener { if (!revealed) reveal() }
         findViewById<Button>(R.id.q_show).setOnClickListener {
@@ -704,6 +705,7 @@ class QuizActivity : AppCompatActivity() {
         trace.showGuide = false
         trace.onResult = null
         trace.clear()
+        findViewById<View>(R.id.q_trace_why).visibility = View.GONE
         traceStrokes = null
         findViewById<Button>(R.id.q_trace_clear).setText(R.string.trace_clear)
         thread(name = "strokes") {
@@ -718,6 +720,7 @@ class QuizActivity : AppCompatActivity() {
                 trace.onResult = { v ->
                     trace.showGuide = true  // the model shows under the tracing
                     findViewById<Button>(R.id.q_trace_clear).setText(R.string.quiz_trace_model)
+                    findViewById<View>(R.id.q_trace_why).visibility = if (trace.explanation() != null) View.VISIBLE else View.GONE
                     findViewById<TextView>(R.id.q_other).apply {
                         text = getString(R.string.quiz_trace_advice, getString(listOf(R.string.quiz_good_word, R.string.quiz_hard_word, R.string.quiz_again_word)[v])) + "\n" + text
                         visibility = View.VISIBLE

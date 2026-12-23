@@ -108,6 +108,18 @@
     <string name="trace_guide">Modèle</string>
     <string name="trace_area">Zone de tracé : dessine le caractère au doigt, trait par trait</string>
     <string name="trace_clear">Effacer</string>
+    <string name="trace_why">Pourquoi ?</string>
+    <string name="trace_why_stroke">Trait %1$d : </string>
+    <string name="trace_why_reversed">tracé à l\'envers, pars de l\'autre bout.</string>
+    <string name="trace_why_order">pas dans l\'ordre, c\'est le trait %1$d du modèle.</string>
+    <string name="trace_why_near">un peu loin du modèle (forme, longueur ou position).</string>
+    <string name="trace_why_far">trop loin du modèle (forme, longueur ou position).</string>
+    <string name="trace_why_extra">en trop, il ne correspond à aucun trait du modèle.</string>
+    <plurals name="trace_why_missing">
+        <item quantity="one">%1$d trait manquant.</item>
+        <item quantity="other">%1$d traits manquants.</item>
+    </plurals>
+    <string name="trace_why_footer">Les numéros suivent l\'ordre dans lequel tu as tracé. La taille et la place du caractère entier ne comptent pas : ton tracé est recadré sur le modèle avant la comparaison.</string>
     <string name="trace_deck_pos">%1$d / %2$d</string>
     <string name="quiz_trace_model">Tracé officiel</string>
     <string name="trace_card">Voir la fiche du kanji</string>

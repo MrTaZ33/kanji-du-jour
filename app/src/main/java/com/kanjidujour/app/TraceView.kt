@@ -29,6 +29,8 @@ class TraceView(ctx: Context) : View(ctx) {
     private var strokes: Strokes? = null
     private val drawn = mutableListOf<MutableList<PointF>>()  // in model units (109 box)
     private var verdicts: List<Int>? = null
+    private var notes: List<Trace.Note> = emptyList()
+    private var missing = 0
 
     val strokeCount get() = strokes?.paths?.size ?: 0
     val finished get() = verdicts != null
@@ -45,6 +47,8 @@ class TraceView(ctx: Context) : View(ctx) {
     private val verdictPaints = listOf(R.color.trace_good, R.color.trace_medium, R.color.trace_bad)
         .map { paint(ContextCompat.getColor(ctx, it), 5f) }
 
+    private val number = Paint(Paint.ANTI_ALIAS_FLAG).apply { textSize = 10f; isFakeBoldText = true; textAlign = Paint.Align.CENTER }
+
     init {
         contentDescription = ctx.getString(R.string.trace_area)
     }
@@ -58,6 +62,7 @@ class TraceView(ctx: Context) : View(ctx) {
     fun clear() {
         drawn.clear()
         verdicts = null
+        notes = emptyList()
         invalidate()
     }
 
@@ -102,6 +107,12 @@ class TraceView(ctx: Context) : View(ctx) {
             if (pts.size == 1) path.lineTo(pts[0].x + 0.1f, pts[0].y)
             canvas.drawPath(path, verdicts?.let { verdictPaints[it[i]] } ?: ink)
         }
+        // the number of each stroke that is not green, at its start: "Pourquoi ?" refers to it
+        verdicts?.forEachIndexed { i, v ->
+            if (v == 0) return@forEachIndexed
+            number.color = verdictPaints[v].color
+            canvas.drawText("${i + 1}", drawn[i][0].x - 6f, drawn[i][0].y - 4f, number)
+        }
         canvas.restore()
     }
 
@@ -109,10 +120,29 @@ class TraceView(ctx: Context) : View(ctx) {
     fun finish() {
         val s = strokes ?: return
         if (verdicts != null || drawn.isEmpty()) return
-        val (perStroke, overall) = Trace.grade(s.paths, drawn)
-        verdicts = perStroke
+        val r = Trace.grade(s.paths, drawn)
+        verdicts = r.perStroke
+        notes = r.notes
+        missing = r.missing
+        val overall = r.overall
         invalidate()
         onResult?.invoke(overall)
+    }
+
+    /** Why the strokes are not green, one line each (strokes numbered in the order drawn); null when all is right. */
+    fun explanation(): String? {
+        if (notes.isEmpty() && missing == 0) return null
+        val c = context
+        val lines = notes.map { n ->
+            c.getString(R.string.trace_why_stroke, n.stroke + 1) + when (n.kind) {
+                Trace.Kind.REVERSED -> c.getString(R.string.trace_why_reversed)
+                Trace.Kind.ORDER -> c.getString(R.string.trace_why_order, n.ref + 1)
+                Trace.Kind.NEAR -> c.getString(R.string.trace_why_near)
+                Trace.Kind.FAR -> c.getString(R.string.trace_why_far)
+                Trace.Kind.EXTRA -> c.getString(R.string.trace_why_extra)
+            }
+        } + listOfNotNull(missing.takeIf { it > 0 }?.let { c.resources.getQuantityString(R.plurals.trace_why_missing, it, it) })
+        return lines.joinToString("\n") + "\n\n" + c.getString(R.string.trace_why_footer)
     }
 
     companion object {
@@ -132,7 +162,12 @@ object Trace {
     private const val GOOD = 12f
     private const val ALMOST = 22f
 
-    fun grade(model: List<Path>, drawn: List<List<PointF>>): Pair<List<Int>, Int> {
+    enum class Kind { REVERSED, ORDER, NEAR, FAR, EXTRA }
+    /** A reason a drawn [stroke] lost points; [ref] is the model's stroke for ORDER. */
+    class Note(val stroke: Int, val kind: Kind, val ref: Int = -1)
+    class Result(val perStroke: List<Int>, val overall: Int, val notes: List<Note>, val missing: Int)
+
+    fun grade(model: List<Path>, drawn: List<List<PointF>>): Result {
         val ref = model.map { resample(pathPoints(it)) }
         val user = fit(drawn.map { resample(it) }, ref)
         class Pairing(val i: Int, val j: Int, val d: Float, val reversed: Boolean)
@@ -147,10 +182,15 @@ object Trace {
         val match = mutableMapOf<Int, Pairing>()
         val used = mutableSetOf<Int>()
         for (p in all) if (p.i !in match && p.j !in used) { match[p.i] = p; used += p.j }
+        val notes = mutableListOf<Note>()
         val perStroke = user.indices.map { i ->
-            val p = match[i] ?: return@map 2
+            val p = match[i] ?: return@map 2.also { notes += Note(i, Kind.EXTRA) }
             val base = if (p.d <= GOOD) 0 else if (p.d <= ALMOST) 1 else 2
-            if (p.reversed || (user.size == ref.size && p.j != i)) max(base, 1) else base
+            if (base > 0) notes += Note(i, if (base == 1) Kind.NEAR else Kind.FAR)
+            if (p.reversed) notes += Note(i, Kind.REVERSED)
+            val order = user.size == ref.size && p.j != i
+            if (order) notes += Note(i, Kind.ORDER, p.j)
+            if (p.reversed || order) max(base, 1) else base
         }
         val missing = ref.size - used.size
         val overall = when {
@@ -158,7 +198,7 @@ object Trace {
             missing == 1 -> max(perStroke.max(), 1)
             else -> perStroke.max()
         }
-        return perStroke to overall
+        return Result(perStroke, overall, notes.sortedBy { it.stroke }, missing)
     }
 
     /** Moves and scales the whole tracing onto the model's box, so a character drawn a bit off-center or small still counts. */

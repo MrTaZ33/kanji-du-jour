@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.41.0
+- Tracé (quiz et entraînement) : bouton « Pourquoi ? » après la notation. Il explique chaque trait qui n'est pas vert : tracé à l'envers, pas dans l'ordre (avec le bon rang), un peu ou trop loin du modèle, en trop, ou traits manquants. Les traits orange et rouges portent leur numéro sur le dessin.
+
 ## 2.40.1
 - Fiche d'un kanji (bibliothèque, historique) : au défilement, le texte ne passe plus par-dessus le kanji.
 - Bulles d'information (i) : le texte défilé reste dans la bulle.

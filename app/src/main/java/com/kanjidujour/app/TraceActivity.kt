@@ -48,6 +48,7 @@ class TraceActivity : AppCompatActivity() {
         }
         findViewById<Button>(R.id.t_clear).setOnClickListener { trace.clear(); showHint() }
         findViewById<Button>(R.id.t_next).setOnClickListener { next() }
+        findViewById<Button>(R.id.t_why).setOnClickListener { v -> trace.explanation()?.let { DetailBinder.showPopup(v, it) } }
         findViewById<Button>(R.id.t_card).setOnClickListener { kanji?.let { KanjiCard.showDialog(this, it) } }
         findViewById<Button>(R.id.t_order).setOnClickListener { strokes?.let { KanjiCard.showStrokes(this, char, it) } }
         next(today = true)
@@ -114,6 +115,7 @@ class TraceActivity : AppCompatActivity() {
     }
 
     private fun showHint() {
+        findViewById<View>(R.id.t_why).visibility = View.GONE
         findViewById<View>(R.id.t_verdict_icon).visibility = View.GONE
         findViewById<View>(R.id.t_verdict_row).background = null
         findViewById<TextView>(R.id.t_verdict).setTextColor(com.google.android.material.color.MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurface, 0))
@@ -131,6 +133,10 @@ class TraceActivity : AppCompatActivity() {
             setImageResource(icon)
             imageTintList = ColorStateList.valueOf(ContextCompat.getColor(this@TraceActivity, color))
             visibility = View.VISIBLE
+        }
+        findViewById<Button>(R.id.t_why).apply {
+            visibility = if (trace.explanation() != null) View.VISIBLE else View.GONE
+            setTextColor(ContextCompat.getColor(context, R.color.verdict_text))  // on the light verdict band
         }
         findViewById<TextView>(R.id.t_verdict).apply { setText(text); setTextColor(ContextCompat.getColor(context, R.color.verdict_text)) }
         // a light band in the verdict's color, the text in ink (light in both themes, so ink stays dark)
