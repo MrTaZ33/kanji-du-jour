@@ -74,29 +74,9 @@ object DetailBinder {
             }
             movementMethod = android.text.method.LinkMovementMethod.getInstance()
         }
-        val readings = buildList {
-            // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
-            // the kanji's own part in bold ink, the kana after the dot (okurigana) left muted
-            val ink = MaterialColors.getColor(root, com.google.android.material.R.attr.colorOnSurface)
-            fun line(label: String, list: List<String>) = SpannableStringBuilder(label).apply {
-                list.forEachIndexed { i, r ->
-                    if (i > 0) append("、")
-                    val shown = r.replace(".", "-")  // た.べる -> た-べる
-                    val own = r.substringBefore(".").trim('-')
-                    val start = length + shown.indexOf(own)
-                    append(shown)
-                    setSpan(StyleSpan(Typeface.BOLD), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    setSpan(ForegroundColorSpan(ink), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
-                    LongVowelActivity.underlineLong(this, start, own)  // こ_う_: the vowel is long
-                }
-                if (romaji) append("  (" + list.joinToString(", ") { Kana.toRomaji(it.replace(".", "-")) } + ")")
-            }
-            if (k.on.isNotEmpty()) add(line("音 on : ", k.on))
-            if (k.kun.isNotEmpty()) add(line("訓 kun : ", k.kun))
-        }
-        t(R.id.d_readings).text = SpannableStringBuilder().apply {
-            readings.forEachIndexed { i, l -> if (i > 0) append("\n"); append(l) }
-        }
+        (t(R.id.d_info).parent as View).visibility = View.VISIBLE
+        root.setTag(R.id.d_readings, k)
+        bindReadings(root, k, Int.MAX_VALUE, Int.MAX_VALUE, romaji)
         root.findViewById<View>(R.id.d_info_help).setOnClickListener { showPopup(it, ctx.getText(R.string.info_help)) }
         root.findViewById<View>(R.id.d_readings_info).setOnClickListener {
             showPopup(it, ctx.getText(R.string.readings_help))
@@ -105,6 +85,52 @@ object DetailBinder {
         root.findViewById<View>(R.id.d_example_row).visibility = if (words.isEmpty()) View.GONE else View.VISIBLE
         bindWords(root, words)
     }
+
+    /**
+     * The on and kun readings, the main reading first, at most [maxOn] / [maxKun] of each ("… +14" after);
+     * cut, the line opens the full list in a popup.
+     */
+    private fun bindReadings(root: View, k: Kanji, maxOn: Int, maxKun: Int, romaji: Boolean) {
+        // each reading in kana, then all of them in romaji: にち、じつ  (nichi, jitsu)
+        // the kanji's own part in bold ink, the kana after the dot (okurigana) left muted
+        val ink = MaterialColors.getColor(root, com.google.android.material.R.attr.colorOnSurface)
+        fun line(label: String, all: List<String>, max: Int, romaji: Boolean) = SpannableStringBuilder(label).apply {
+            val list = all.sortedBy { if (it.replace(".", "").trim('-') == k.mainKana) 0 else 1 }.take(max)
+            list.forEachIndexed { i, r ->
+                if (i > 0) append("、")
+                val shown = r.replace(".", "-")  // た.べる -> た-べる
+                val own = r.substringBefore(".").trim('-')
+                val start = length + shown.indexOf(own)
+                append(shown)
+                setSpan(StyleSpan(Typeface.BOLD), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                setSpan(ForegroundColorSpan(ink), start, start + own.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                LongVowelActivity.underlineLong(this, start, own)  // こ_う_: the vowel is long
+            }
+            if (romaji) append("  (" + list.joinToString(", ") { Kana.toRomaji(it.replace(".", "-")) } + ")")
+            if (all.size > list.size) append("  … +${all.size - list.size}")
+        }
+        fun text(maxOn: Int, maxKun: Int, romaji: Boolean) = SpannableStringBuilder().apply {
+            if (k.on.isNotEmpty()) append(line("音 on : ", k.on, maxOn, romaji))
+            if (k.kun.isNotEmpty()) { if (isNotEmpty()) append("\n"); append(line("訓 kun : ", k.kun, maxKun, romaji)) }
+        }
+        root.findViewById<TextView>(R.id.d_readings).apply {
+            text = text(maxOn, maxKun, romaji)
+            val cut = k.on.size > maxOn || k.kun.size > maxKun
+            if (cut) setOnClickListener { showPopup(it, text(Int.MAX_VALUE, Int.MAX_VALUE, Settings.showRomaji(context))) }
+            else setOnClickListener(null)
+            isClickable = cut
+            contentDescription = if (cut) context.getString(R.string.readings_all) else null
+        }
+    }
+
+    /** Home screen: fewer readings (and without romaji) so the kanji keeps its room; no effect before [bind]. */
+    fun limitReadings(root: View, maxOn: Int, maxKun: Int, romaji: Boolean = Settings.showRomaji(root.context)) {
+        val k = root.getTag(R.id.d_readings) as? Kanji ?: return
+        bindReadings(root, k, maxOn, maxKun, romaji)
+    }
+
+    /** Home screen, last resort: hides the strokes / key / family row. */
+    fun hideInfo(root: View) { (root.findViewById<View>(R.id.d_info).parent as View).visibility = View.GONE }
 
     /** One line per word (word, kana, romaji); the info button opens their translations. */
     private fun bindWords(root: View, words: List<List<String>>) {

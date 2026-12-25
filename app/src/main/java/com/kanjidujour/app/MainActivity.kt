@@ -12,8 +12,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import androidx.core.view.doOnLayout
-import androidx.core.view.doOnNextLayout
+import androidx.core.view.doOnPreDraw
 import androidx.core.widget.TextViewCompat
 import com.google.android.material.color.MaterialColors
 import com.google.android.material.progressindicator.LinearProgressIndicator
@@ -68,17 +67,27 @@ class MainActivity : AppCompatActivity() {
         findViewById<TextView>(count).apply { text = streak.first.toString(); setTextColor(color) }
     }
 
-    /** On a short screen or a large font, drop the least useful lines until the kanji gets 72 dp. */
+    /**
+     * The home card never scrolls: at most 2 on and 3 kun readings (the full list one tap away), then,
+     * on a short screen or a large font, the least useful lines go until the header gets 120 dp.
+     */
     private fun fitCard() {
-        val kanji = findViewById<TextView>(R.id.d_kanji)
-        val minHeight = 72 * resources.displayMetrics.density
+        val detail = findViewById<View>(R.id.detail)
+        // room for the kanji and, next to it, the reading, the meaning and the two buttons
+        val minHeight = 120 * resources.displayMetrics.density
+        DetailBinder.limitReadings(detail, 2, 3)
         val steps = listOf<() -> Unit>(
-            { DetailBinder.limitWords(findViewById(R.id.detail), 1) },
+            { DetailBinder.limitWords(detail, 1) },
+            { DetailBinder.limitReadings(detail, 2, 3, romaji = false) },
+            { DetailBinder.limitReadings(detail, 1, 1, romaji = false) },
+            { DetailBinder.hideInfo(detail) },
         )
+        // the header gets the height left over: the kanji square's side (the box follows a frame later)
+        val header = findViewById<View>(R.id.d_header)
         fun step(i: Int) {
-            if (i < steps.size && kanji.height < minHeight) { steps[i](); kanji.doOnNextLayout { step(i + 1) } }
+            if (i < steps.size && header.height < minHeight) { steps[i](); header.doOnPreDraw { step(i + 1) } }
         }
-        kanji.doOnLayout { step(0) }
+        header.doOnPreDraw { step(0) }
     }
 
     override fun onDestroy() {

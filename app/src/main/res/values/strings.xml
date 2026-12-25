@@ -345,6 +345,7 @@
     <string name="path_title">Parcours</string>
     <string name="path_intro">Les étapes s\'ouvrent au fil de ta progression dans les quiz, au moment où elles deviennent utiles. Chaque étape a un tampon :\n\n<b>contour rouge</b> : leçon lue\n<b>rouge plein</b> : exercices faits\n<b>vert</b> : maîtrisée</string>
     <string name="path_locked">Étape fermée</string>
+    <string name="readings_all">Voir toutes les lectures</string>
     <string name="stamp_read">Leçon lue</string>
     <string name="stamp_done">Exercices faits</string>
     <string name="stamp_mastered">Maîtrisée</string>

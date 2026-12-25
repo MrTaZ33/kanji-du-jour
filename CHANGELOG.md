@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.44.0
+- Accueil : la carte du kanji du jour ne se fait plus écraser par les lectures (生 en a 19). Elle montre au plus 2 lectures on et 3 kun, la principale en premier, suivies de « … +14 ». Toucher les lectures ouvre la liste complète. Sur un petit écran ou avec une grande police, la carte retire ensuite, dans l'ordre et seulement si besoin : les mots en trop, les romaji des lectures, les lectures au-delà d'une on et d'une kun, puis la ligne traits / clé / famille. La fiche complète, le widget et le fond d'écran ne changent pas.
+
 ## 2.43.0
 - Quiz : « Session libre » quand il n'y a plus rien à faire (tout est programmé plus tard, sessions du jour finies ou pause en cours). Elle reprend des cartes déjà vues, environ la moitié parmi les plus fragiles, le reste au hasard, dans un type de quiz tiré parmi ceux activés. Les réponses ne changent ni le calendrier, ni les niveaux, ni la série de jours, ni les sessions du jour. Barre en gris, boutons sans délai, et en fin de session le score et les cartes à retravailler.
 
