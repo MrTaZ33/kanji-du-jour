@@ -8,6 +8,9 @@ Versionnage sémantique `MAJEUR.MINEUR.CORRECTIF` :
 
 `versionCode = MAJEUR × 10000 + MINEUR × 100 + CORRECTIF`. Les anciens numéros (1.0 à 2.0) ont été recalculés ; l'ancien numéro est indiqué entre parenthèses.
 
+## 2.45.0
+- Accueil : sous « Hiragana quiz » et « Kanji quiz », l'état du quiz remplace le nombre de cartes, qu'on confondait avec le réglage « cartes par session » : « À faire », « Reprendre », « Dès 14:30 » (passe à « À faire » tout seul à la fin de la pause), « Fait » ou « Rien à revoir ». Le Kanji quiz verrouillé affiche « 8 / 10 kanji ». Le détail reste sur l'écran du quiz.
+
 ## 2.44.0
 - Accueil : la carte du kanji du jour ne se fait plus écraser par les lectures (生 en a 19). Elle montre au plus 2 lectures on et 3 kun, la principale en premier, suivies de « … +14 ». Toucher les lectures ouvre la liste complète. Sur un petit écran ou avec une grande police, la carte retire ensuite, dans l'ordre et seulement si besoin : les mots en trop, les romaji des lectures, les lectures au-delà d'une on et d'une kun, puis la ligne traits / clé / famille. La fiche complète, le widget et le fond d'écran ne changent pas.
 

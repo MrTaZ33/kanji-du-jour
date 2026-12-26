@@ -48,7 +48,6 @@
     <string name="wp_failed">Impossible de changer le fond d\'écran.</string>
     <string name="quiz_title">Hiragana quiz</string>
     <string name="quiz_open">Hiragana quiz</string>
-    <string name="quiz_open_due">Hiragana quiz · %1$d carte(s)</string>
     <string name="qs_cards">Cartes</string>
     <string name="qs_pace">Rythme</string>
     <string name="qs_reminder">Rappel</string>
@@ -224,8 +223,16 @@
     <string name="quiz_kind_kata">KATAKANA</string>
     <string name="quiz_kind_kanji">KANJI · N%1$d</string>
     <string name="kanji_quiz_title">Kanji quiz</string>
-    <string name="home_due">%1$d carte(s)</string>
-    <string name="home_locked">%1$d / %2$d</string>
+    <string name="home_locked">%1$d / %2$d kanji</string>
+    <string name="home_resume">Reprendre</string>
+    <string name="home_resume_desc">session en cours à reprendre</string>
+    <string name="home_done">Fait</string>
+    <string name="home_done_desc">sessions du jour faites</string>
+    <string name="home_nothing">Rien à revoir</string>
+    <string name="home_wait">Dès %1$s</string>
+    <string name="home_wait_desc">prochaine session à %1$s</string>
+    <string name="home_todo">À faire</string>
+    <string name="home_todo_desc">session prête</string>
     <string name="quiz_speak_on">音 on</string>
     <string name="quiz_speak_on_desc">Écouter les lectures on</string>
     <string name="quiz_speak_kun">訓 kun</string>
@@ -235,7 +242,6 @@
     <string name="quiz_script_hira_desc">En hiragana</string>
     <string name="quiz_script_kata_desc">En katakana</string>
     <string name="kanji_quiz_open">Kanji quiz</string>
-    <string name="kanji_quiz_open_due">Kanji quiz · %1$d carte(s)</string>
     <string name="kanji_quiz_locked">Le Kanji quiz s\'ouvre quand tu as vu %1$d kanji.\nTu en as vu %2$d.</string>
     <string name="kanji_quiz_open_locked">Kanji quiz · %1$d / %2$d kanji vus</string>
     <string name="strokes_open">Ordre des traits</string>

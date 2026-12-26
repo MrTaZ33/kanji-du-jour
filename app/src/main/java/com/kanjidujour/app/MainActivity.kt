@@ -113,15 +113,19 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         if (Settings.jpFont(this) != fontAtCreate) { recreate(); return }  // font changed in the settings
+        refreshHome()
+    }
+
+    private fun refreshHome() {
         thread {
             val k = DailyKanji.today(this)
             val lvl = k.level
             val total = KanjiData.byLevel(this, lvl).size
             val pos = DailyKanji.position(this, lvl).let { if (it == 0) total else it }
-            val todo = Srs.todayCount(this)
+            val kanaState = quizState(Srs)
+            val kanjiState = quizState(KanjiSrs)
             val kanaStreak = Srs.streak(this) to Srs.studiedToday(this)
             val kanjiStreak = KanjiSrs.streak(this) to KanjiSrs.studiedToday(this)
-            val kanjiTodo = KanjiSrs.todayCount(this)
             val kanjiSeen = KanjiSrs.seenCount(this)
             val kanjiUnlockAt = KanjiSrs.UNLOCK_AT
             val next = Path.next(this)
@@ -137,22 +141,42 @@ class MainActivity : AppCompatActivity() {
                 findViewById<TextView>(R.id.progress_count).text = getString(R.string.progress_count, pos, total)
                 findViewById<View>(R.id.progress_row).contentDescription = getString(R.string.progress_fmt, lvl, pos, total)
                 findViewById<LinearProgressIndicator>(R.id.progress_bar).apply { max = total; progress = pos }
-                quizButton(R.id.btn_quiz, getString(R.string.quiz_open),
-                    if (todo > 0) getString(R.string.home_due, todo) else null,
-                    if (todo > 0) getString(R.string.quiz_open_due, todo) else getString(R.string.quiz_open))
-                when {
-                    kanjiSeen < kanjiUnlockAt -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open),
-                        getString(R.string.home_locked, kanjiSeen, kanjiUnlockAt), getString(R.string.kanji_quiz_open_locked, kanjiSeen, kanjiUnlockAt))
-                    kanjiTodo > 0 -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open),
-                        getString(R.string.home_due, kanjiTodo), getString(R.string.kanji_quiz_open_due, kanjiTodo))
-                    else -> quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open), null, getString(R.string.kanji_quiz_open))
-                }
+                quizButton(R.id.btn_quiz, getString(R.string.quiz_open), kanaState.first,
+                    getString(R.string.quiz_open) + ", " + kanaState.second)
+                if (kanjiSeen < kanjiUnlockAt) quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open),
+                    getString(R.string.home_locked, kanjiSeen, kanjiUnlockAt), getString(R.string.kanji_quiz_open_locked, kanjiSeen, kanjiUnlockAt))
+                else quizButton(R.id.btn_kanji_quiz, getString(R.string.kanji_quiz_open), kanjiState.first,
+                    getString(R.string.kanji_quiz_open) + ", " + kanjiState.second)
+                // at the end of a pause, "Dès 14:30" turns into "À faire" by itself
+                val btn = findViewById<View>(R.id.btn_quiz)
+                btn.removeCallbacks(refresh)
+                listOf(Srs.waitMillis(this), KanjiSrs.waitMillis(this)).filter { it > 0 }.minOrNull()
+                    ?.let { btn.postDelayed(refresh, it + 1000) }
                 showStreak(R.id.quiz_streak, R.id.quiz_flame, R.id.quiz_count, kanaStreak, onFilled = true, visible = true)
                 showStreak(R.id.kquiz_streak, R.id.kquiz_flame, R.id.kquiz_count, kanjiStreak, onFilled = false,
                     visible = kanjiSeen >= kanjiUnlockAt)
             }
         }
         Updater.refreshAll(this)
+    }
+
+    private val refresh = Runnable { if (lifecycle.currentState.isAtLeast(androidx.lifecycle.Lifecycle.State.RESUMED)) refreshHome() }
+
+    /**
+     * What the quiz button says under its name (short) and to TalkBack (a sentence): resume, done for today,
+     * paused until a time, a session ready, or nothing to review. No counts: they are on the quiz screen.
+     */
+    private fun quizState(deck: Deck<out Card>): Pair<String, String> {
+        val wait = deck.waitMillis(this)
+        val (due, new) = deck.nextSession(this)
+        val time = java.time.LocalTime.now().plusSeconds(wait / 1000 + 59).format(java.time.format.DateTimeFormatter.ofPattern("HH:mm"))
+        return when {
+            deck.savedSession(this) != null -> getString(R.string.home_resume) to getString(R.string.home_resume_desc)
+            deck.sessionsLeft(this) == 0 -> getString(R.string.home_done) to getString(R.string.home_done_desc)
+            due.isEmpty() && new.isEmpty() -> getString(R.string.home_nothing) to getString(R.string.home_nothing)
+            wait > 0 -> getString(R.string.home_wait, time) to getString(R.string.home_wait_desc, time)
+            else -> getString(R.string.home_todo) to getString(R.string.home_todo_desc)
+        }
     }
 
     /** Half-width quiz button: its name, and below in smaller type the cards due (or the unlock count). */
